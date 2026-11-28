@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-28T12:49:40.338Z",
+  "generated": "2026-11-28T16:15:17.530Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -2566,6 +2566,48 @@
     "fezcode/osXos": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.2.9",
+          "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.9",
+          "body": "## osXos v0.2.9\n\n### ✨ Gaming category (Windows)\n- **Game Boost**: a windowless keeper, started now and at every sign-in, that spots games from your Steam, Epic, GOG, Ubisoft Connect, EA and Xbox libraries. While one runs, it raises the game to Above Normal and lowers browsers, cloud sync, Slack and launcher helpers to Below Normal. It restores everything when the game exits. It never lowers Discord, Teams or Zoom, never touches a priority you set yourself, and only ever changes priority. Run it again to turn it off.\n- **Seven gaming tweaks**, each restoring Windows' shipped default when run again: Turn Off Game Bar Background Recording, Prioritise Games in the Multimedia Scheduler, Turn Off Multimedia Network Throttling, Hardware-Accelerated GPU Scheduling, Turn Off Multi-Plane Overlay, Keep High Timer Resolution for Games, Turn Off Power Throttling.\n- **Turn Off Nagle's Algorithm**: `TcpAckFrequency` and `TCPNoDelay` on every network interface that has an address.\n- **Graphics Driver Report**: each GPU's driver version and age, flagged once older than six months, with the official NVIDIA, AMD or Intel driver page alongside. No network request.\n- **Clear Game Launcher Caches**: the web caches of Steam, the Epic Games Launcher and Battle.net. Never games, saves or logins.\n\n### ✨ Reports and cleanup\n- **Installed Apps Report** (Windows): every program in Settings → Apps, biggest first.\n- **Disk Usage Report** (Windows, macOS, Linux): the biggest folders in your home, with the folders apps manage marked as protected.\n- **Clear Chat & Music App Caches** (Windows, macOS, Linux): Discord, Slack, classic Teams and Spotify. Never messages, settings or logins.\n\n### Left out on purpose\n- Disabling Spectre/Meltdown mitigations or VBS/HVCI: these trade a security boundary for a few percent.\n- Placebo or unrestorable values: `Win32PrioritySeparation = 0x26` and fullscreen-optimisation values.\n- Anything that downloads: osXos still makes no network requests.\n\n### Platforms\nVerified on Windows 11. The macOS and Linux builds are cross-compiled and have not been run on those systems.\n",
+          "published_at": "2026-11-28T16:14:48Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 805171895,
+              "name": "osXos-0.2.9-linux-x64.tar.gz",
+              "size": 55616581,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.9/osXos-0.2.9-linux-x64.tar.gz",
+              "digest": "sha256:93bab008bafcb548c8e938e9d3aebdf1c8063a7013d23fdd2b925ba290621870"
+            },
+            {
+              "id": 805171894,
+              "name": "osXos-0.2.9-osx-arm64.tar.gz",
+              "size": 56287548,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.9/osXos-0.2.9-osx-arm64.tar.gz",
+              "digest": "sha256:1d7fafa71a520da6faccdb8a043ee2f85ae3606c19fb61224a44349e4a310e6d"
+            },
+            {
+              "id": 805171901,
+              "name": "osXos-0.2.9-osx-x64.tar.gz",
+              "size": 58544784,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.9/osXos-0.2.9-osx-x64.tar.gz",
+              "digest": "sha256:b7902df530dfe090412142503e8ee1f0b912c16627dac2664348fa70edd8e331"
+            },
+            {
+              "id": 805171897,
+              "name": "osXos-Setup-0.2.9.exe",
+              "size": 66569748,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.9/osXos-Setup-0.2.9.exe",
+              "digest": "sha256:39088de9144f6acffbdda6ec585fc4ab7669a13453841274450df16d040aa44f"
+            }
+          ]
+        },
         {
           "tag_name": "v0.2.8",
           "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.8",
