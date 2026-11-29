@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-28T22:25:12.731Z",
+  "generated": "2026-11-29T07:24:07.295Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -2584,6 +2584,48 @@
     "fezcode/osXos": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.2.10",
+          "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.10",
+          "body": "## osXos v0.2.10\n\n### ✨ Switches on the card\n- **76 settings flip in one click** from their card, 71 of them on Windows. Each is named **Toggle** *thing* (Toggle Copilot, Toggle Telemetry, Toggle Dark Mode) and is on when that thing is on.\n- **Each card shows** the current status in words beside its switch, one line saying what this flip will do, and tags: *Admin*, *Restarts Explorer*, *Needs reboot*, *Not on this PC*, *Caution*.\n- **Every flip is checked:** the state is read back from the system afterwards. If you decline the administrator prompt, the switch goes back and the card says \"Cancelled — nothing changed\". Flip it back to undo.\n- **Old names still work in search:** \"disable telemetry\" finds Toggle Telemetry.\n\n### ✨ Pickers and one-click actions\n- **DNS Provider and Windows Update** are one card each, with a dropdown instead of a card per option. Each shows what this PC is on now, or **Custom** when it matches none of the options. Disabling Windows Update asks first.\n- **One-off jobs run from a button on the card:** Flush DNS, Restart Explorer, Restart Dock, Restart Audio, Create Restore Point and others. The legacy panels get an **Open** button.\n- **WinUtil pairs:** two of its do/undo pairs, Automatic Folder Discovery and Store Results in Search, are now one switch each.\n\n### Unchanged on purpose\n- **The review window stays** for every cleanup, every report, and the changes that are hard to undo: Disable BitLocker, Set Services to Manual, Reset Network, Reset Windows Update, Restore Default Power Plans. A test fails if anything that deletes becomes a switch or an action.\n- **Every card keeps its arrow** to the full Explain → Review → Result window.\n\n### Platforms\nVerified on Windows 11. The macOS and Linux builds are cross-compiled and have not been run on those systems.\n",
+          "published_at": "2026-11-29T07:23:45Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 807486669,
+              "name": "osXos-0.2.10-linux-x64.tar.gz",
+              "size": 55709165,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.10/osXos-0.2.10-linux-x64.tar.gz",
+              "digest": "sha256:4e027a95f1fe4fba3912c8097cf91fb2c04d53430e97bad0b4ba0cd00184b3cf"
+            },
+            {
+              "id": 807486667,
+              "name": "osXos-0.2.10-osx-arm64.tar.gz",
+              "size": 56375869,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.10/osXos-0.2.10-osx-arm64.tar.gz",
+              "digest": "sha256:9e46203193be6f440fbf5294939ac6b35cc118d64ad98cd3f95edde8f95772fc"
+            },
+            {
+              "id": 807486676,
+              "name": "osXos-0.2.10-osx-x64.tar.gz",
+              "size": 58651126,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.10/osXos-0.2.10-osx-x64.tar.gz",
+              "digest": "sha256:6146571995ec3af67468c3837e8a9ca9ce0dc066b5ffd84d1fba53cd8b2deed4"
+            },
+            {
+              "id": 807486671,
+              "name": "osXos-Setup-0.2.10.exe",
+              "size": 66653851,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.10/osXos-Setup-0.2.10.exe",
+              "digest": "sha256:a87278739136a3e3ef6931c464c344d719044420d727344dc5ececc108b31615"
+            }
+          ]
+        },
         {
           "tag_name": "v0.2.9",
           "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.9",
