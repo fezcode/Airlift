@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-30T09:08:35.438Z",
+  "generated": "2026-11-30T13:01:35.837Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1110,6 +1110,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.95.0",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.95.0",
+          "body": "## New\n\n- **Paste images:** Ctrl+V (Cmd+V on macOS) with an image on the clipboard, such as a screenshot or \"Copy image\" from a browser, saves it as `images/<note>-<time>.png` next to the note. It inserts the `![](images/...)` line for you. Text on the clipboard still pastes as text. On Linux this needs `wl-paste` (Wayland) or `xclip` (X11).\n- **Export PDF:** File → Export PDF writes `note.pdf` next to the note, using an installed Edge, Chrome, Chromium or Brave in the background. Edge comes with Windows. Without one of these browsers, Descry writes the HTML instead and tells you how to print it. Export HTML is in the File menu too (Ctrl+Shift+E), and both now print cleanly: images fit the page, tables get borders, and there are page margins.\n- **Live sidebar:** files added, renamed or deleted outside Descry (Explorer, Finder, git, sync tools) appear on their own, with no refresh. Your OS reports the changes, so an idle Descry uses no CPU for this.\n- **Image files:** opening an image shows it with its size and the `![](...)` line to embed it, from a note in the same folder or at the top of the vault. A copy button copies the line.\n- **Local images display reliably:**\n  - paths relative to the note;\n  - `%20`-style names;\n  - `/images/...` from the vault root;\n  - Obsidian's `![[pic.png]]`, found anywhere in the vault;\n  - a plain link to a picture, `[label](./images/shot.png)`, which now shows the picture under the link.\n- **Path completion:** type `](` and Descry suggests files relative to the note, only images after `![`. Enter inserts the path.\n\n## Fixes\n\n- **macOS:** Cmd+E (and Cmd+B, Cmd+\\\\) did nothing. The keystroke ran its action twice, once as a shortcut and once through the menu. The View menu item already worked.\n- Numbered lists show their numbers in preview, not bullets.\n- An image at the end of a list item no longer leaves an empty bullet behind.\n- Dialogs no longer redraw 60 times a second while they wait. In a VM or remote desktop, an open \"File changed outside Descry\" dialog cost half a CPU core.\n\n## Downloads\n\n- `Descry-Setup-0.95.0.exe` — Windows installer\n- `Descry-0.95.0-windows-x64-portable.zip` — Windows portable\n- `Descry-0.95.0.dmg` / `Descry-0.95.0-macos-arm64.zip` — macOS (Apple silicon, macOS 15+)\n- `Descry-0.95.0-x86_64.AppImage` — Linux\n- `SHA256SUMS.txt` — checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
+          "published_at": "2026-11-30T13:01:04Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 812705189,
+              "name": "Descry-Setup-0.95.0.exe",
+              "size": 23088864,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.95.0/Descry-Setup-0.95.0.exe",
+              "digest": "sha256:544b1666c5bffef8a1f7942e6d45178342a6aa50b3b4fe8d82b5297e7a237d3f"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.94.3",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.94.3",
           "body": "## Sidebar lists every file\n\n- **Every file in the vault is now listed.** Files Descry can't open (`.json`, `.diff`, ...) are shown dimmed. Opening one is refused with a notice, but you can still move, rename, delete and reveal it. Search, the graph, tags, wiki links, quick switch and the plugin API still see notes and images only.\n- **Files under the wrong folder:** a folder's files no longer appear under a sibling whose name extends it (`ASTR-400` / `ASTR-400-2026-10-07`), and collapsing such a folder now hides its files.\n\n## File-handling fixes\n\n- **Overwrites:**\n  - Rename and move no longer silently replace an existing file of the same name.\n  - Save As asks before overwriting an existing file.\n- **Images:** renaming an image, or using Save As with one open, could replace the picture with text. Files are now moved, and an image is never written as text.\n- **Open tabs:** tabs follow files that are renamed, moved or deleted, including files inside a renamed or deleted folder. Before, clicking the file opened a second tab and saving recreated the old file.\n- **Links:** renaming a note now really reloads open notes whose `[[links]]` were rewritten, so the next save no longer puts the old links back. Notes with unsaved edits are left alone and reported.\n- **Failed saves:** a failed save (for example a full disk) is reported instead of being shown as saved.\n- **Startup:** launching with no saved session no longer tries to open a folder as a note.\n- **Looping links:** a linked folder that points back to its own ancestor is no longer listed over and over.\n\n## Downloads\n\n- `Descry-Setup-0.94.3.exe` — Windows installer\n- `Descry-0.94.3-windows-x64-portable.zip` — Windows portable\n- `Descry-0.94.3.dmg` / `Descry-0.94.3-macos-arm64.zip` — macOS (Apple silicon, macOS 15+)\n- `Descry-0.94.3-x86_64.AppImage` — Linux\n- `SHA256SUMS.txt` — checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
@@ -1816,24 +1834,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.84.0/Descry-Setup-0.84.0.exe",
               "digest": "sha256:6f9716d7a0975d6027dc7341b5ff3843433740928c67e7b8f704584e980b90a6"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.83.0",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.83.0",
-          "body": "## Plugins\n- **Typed plugin settings** — `descry.config(key, default, {type, desc, choices, min, max})` gives every plugin a real settings modal (toggles, choice cycling, validated number/text prompts, reset per key / reset all) and a compact value editor in the Plugins overlay.\n- **API additions** — `descry.confirm`, `descry.prompt`, `descry.invoke`, `descry.log`, `descry.edit_mode()`, `descry.theme()`, `descry.clipboard.get/set`, `descry.config_set`, `descry.vault.dir()` / `refresh()`, `descry.buffer.selection_range()` / `set_selection()` / `line_count()`, `descry.version`, `descry.notify(msg, ms)`; events `mode_change`, `vault_change`, `config_change`. See `docs/plugins.md`.\n- **rainbow** has a real on/off switch (`rainbow.enabled`) plus hue step / saturation; decorations are cleared on plugin reload/disable so colours never linger.\n- **format** — `format.max_column` (wrap width) and `format.max_line` (max consecutive blank lines kept).\n- Plugins overlay: scrolling clamps to the content; per-plugin **settings** chip; new plug button in the top-right row.\n\n## UI\n- Tooltips (what it does + live shortcut) on every top-right button.\n- Font **style** (Regular / Bold / Italic / Bold Italic) per IDE, preview and editor font.\n- **Rounded window corners** option (Windows 11, compositor anti-aliased).\n- Sidebar delete uses the in-app confirm; **folders with contents** can be deleted — Recycle Bin on Windows, with an item count in the prompt.\n- Dropping files offers **Copy to vault / Open / Cancel**.\n- Sidebar context menu **Refresh**; File menu **Reload from disk** and **Associate .md files…** (per-user registry on Windows, xdg-mime on Linux); palette actions `reload_file`, `associate_md`.\n- Folder-picker context menu rows highlight on hover.\n- Hover tints and the sidebar resize cursor no longer leak through menus, overlays or modals.\n- `---` / `***` render as a straight horizontal rule in preview.\n- `.txt` and `.markdown` notes are listed in the sidebar.\n\n## Fixes\n- **New file**: a use-after-free in `vault_scan` (freeing its own `dir` argument) made the vault appear to change after creating a file; `.md` is appended when no extension is typed (`.txt` kept); parent folders expand and scroll to the new note; it opens in edit mode; collapsed folders survive rescans.\n- Rename/delete no longer read freed vault items after the rescan.\n",
-          "published_at": "2026-08-30T04:44:56Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 536157320,
-              "name": "Descry-Setup-0.83.0.exe",
-              "size": 21020528,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.83.0/Descry-Setup-0.83.0.exe",
-              "digest": "sha256:384e910ee899283ebfff7bc94d8c9b9107668dbb6a6ce8f21ffcf9f398b49500"
             }
           ]
         }
