@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-30T13:01:35.837Z",
+  "generated": "2026-11-30T15:12:11.424Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1110,6 +1110,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.96.0",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.96.0",
+          "body": "## New\n\n- **Formatting shortcuts:**\n  - Ctrl+B (with text selected), Ctrl+I and Ctrl+` toggle bold, italic and code. Press again to remove.\n  - Ctrl+K makes a link, using the URL on the clipboard if there is one.\n  - Pasting a URL over selected text turns the text into a link.\n- **Line editing:**\n  - Alt+Up / Alt+Down move lines.\n  - Shift+Alt+Down / Up duplicate them.\n  - Tab / Shift+Tab indent and outdent selections and list items.\n  - Each of these undoes in one step.\n- **Insert Table** (Edit menu or command palette) asks for a size such as `3x4` and inserts an aligned blank table. With rows selected that you copied from a spreadsheet or a CSV, it turns them into a Markdown table instead.\n- **Wrap Wide Tables** (View menu): wide tables in preview wrap their cells to fit instead of scrolling sideways.\n- **Auto Save** (File menu, off by default): saves a note a second after you stop typing, when you switch tabs, and when Descry loses focus. It never saves over a file that changed on disk in the meantime.\n- **Zoom:** Ctrl+= / Ctrl+- / Ctrl+0 or Ctrl+wheel. Descry remembers the zoom level.\n- **Reopen Closed Tab:** Ctrl+Shift+T. The Colors screen is still in the menu.\n- **Sidebar right-click:** Copy path and Copy link (`[[note]]`, `![](images/x.png)`).\n- **Status bar:** shows how many words are selected.\n\n## Fixes\n\n- A list item followed by a nested list lost its own text in preview. Only the children showed, and a numbered parent like \"1. …\" vanished. The same happened with a code block, quote or table inside a list item.\n- **macOS:** the bundled plugins, including the Markdown formatter, were missing from the app.\n\n## Downloads\n\n- `Descry-Setup-0.96.0.exe`: Windows installer\n- `Descry-0.96.0-windows-x64-portable.zip`: Windows portable\n- `Descry-0.96.0.dmg` / `Descry-0.96.0-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.96.0-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
+          "published_at": "2026-11-30T15:11:46Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 813198099,
+              "name": "Descry-Setup-0.96.0.exe",
+              "size": 23101061,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.96.0/Descry-Setup-0.96.0.exe",
+              "digest": "sha256:428fd215f14848964332cb44a945943ceec1c9d334a95c4176fd45b3dba77303"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.95.0",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.95.0",
           "body": "## New\n\n- **Paste images:** Ctrl+V (Cmd+V on macOS) with an image on the clipboard, such as a screenshot or \"Copy image\" from a browser, saves it as `images/<note>-<time>.png` next to the note. It inserts the `![](images/...)` line for you. Text on the clipboard still pastes as text. On Linux this needs `wl-paste` (Wayland) or `xclip` (X11).\n- **Export PDF:** File → Export PDF writes `note.pdf` next to the note, using an installed Edge, Chrome, Chromium or Brave in the background. Edge comes with Windows. Without one of these browsers, Descry writes the HTML instead and tells you how to print it. Export HTML is in the File menu too (Ctrl+Shift+E), and both now print cleanly: images fit the page, tables get borders, and there are page margins.\n- **Live sidebar:** files added, renamed or deleted outside Descry (Explorer, Finder, git, sync tools) appear on their own, with no refresh. Your OS reports the changes, so an idle Descry uses no CPU for this.\n- **Image files:** opening an image shows it with its size and the `![](...)` line to embed it, from a note in the same folder or at the top of the vault. A copy button copies the line.\n- **Local images display reliably:**\n  - paths relative to the note;\n  - `%20`-style names;\n  - `/images/...` from the vault root;\n  - Obsidian's `![[pic.png]]`, found anywhere in the vault;\n  - a plain link to a picture, `[label](./images/shot.png)`, which now shows the picture under the link.\n- **Path completion:** type `](` and Descry suggests files relative to the note, only images after `![`. Enter inserts the path.\n\n## Fixes\n\n- **macOS:** Cmd+E (and Cmd+B, Cmd+\\\\) did nothing. The keystroke ran its action twice, once as a shortcut and once through the menu. The View menu item already worked.\n- Numbered lists show their numbers in preview, not bullets.\n- An image at the end of a list item no longer leaves an empty bullet behind.\n- Dialogs no longer redraw 60 times a second while they wait. In a VM or remote desktop, an open \"File changed outside Descry\" dialog cost half a CPU core.\n\n## Downloads\n\n- `Descry-Setup-0.95.0.exe` — Windows installer\n- `Descry-0.95.0-windows-x64-portable.zip` — Windows portable\n- `Descry-0.95.0.dmg` / `Descry-0.95.0-macos-arm64.zip` — macOS (Apple silicon, macOS 15+)\n- `Descry-0.95.0-x86_64.AppImage` — Linux\n- `SHA256SUMS.txt` — checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
@@ -1118,12 +1136,52 @@
           "draft": false,
           "assets": [
             {
+              "id": 812727996,
+              "name": "Descry-0.95.0-macos-arm64.zip",
+              "size": 4963853,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.95.0/Descry-0.95.0-macos-arm64.zip",
+              "digest": "sha256:db2b4f61f322ed50c049ad960a44f2ac18a568ea0ab8a167b40fd1890d83a5e3"
+            },
+            {
+              "id": 812727998,
+              "name": "Descry-0.95.0-windows-x64-portable.zip",
+              "size": 7540116,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.95.0/Descry-0.95.0-windows-x64-portable.zip",
+              "digest": "sha256:815162a631baf3bb0990c2ee2169486c9578553cdfd71b6361cce68149245aca"
+            },
+            {
+              "id": 812727995,
+              "name": "Descry-0.95.0-x86_64.AppImage",
+              "size": 6138360,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.95.0/Descry-0.95.0-x86_64.AppImage",
+              "digest": "sha256:4f452b0b9a49d3d6ae84712dd7d4ceaf92a2d26bfd14e2144139abf729173539"
+            },
+            {
+              "id": 812727999,
+              "name": "Descry-0.95.0.dmg",
+              "size": 5445736,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.95.0/Descry-0.95.0.dmg",
+              "digest": "sha256:5ecc205c0fca5ae99e17a78a857969c1178294316db6840d3dae93512a7c10d4"
+            },
+            {
               "id": 812705189,
               "name": "Descry-Setup-0.95.0.exe",
               "size": 23088864,
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.95.0/Descry-Setup-0.95.0.exe",
               "digest": "sha256:544b1666c5bffef8a1f7942e6d45178342a6aa50b3b4fe8d82b5297e7a237d3f"
+            },
+            {
+              "id": 812728080,
+              "name": "SHA256SUMS.txt",
+              "size": 471,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.95.0/SHA256SUMS.txt",
+              "digest": "sha256:5a13f42e33cf0df4ffd369f18b8e9b589fd132a576e378c9ad443c408785c8f3"
             }
           ]
         },
@@ -1816,24 +1874,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.84.1/Descry-Setup-0.84.1.exe",
               "digest": "sha256:390027ee1593f9fdeb1628eb2a06ccf6b0a1b65687040fda14d1810fc980dddf"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.84.0",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.84.0",
-          "body": "## Anti-aliased icons\n\nEvery UI icon (toolbar, sidebar tree, quick switcher, window controls) is now rasterized with proper software supersampling and blitted 1:1 at device resolution — no more stair-stepped circles or dotted diagonals. On Retina / HiDPI the icons render at native device pixels instead of a scaled-up texture.\n\n- Window controls (minimize / maximize / restore / close) redrawn on a pixel grid: crisp 1px lines at their native 12px.\n- Tiny glyphs (macOS traffic lights) get a 1px minimum stroke so they no longer fade to a gray smear.\n\n## Filled icons for selected / active states\n\n- Sidebar and quick-switcher: the selected file / folder row shows a solid glyph.\n- Toolbar: Outline (pinned), Split preview and Plugins toggles switch to filled variants while active; the Sidebar toggle's filled pane now follows the frame's rounded corners.\n\n## Internals\n\n- New `src/icon_raster.c` (SDL-free SVG → RGBA pipeline with knockout layers) and `tests/test_icons.c` unit tests (`build.ps1 -Tests`).\n",
-          "published_at": "2026-08-31T03:13:22Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 537374436,
-              "name": "Descry-Setup-0.84.0.exe",
-              "size": 21035422,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.84.0/Descry-Setup-0.84.0.exe",
-              "digest": "sha256:6f9716d7a0975d6027dc7341b5ff3843433740928c67e7b8f704584e980b90a6"
             }
           ]
         }
