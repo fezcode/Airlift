@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-30T17:04:06.548Z",
+  "generated": "2026-11-30T18:17:52.319Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1110,6 +1110,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.97.0",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.97.0",
+          "body": "## New\n\n- **Ember theme** (Settings → Theme): the editor shown on fezcode.com/projects/descry.\n  - Near-black warm background, cream text, ember-orange links and cursor.\n  - Preview links get a dotted underline.\n  - `#tags` are teal, on teal chips, and inline code sits on a dark chip.\n  - Blockquotes get an orange bar.\n\n## Downloads\n\n- `Descry-Setup-0.97.0.exe`: Windows installer\n- `Descry-0.97.0-windows-x64-portable.zip`: Windows portable\n- `Descry-0.97.0.dmg` / `Descry-0.97.0-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.97.0-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
+          "published_at": "2026-11-30T18:17:26Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 813869597,
+              "name": "Descry-Setup-0.97.0.exe",
+              "size": 23102567,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.97.0/Descry-Setup-0.97.0.exe",
+              "digest": "sha256:ae56595f1e9d369e196da33b26c896a73fcc993f1c0426759ece6401298ca6c0"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.96.0",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.96.0",
           "body": "## New\n\n- **Formatting shortcuts:**\n  - Ctrl+B (with text selected), Ctrl+I and Ctrl+` toggle bold, italic and code. Press again to remove.\n  - Ctrl+K makes a link, using the URL on the clipboard if there is one.\n  - Pasting a URL over selected text turns the text into a link.\n- **Line editing:**\n  - Alt+Up / Alt+Down move lines.\n  - Shift+Alt+Down / Up duplicate them.\n  - Tab / Shift+Tab indent and outdent selections and list items.\n  - Each of these undoes in one step.\n- **Insert Table** (Edit menu or command palette) asks for a size such as `3x4` and inserts an aligned blank table. With rows selected that you copied from a spreadsheet or a CSV, it turns them into a Markdown table instead.\n- **Wrap Wide Tables** (View menu): wide tables in preview wrap their cells to fit instead of scrolling sideways.\n- **Auto Save** (File menu, off by default): saves a note a second after you stop typing, when you switch tabs, and when Descry loses focus. It never saves over a file that changed on disk in the meantime.\n- **Zoom:** Ctrl+= / Ctrl+- / Ctrl+0 or Ctrl+wheel. Descry remembers the zoom level.\n- **Reopen Closed Tab:** Ctrl+Shift+T. The Colors screen is still in the menu.\n- **Sidebar right-click:** Copy path and Copy link (`[[note]]`, `![](images/x.png)`).\n- **Status bar:** shows how many words are selected.\n\n## Fixes\n\n- A list item followed by a nested list lost its own text in preview. Only the children showed, and a numbered parent like \"1. …\" vanished. The same happened with a code block, quote or table inside a list item.\n- **macOS:** the bundled plugins, including the Markdown formatter, were missing from the app.\n\n## Downloads\n\n- `Descry-Setup-0.96.0.exe`: Windows installer\n- `Descry-0.96.0-windows-x64-portable.zip`: Windows portable\n- `Descry-0.96.0.dmg` / `Descry-0.96.0-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.96.0-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
@@ -1888,32 +1906,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.85.0/Descry-Setup-0.85.0.exe",
               "digest": "sha256:e5210fea0e5ddb628435d0ae386485414500af4a64a4cfa0b7f341c1edaf7f07"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.84.1",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.84.1",
-          "body": "Installer rebuilt with [Forge](https://github.com/fezcode/Forge) 1.4.0 — no Descry changes since 0.84.0.\n\n### Installing over an existing copy\n- Shortcuts are now written natively (IShellLinkW) and always built from scratch instead of rewriting the existing `.lnk`, so repair, reinstall and upgrade over an existing Descry install complete cleanly. This is the path Forge 1.3.0 broke: `IPropertyStore.SetValue: Incorrect function` aborted the install mid-way and the rollback then removed the previous copy.\n- The install record (`installed_files.json`) is staged and committed only when the install succeeds, so a failed run can no longer corrupt the previous install's record.\n\n### Uninstall that never dead-ends\n- An `uninstall.json` plan records the install folder, shortcuts, registry keys and environment edits. If the install record is missing or partial, removal is reconstructed from the plan or the embedded manifest, and the Add/Remove Programs entry (both hives) and plan artifacts are always swept.\n- Stale Add/Remove Programs entries whose install folder is gone are cleaned up automatically and treated as a fresh install.\n- Per-user uninstalls no longer show a UAC prompt — `uninstall.exe` elevates only when the install actually needs it (per-machine / Program Files).\n\n### Housekeeping\n- The wizard's WebView2 profile lives in `%TEMP%\\forge-webview\\<app id>` and is removed on exit, instead of leaving a `%APPDATA%\\<Setup exe name>\\` folder behind for every version.\n- The install directory is validated (absolute, not a protected root), wizard errors are shown in a message box, and `--dir` works for GUI installs too.\n\nAn existing 0.84.0 install still carries the old uninstaller — install 0.84.1 over it and the new one takes over.\n",
-          "published_at": "2026-09-01T05:07:56Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 539191620,
-              "name": "Descry-0.84.1.dmg",
-              "size": 3544490,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.84.1/Descry-0.84.1.dmg",
-              "digest": "sha256:a581bb4ff6638b977a158a53ead9e6d576ea6c52a281a681764342217df6f347"
-            },
-            {
-              "id": 539008457,
-              "name": "Descry-Setup-0.84.1.exe",
-              "size": 21063024,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.84.1/Descry-Setup-0.84.1.exe",
-              "digest": "sha256:390027ee1593f9fdeb1628eb2a06ccf6b0a1b65687040fda14d1810fc980dddf"
             }
           ]
         }
