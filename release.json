@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-29T07:24:07.295Z",
+  "generated": "2026-11-30T08:48:14.407Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1110,6 +1110,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.94.3",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.94.3",
+          "body": "## Sidebar lists every file\n\n- **Every file in the vault is now listed.** Files Descry can't open (`.json`, `.diff`, ...) are shown dimmed. Opening one is refused with a notice, but you can still move, rename, delete and reveal it. Search, the graph, tags, wiki links, quick switch and the plugin API still see notes and images only.\n- **Files under the wrong folder:** a folder's files no longer appear under a sibling whose name extends it (`ASTR-400` / `ASTR-400-2026-10-07`), and collapsing such a folder now hides its files.\n\n## File-handling fixes\n\n- **Overwrites:**\n  - Rename and move no longer silently replace an existing file of the same name.\n  - Save As asks before overwriting an existing file.\n- **Images:** renaming an image, or using Save As with one open, could replace the picture with text. Files are now moved, and an image is never written as text.\n- **Open tabs:** tabs follow files that are renamed, moved or deleted, including files inside a renamed or deleted folder. Before, clicking the file opened a second tab and saving recreated the old file.\n- **Links:** renaming a note now really reloads open notes whose `[[links]]` were rewritten, so the next save no longer puts the old links back. Notes with unsaved edits are left alone and reported.\n- **Failed saves:** a failed save (for example a full disk) is reported instead of being shown as saved.\n- **Startup:** launching with no saved session no longer tries to open a folder as a note.\n- **Looping links:** a linked folder that points back to its own ancestor is no longer listed over and over.\n\n## Downloads\n\n- `Descry-Setup-0.94.3.exe` — Windows installer\n- `Descry-0.94.3-windows-x64-portable.zip` — Windows portable\n- `Descry-0.94.3.dmg` / `Descry-0.94.3-macos-arm64.zip` — macOS (Apple silicon, macOS 15+)\n- `Descry-0.94.3-x86_64.AppImage` — Linux\n- `SHA256SUMS.txt` — checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
+          "published_at": "2026-11-30T08:47:51Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 811872772,
+              "name": "Descry-Setup-0.94.3.exe",
+              "size": 23075993,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.94.3/Descry-Setup-0.94.3.exe",
+              "digest": "sha256:f8c53cc50dca54d6bc8deb62282a93e48692951ba589345321ab523946114f1f"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.94.2",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.94.2",
           "body": "## Changes\n\n- **New `show_about` command:** opens the About box from the command palette (Ctrl+Shift+P) or a key you bind.\n- **About box:** it now lists the image libraries (libpng / libjpeg) in its stack line. Its key hint reads \"Enter / Esc to close\" instead of a yes/no hint that made no sense with only an OK button.\n- **Link prompt:** it shows the whole URL, wrapped across lines. Long links used to be cut off at the dialog's edge. A link too long to show in full is no longer opened.\n- **Menu-bar integration:** the Hisashi menu-bar connection now checks only that Hisashi runs in your own Windows login session, which is the check it can reliably make.\n- **Release notifications:** Airlift is notified when a release is published.\n\nSee [v0.94.1](https://github.com/fezcode/Descry/releases/tag/v0.94.1) for the self-contained packages and the security hardening.\n\n## Downloads\n\n- `Descry-Setup-0.94.2.exe` — Windows installer\n- `Descry-0.94.2-windows-x64-portable.zip` — Windows portable\n- `Descry-0.94.2.dmg` / `Descry-0.94.2-macos-arm64.zip` — macOS (Apple silicon, macOS 15+)\n- `Descry-0.94.2-x86_64.AppImage` — Linux\n- `SHA256SUMS.txt` — checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
@@ -1776,24 +1794,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.83.0/Descry-Setup-0.83.0.exe",
               "digest": "sha256:384e910ee899283ebfff7bc94d8c9b9107668dbb6a6ce8f21ffcf9f398b49500"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.82.2",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.82.2",
-          "body": "Installer rebuilt with Forge 1.2.0 — no app changes since 0.82.1.\n\n- Uninstaller: the Add/Remove Programs entry is removed from both registry hives, empty registry keys the installer created are pruned, shortcuts and emptied folders go with them, and a new **Also remove my settings and data** option purges `%APPDATA%\\fezcode\\Descry` (settings.lua, vault state) on request.\n- An existing 0.82.1 install still carries the old uninstaller — install 0.82.2 over it and the new one takes over.",
-          "published_at": "2026-08-30T04:16:39Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 536133056,
-              "name": "Descry-Setup-0.82.2.exe",
-              "size": 20995544,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.82.2/Descry-Setup-0.82.2.exe",
-              "digest": "sha256:872c1ba9d0698dbc953cc02deb6056afc4f8038cdb083b1fc73dea89509992fe"
             }
           ]
         }
