@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-30T20:46:16.122Z",
+  "generated": "2026-12-01T12:36:04.206Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1110,6 +1110,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.98.1",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.98.1",
+          "body": "## Fixes\n\n- **Opening files that are already in the vault:** opening a vault file from Finder (or dragging one into the window from the vault folder) now just opens it in a tab. It no longer asks whether to copy it into the vault. Files from outside the vault still get the prompt, and if you drop a mix, the prompt lists only the outside ones.\n\n## Downloads\n\n- `Descry-Setup-0.98.1.exe`: Windows installer\n- `Descry-0.98.1-windows-x64-portable.zip`: Windows portable\n- `Descry-0.98.1.dmg` / `Descry-0.98.1-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.98.1-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
+          "published_at": "2026-12-01T12:35:36Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 817359516,
+              "name": "Descry-Setup-0.98.1.exe",
+              "size": 23111520,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.98.1/Descry-Setup-0.98.1.exe",
+              "digest": "sha256:d8779649a55bd69b56245675284c23113f6b92d42fd6edbfdc746634cb6f408f"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.98.0",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.98.0",
           "body": "## New\n\n- **Theme picker:** Settings → Theme, Help → Themes… or `themes` in the command palette opens a grid with every theme drawn as a miniature window in its own colors.\n  - Type to filter (\"nba\", \"light\", \"ember\").\n  - Arrow keys preview the theme on the whole app as you move.\n  - Enter or a click keeps it; Esc or a click outside puts the old theme back.\n- **Font picker:** the IDE font, Text font and Code font rows open a grid where each font shows its name and sample text in itself.\n  - Monospace fonts get a `mono` tag, and the Code font grid shows a line of code (ligatures included).\n  - An \"Other font file…\" card picks any `.ttf` / `.otf` from disk.\n  - The mouse wheel no longer cycles themes or fonts by accident.\n\n## Fixes\n\n- **Scriptorium:** the cross-stitch border on panels no longer covers their contents (the command palette's prompt and scrollbar, the Plugins Reload button and others).\n- Rounded outlines (tooltips, panel edges) have smooth, anti-aliased corners instead of jagged ones.\n\n## Downloads\n\n- `Descry-Setup-0.98.0.exe`: Windows installer\n- `Descry-0.98.0-windows-x64-portable.zip`: Windows portable\n- `Descry-0.98.0.dmg` / `Descry-0.98.0-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.98.0-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
@@ -1936,40 +1954,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.86.1/Descry-Setup-0.86.1.exe",
               "digest": "sha256:64bcc0fbb7b70f0ee6d853a6a0980e7c5d21dc99edf3027db257a9179daca96a"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.86.0",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.86.0",
-          "body": "## Navigation\n- **Back / Forward** (`Ctrl+[` / `Ctrl+]`, also `Alt+←` / `Alt+→`) walk a browser-style history of visited locations — file, caret, scroll and mode. Every note open, tab switch and deliberate caret jump records where you were *leaving from*, so Back lands where you actually were rather than where you arrived. Pushing from mid-stack drops the forward entries, exactly like a browser.\n- **Go to line** (`Ctrl+G`), and **Last edit**, which jumps back to the caret at the last buffer mutation.\n- A new **Go menu** sits between View and Help: Back, Forward, Last edit, Go to File / Line / Heading / Tag, Follow link, Backlinks, Graph.\n\n## macOS: Cmd is the accelerator\n- Every shortcut uses ⌘ instead of Ctrl, and is *shown* that way — in the menus, the command palette, the chrome tooltips and the keybindings editor (`⌘⇧P`, in the platform's ⌃⌥⇧⌘ order). Control is left alone for the text motions macOS reserves it for.\n- Bindings are still **stored** with the portable `ctrl+` spelling, so a `settings.lua` moves between machines unchanged; only the physical key differs.\n- The native menu bar carries real ⌘ key equivalents — but only for rows whose action is right to run whatever has focus. The clipboard / undo / find family is deliberately excluded so those keystrokes still reach a focused text field, and only the first row to claim a combo gets it.\n- ⌘H is the system's \"hide application\" and never reaches an app, so **Find & Replace** also answers to the platform's own ⌥⌘F.\n\n## `#tag` relations\nTags are now the vault's second relation, alongside `[[wiki links]]`: where `[[…]]` points at one file, `#…` names a subject any number of notes can share.\n\n- **Highlighted and clickable in preview** — they were edit-mode-only before. Clicking one searches the vault; hovering shows where it goes.\n- **Auto-complete**: typing `#` mid-line lists every tag in the vault, fuzzy-filtered. Column 0 is left alone, since a `#` there is a heading marker, and an empty result closes the list rather than nagging.\n- **Paths in both pickers**: `[[` and `#` rows now carry a muted vault-relative path column (`notes/ideas/ml.md`, `+3` for tags used in more notes), as does the tag panel. Two notes called \"index\" in different folders stay distinguishable.\n- **Graph view** gains one node per tag, with an edge from every note that mentions it (frontmatter included). Click a note to open it, a tag to search for it.\n\nOne store backs the panel, the popup and the graph, so all three agree on what a tag is.\n\n## Internals\n- `KMOD_PRIMARY` and a single `build_keystr` mapping are the whole of the Cmd/Ctrl split; `MENU_COUNT` replaces the hardcoded `4`s across the title-bar strip and both native menu bars.\n- New `tags_post` pass in `markdown.c` produces `MdTag` spans, scanned per rendered line so a span can't run into the next paragraph.\n- `test_markdown` pins the tag rules — `C#` and `issue#12` stay plain, headings never read as tags, and a 63-byte name cap keeps a stray `#` from painting a line. `test_graph` covers node kinds, edge dedup and layout.\n\n## Downloads\n- **Windows** — `Descry-Setup-0.86.0.exe`\n- **macOS (Apple silicon)** — `Descry-0.86.0.dmg` (drag-to-Applications) or `Descry-0.86.0-macos-arm64.zip` (bare app bundle)\n\nThe macOS build is a self-contained arm64 `Descry.app` — SDL2, FreeType, HarfBuzz, libpng and libjpeg are bundled, so no Homebrew is needed. It is ad-hoc signed: first launch is right-click → Open.\n\n",
-          "published_at": "2026-09-04T09:33:59Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 544103919,
-              "name": "Descry-0.86.0-macos-arm64.zip",
-              "size": 3165727,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.86.0/Descry-0.86.0-macos-arm64.zip",
-              "digest": "sha256:8319b2d086a34c80a3e4b7a482e46af40cf9e46138184ed4a24245db28979c44"
-            },
-            {
-              "id": 544103920,
-              "name": "Descry-0.86.0.dmg",
-              "size": 3550139,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.86.0/Descry-0.86.0.dmg",
-              "digest": "sha256:4177b0493a678ee1c9e05d04dd2e20e448707643a5e677dbd19694168aecd83c"
-            },
-            {
-              "id": 544391382,
-              "name": "Descry-Setup-0.86.0.exe",
-              "size": 21070815,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.86.0/Descry-Setup-0.86.0.exe",
-              "digest": "sha256:e05d92850172223a322646b36aa67bab424a871c8d3bcec9060a4806166ebb16"
             }
           ]
         }
