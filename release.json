@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-04T19:55:30.560Z",
+  "generated": "2026-12-04T20:36:48.141Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -2824,6 +2824,48 @@
     "fezcode/osXos": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.2.11",
+          "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.11",
+          "body": "## osXos v0.2.11\n\n### ✨ Toggle Process Creation Logging\n- New switch in **System** (Windows): records every process start, with its full command line, as event **4688** in the Security event log.\n- Turning it on enables the Process Creation audit subcategory (by GUID, so it works on any Windows language), sets the documented `ProcessCreationIncludeCmdLine_Enabled` policy value, and grows the Security log to 100 MB when it is smaller.\n- Turning it off disables the audit and removes the value; recorded events stay until the log rolls over.\n- One elevated PowerShell script, shown on Review, with a single administrator prompt. The result is read back from the registry, not trusted from the exit code.\n- Handy for finding out what flashed a console window, or what an installer or build actually ran.\n\n### Platforms\n- Windows: built and tested (570 unit tests). The new switch is tested with fakes; it has not yet been flipped on a real machine.\n- macOS (arm64, x64) and Linux (x64): cross-compiled tarballs, never run on their own systems. This release changes nothing on them.",
+          "published_at": "2026-12-04T20:36:23Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 833858127,
+              "name": "osXos-0.2.11-linux-x64.tar.gz",
+              "size": 55723587,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.11/osXos-0.2.11-linux-x64.tar.gz",
+              "digest": "sha256:35f09df4f8e35ee7beb25f04ca78e9b8bbd16749ca8505a47654c20638eaa8bd"
+            },
+            {
+              "id": 833858135,
+              "name": "osXos-0.2.11-osx-arm64.tar.gz",
+              "size": 56376173,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.11/osXos-0.2.11-osx-arm64.tar.gz",
+              "digest": "sha256:e5cd67bd2092bc7c1abaa9d2a12d0b5b16a5760080f0ea28c2ff1d7f30997225"
+            },
+            {
+              "id": 833858123,
+              "name": "osXos-0.2.11-osx-x64.tar.gz",
+              "size": 58649157,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.11/osXos-0.2.11-osx-x64.tar.gz",
+              "digest": "sha256:030593681dba40fda6d901e6b238ec77630aaaf066c73e57150f34d1a3b56067"
+            },
+            {
+              "id": 833858124,
+              "name": "osXos-Setup-0.2.11.exe",
+              "size": 66659645,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.11/osXos-Setup-0.2.11.exe",
+              "digest": "sha256:d67d7d45531ada2ea20eb26e67df73567f292adbfa2e3afab491cc646ae73786"
+            }
+          ]
+        },
         {
           "tag_name": "v0.2.10",
           "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.10",
