@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-01T20:24:34.801Z",
+  "generated": "2026-12-04T19:50:54.720Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1110,6 +1110,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.98.2",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.98.2",
+          "body": "## Fixes\n\n- **Editor:** italic, bold and inline code that run past the edge of the window now keep their style on the wrapped part of the line. Before, the style stopped at the end of the first row.\n\n## Downloads\n\n- `Descry-Setup-0.98.2.exe`: Windows installer\n- `Descry-0.98.2-windows-x64-portable.zip`: Windows portable\n- `Descry-0.98.2.dmg` / `Descry-0.98.2-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.98.2-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
+          "published_at": "2026-12-04T19:50:27Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 833703710,
+              "name": "Descry-Setup-0.98.2.exe",
+              "size": 23111703,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.98.2/Descry-Setup-0.98.2.exe",
+              "digest": "sha256:e6101f34aa18bef8c78a77e39827fb3785eb208ba616698f661ec22507cd93bd"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.98.1",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.98.1",
           "body": "## Fixes\n\n- **Opening files that are already in the vault:** opening a vault file from Finder (or dragging one into the window from the vault folder) now just opens it in a tab. It no longer asks whether to copy it into the vault. Files from outside the vault still get the prompt, and if you drop a mix, the prompt lists only the outside ones.\n\n## Downloads\n\n- `Descry-Setup-0.98.1.exe`: Windows installer\n- `Descry-0.98.1-windows-x64-portable.zip`: Windows portable\n- `Descry-0.98.1.dmg` / `Descry-0.98.1-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.98.1-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
@@ -1976,24 +1994,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.87.0/Descry-Setup-0.87.0.exe",
               "digest": "sha256:6e95c848ba6a0b0e58ec612aa090167535e95c2109b329e5f2d583ac767376a8"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.86.1",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.86.1",
-          "body": "Two fixes for text and lists that outgrew the box they sit in.\n\n## Modal inputs scroll with the caret\nThe one-line input in the **folder picker**, the **rename popup** and the **prompt modal** drew its text at a fixed origin inside a clip rect. Type a path wider than the field and the caret — along with everything after it — was drawn outside the clip and simply disappeared; you were stuck looking at the head of the path with no way to see what you were typing.\n\nThe view now follows the caret. Walk right and the text slides under it; `Home` scrolls back to the start, `End` returns to the tail, and the caret always lands inside the field's padding rather than under its border. Selection highlighting moves with it.\n\nThe scroll math lives in a new pure `inputfield.c` — a `clamp` + `follow` pair in the same shape as the tab strip's, so the caret (which sits one glyph-width past the end of the string) can't be clamped half outside the field. `tests/test_inputfield.c` pins it: clamp bounds, short text that never scrolls, the caret at either end, an already-visible caret leaving the view alone, and a shrinking string re-clamping instead of parking in empty space.\n\n## The settings panel scrolls\nThe settings card sized itself from the row count alone and never consulted the window height, so in a short window the tail of the list — and the hint line under it — ran off the bottom edge with nothing to scroll and no way to reach them.\n\nThe card is capped at the window now, and the rows scroll inside it:\n\n- A **scrollbar**, drawn and dragged through the same helpers the colour picker and keybindings overlays use.\n- **Up / Down** keep the selected row in view instead of walking the selection off the panel.\n- The **wheel** scrolls once the list overflows, with `Shift`+wheel still adjusting the row under the cursor. When everything fits there is nothing to scroll, so the wheel adjusts exactly as it always has.\n\nOne `SettingsGeom` backs the renderer, the hit-test, the scrollbar and ensure-visible, so they can't drift apart — the same pattern the rest of the overlays follow.\n\n## Downloads\n- **Windows** — `Descry-Setup-0.86.1.exe`\n\nBoth fixes are in shared code, so the macOS build is affected too; the `.dmg` follows separately.\n",
-          "published_at": "2026-09-05T09:07:36Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 545617905,
-              "name": "Descry-Setup-0.86.1.exe",
-              "size": 21072135,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.86.1/Descry-Setup-0.86.1.exe",
-              "digest": "sha256:64bcc0fbb7b70f0ee6d853a6a0980e7c5d21dc99edf3027db257a9179daca96a"
             }
           ]
         }
