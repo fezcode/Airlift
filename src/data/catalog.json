@@ -448,6 +448,26 @@
       "defaultDirectory": "${LOCALAPPDATA}/Programs/Stagecraft",
       "homepage": "",
       "artifacts": []
+    },
+    {
+      "id": "com.fezcode.binder",
+      "name": "Binder",
+      "version": "0.1.1",
+      "publisher": "Fezcode",
+      "category": "Utilities",
+      "tagline": "A calm place for your files.",
+      "description": "A Finder-style file manager for Windows 11: folders that open in place, four views, Quick Look, colour tags, tabs, and undo for everything. It can stand in for File Explorer.",
+      "color": "#e8a0cf",
+      "icon": "/icons/com.fezcode.binder.ico",
+      "project": "Binder",
+      "repository": "fezcode/Binder",
+      "manifest": "Binder/forge.toml",
+      "platforms": [
+        "windows"
+      ],
+      "defaultDirectory": "${LOCALAPPDATA}/Programs/Binder",
+      "homepage": "https://github.com/fezcode/Binder",
+      "artifacts": []
     }
   ]
 }
