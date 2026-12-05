@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-05T17:56:58.231Z",
+  "generated": "2026-12-05T21:59:03.317Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -732,6 +732,47 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Beetle/releases/download/v0.1.0/Beetle-Setup-0.1.0.exe",
               "digest": "sha256:b43988ee17e3226724716f92b1ae9af244914b29ca6885c404a37cf27ea70b8d"
+            }
+          ]
+        }
+      ]
+    },
+    "fezcode/Binder": {
+      "available": true,
+      "releases": [
+        {
+          "tag_name": "v0.1.1",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.1",
+          "body": "## Fixes\n\n- **Settings tiles no longer flash on hover.** Pointing at a pane in Settings lit the tile up and faded it straight back out; it now shows a steady highlight while the pointer is on it.\n- **Settings move to `%APPDATA%\\fezcode\\Binder`**, where fezcode's desktop apps keep their preferences. Settings from 0.1.0 (in `%LOCALAPPDATA%\\Binder`) aren't carried over; Binder starts with its defaults.\n\n## Install\n\nDownload **Binder-Setup-0.1.1.exe** below and run it. Windows 11 x64; everything Binder needs is included.",
+          "published_at": "2026-12-05T21:30:24Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 838322691,
+              "name": "Binder-Setup-0.1.1.exe",
+              "size": 93466588,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.1/Binder-Setup-0.1.1.exe",
+              "digest": "sha256:2a5625682d7faae9fd751bf0a8dca68705ee9c5377dd0100ce0df5b42cbd8ba5"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.1.0",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.0",
+          "body": "The first release of Binder: a calm, Finder-style file manager for Windows 11.\n\n## Install\n\nDownload **Binder-Setup-0.1.0.exe** below and run it. Binder installs for your user only (no administrator rights needed) and includes everything it needs: there is no .NET or Windows App SDK to install separately. Windows 11 x64.\n\nTo use Binder instead of File Explorer, open Settings (Ctrl+,) and choose **Replace Explorer**. Uninstalling always puts File Explorer back.\n\n## What's in 0.1.0\n\n- **Four views:** List with folders that expand in place, Icons with real thumbnails, Columns and Gallery. Each folder remembers its own view, sort and grouping.\n- **Quick Look** with Space, and a preview pane for pictures, PDFs, audio, video and text.\n- **Colour tags** stored with the file on NTFS, with a sidebar place for each colour.\n- **Tabs**, live **search** with filters (`kind:`, `size:`, `date:`, `content:`) and saved searches.\n- **Places:** Recents, Shared, This PC, Network, the Recycle Bin with Put Back, and ZIP files you can browse like folders.\n- **File operations by Windows itself** (IFileOperation): copy, move, rename, delete, with conflict handling and **undo for everything**.\n- **Batch rename**, New Folder with Selection, Compress and Extract (ZIP, 7z, RAR, tar), lossless JPEG rotation, Make PDF, Get Info.\n- **Selection box** (and an option to start it on top of items), type-ahead selection.\n- **Path bar** with right-click menus, **Open in Terminal** with your choice of terminal (or a custom command).\n- **Settings** laid out like the classic macOS System Preferences: appearance (dark, light or automatic, accent colour, transparency, window buttons), sidebar, views, files, network drives, terminal, keyboard shortcuts and About.\n- **Replace File Explorer:** folders, drives and Win+E open in Binder, reversibly.",
+          "published_at": "2026-12-05T21:15:27Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 838280200,
+              "name": "Binder-Setup-0.1.0.exe",
+              "size": 93465659,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.0/Binder-Setup-0.1.0.exe",
+              "digest": "sha256:c880700f6925c4c91d7e8e32114cc5f482c29624d84e9b723d5db29b33941fe7"
             }
           ]
         }
