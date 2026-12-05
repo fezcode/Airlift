@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-04T20:36:48.141Z",
+  "generated": "2026-12-05T04:13:58.366Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -2824,6 +2824,48 @@
     "fezcode/osXos": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.2.12",
+          "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.12",
+          "body": "## osXos v0.2.12\n\n### ✨ Toggle Developer Tool Telemetry\n- One switch in **Privacy** sets each developer tool's documented opt-out variable for your account: GitHub CLI, .NET SDK, PowerShell 7, Next.js, Nuxt, Astro, Gatsby, Angular, Turborepo, Storybook, Expo, Yarn, Azure CLI, AWS SAM, Hugging Face, Gradio, HashiCorp checkpoint, vcpkg and Claude Code, plus `DO_NOT_TRACK`.\n- No administrator rights. Programs started afterwards see it; flip again to remove every variable.\n- Also stops the GitHub CLI's background telemetry uploader, which briefly opens a console window after gh commands.\n\n### ✨ Toggle VS Code & Editor Telemetry\n- Sets `\"telemetry.telemetryLevel\": \"off\"` in VS Code, Insiders, VSCodium, Cursor, Windsurf and Antigravity, whichever are installed.\n- Writes only that one line, so comments and the rest of settings.json stay as they were. Flip again for VS Code's default.\n\n### ✨ Toggle Codex Analytics\n- New **AI Assistants** switch: `[analytics] enabled = false` in `~/.codex/config.toml`, the setting Codex documents. One line written; flip again to hand it back to Codex's default.\n\n### ✨ Toggle App Telemetry (Visual Studio & Browsers)\n- Machine-wide policies for Visual Studio's Customer Experience Improvement Program, Edge diagnostic data, Chrome metrics, and Firefox and Thunderbird telemetry. Needs administrator rights (one prompt, shown on Review).\n\n### Platforms\n- Windows: built, 590 unit tests pass, and the installer was installed silently on a real machine. The new switches are tested with fakes and temporary files; they have not yet been flipped in the running app.\n- macOS (arm64, x64) and Linux (x64): cross-compiled tarballs, never run on their own systems. These switches are Windows-only.",
+          "published_at": "2026-12-05T04:13:32Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 835204690,
+              "name": "osXos-0.2.12-linux-x64.tar.gz",
+              "size": 55753420,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.12/osXos-0.2.12-linux-x64.tar.gz",
+              "digest": "sha256:1494c10969fcd178dd39883f6fb2734fbec3aabbacb050327b83f5cb8a34f73c"
+            },
+            {
+              "id": 835204689,
+              "name": "osXos-0.2.12-osx-arm64.tar.gz",
+              "size": 56411982,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.12/osXos-0.2.12-osx-arm64.tar.gz",
+              "digest": "sha256:70ec4d393517ba564c97697ad69607b8600bc3ce16ffc4fc1ef6d95b63406563"
+            },
+            {
+              "id": 835204688,
+              "name": "osXos-0.2.12-osx-x64.tar.gz",
+              "size": 58688603,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.12/osXos-0.2.12-osx-x64.tar.gz",
+              "digest": "sha256:545a93ccdd4d5c557ead4a0dd892f60a43a43046c3c83e6662731fb6d7b6576e"
+            },
+            {
+              "id": 835204692,
+              "name": "osXos-Setup-0.2.12.exe",
+              "size": 66684349,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.12/osXos-Setup-0.2.12.exe",
+              "digest": "sha256:20c3a2c5d4d221ccd73530c95a1a9b47b7d64be398b0de29d2cc1d58e6c70d91"
+            }
+          ]
+        },
         {
           "tag_name": "v0.2.11",
           "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.11",
