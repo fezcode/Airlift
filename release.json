@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-05T04:13:58.366Z",
+  "generated": "2026-12-05T17:07:28.574Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1110,6 +1110,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.98.3",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.98.3",
+          "body": "## Fixes\n\n- **Destructive buttons are red:** Discard, Delete, Remove, Overwrite and Don't save buttons in confirmation dialogs are solid red with white text in every theme. On Scriptorium the Discard button used to be almost invisible.\n- **The window's Close button waits for dialogs:** while a dialog, Settings, a picker or another popup is open, the title-bar ✕ does nothing and no longer turns red on hover. Minimize and maximize still work.\n\n## Downloads\n\n- `Descry-Setup-0.98.3.exe`: Windows installer\n- `Descry-0.98.3-windows-x64-portable.zip`: Windows portable\n- `Descry-0.98.3.dmg` / `Descry-0.98.3-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.98.3-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
+          "published_at": "2026-12-05T17:07:07Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 837499763,
+              "name": "Descry-Setup-0.98.3.exe",
+              "size": 23111813,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.98.3/Descry-Setup-0.98.3.exe",
+              "digest": "sha256:dc2b2d6142a6ce6e413776af3c0c36a1b401002be923a809764441754d28e94d"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.98.2",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.98.2",
           "body": "## Fixes\n\n- **Editor:** italic, bold and inline code that run past the edge of the window now keep their style on the wrapped part of the line. Before, the style stopped at the end of the first row.\n\n## Downloads\n\n- `Descry-Setup-0.98.2.exe`: Windows installer\n- `Descry-0.98.2-windows-x64-portable.zip`: Windows portable\n- `Descry-0.98.2.dmg` / `Descry-0.98.2-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.98.2-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
@@ -2016,24 +2034,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.88.0/Descry-Setup-0.88.0.exe",
               "digest": "sha256:82c9fcec46252789ce14da02a46d2e6d449a12fb563a731a836eac49db4ab842"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.87.0",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.87.0",
-          "body": "### Windows Defender false positives\n\nA freshly built `descry.exe` was being quarantined as\n`Trojan:Win32/Bearfoos.A!ml` — an ML verdict on an unsigned binary with no\nreputation, not a signature match. This release gives the classifier less to\nwork with and adds the durable fix:\n\n- **VERSIONINFO** — the exe now carries a full company / product /\n  description / version block. `src/version.h` owns the version string and\n  CMake parses it back out, so the resource can't drift from the running app.\n- **PE hardening** — linked with `--dynamicbase --high-entropy-va\n  --nxcompat`. MinGW's `ld` leaves ASLR and DEP off by default.\n- **Tighter plugin sandbox** — `os.execute`, `os.exit`, `io.popen` and\n  `package.loadlib` are removed from the Lua host. Nothing in the documented\n  plugin surface needs to spawn a process, load a DLL or take the app down.\n  `io.open`, `os.time`, `os.date`, `os.getenv` and the rest stay.\n- **Unstripped installer** — Forge no longer builds with `-s -w`.\n- **Code signing** — `tools/sign.ps1` Authenticode-signs from\n  `DESCRY_SIGN_THUMBPRINT` / `DESCRY_SIGN_PFX`, and `build.ps1 -Sign` routes\n  the exe and installer through it. `tools/make-dev-cert.ps1` mints a local\n  self-signed cert; `tools/dev-defender-setup.ps1` un-quarantines `build/`\n  and `dist/` mid-iteration.\n\n> **Note for plugin authors:** if a plugin called `os.execute` or `io.popen`,\n> it will now fail. That is deliberate.\n\n### Fixed\n\n- Context menus no longer hide their last row behind the status bar. Popups\n  clamped to the window bottom, but the status bar is painted after them, so\n  a sidebar right-click low in the window had its last item sliced in half.\n  Every popup — sidebar, editor, preview, tab, title-bar dropdowns and the\n  recent-vaults submenu — now clamps to the top of the status bar.\n\n---\n\nThe `Descry-Setup-0.87.0.exe` asset below is **unsigned**; the signing\npipeline ships in this release but a certificate does not. Windows\nSmartScreen will still warn on first run.\n",
-          "published_at": "2026-09-07T18:07:53Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 549188330,
-              "name": "Descry-Setup-0.87.0.exe",
-              "size": 25985560,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.87.0/Descry-Setup-0.87.0.exe",
-              "digest": "sha256:6e95c848ba6a0b0e58ec612aa090167535e95c2109b329e5f2d583ac767376a8"
             }
           ]
         }
