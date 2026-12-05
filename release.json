@@ -1,10 +1,28 @@
 {
   "schema": 1,
-  "generated": "2026-12-05T21:59:03.317Z",
+  "generated": "2026-12-05T22:11:31.532Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.3.9",
+          "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.9",
+          "body": "## Airlift v0.3.9\n\n### ✨ Binder joins the shelf\n\n- **Binder** is now in the catalog under Utilities: a calm, Finder-style file manager for Windows 11, with folders that open in place, four views, Quick Look, colour tags, tabs, and undo for everything. It can stand in for File Explorer.\n- Install it from Discover like any other app; its releases reach Airlift as soon as they are published.",
+          "published_at": "2026-12-05T22:11:17Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 838442935,
+              "name": "Airlift-Setup-0.3.9.exe",
+              "size": 93355167,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.3.9/Airlift-Setup-0.3.9.exe",
+              "digest": "sha256:5f92979e70c4220609fb7cb25b9e2c3daf015982a7deab37ed5d460a04b277a5"
+            }
+          ]
+        },
         {
           "tag_name": "v0.3.8",
           "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.8",
@@ -740,6 +758,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.2",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.2",
+          "body": "## New\n\n- **Quick Look, the Mac way.** Space opens a large preview with the name, kind and size, zoom buttons and Open. PDFs show every page, sharp and scrollable; pictures open at full resolution and zoom (Ctrl+wheel, Ctrl+= / Ctrl+- / Ctrl+0); video and audio play; text files show in full and can be selected and copied. Left and Right move through the folder.\n- **A custom accent colour.** Settings > Appearance has a rainbow swatch that opens a colour wheel with a hex field. Very light colours get dark text on selected rows.\n\n## Fixes\n\n- **Icons view fills in at once.** Tiles show their icon straight away and swap in the thumbnail when it's ready, instead of staying blank; slow folder thumbnails no longer hold up other icons.\n- **Typing a name to jump to it always works,** wherever focus is in the window (not only when the file list has it), and on Turkish systems \"i\" now finds names starting with \"I\".\n\n## Install\n\nDownload **Binder-Setup-0.1.2.exe** below and run it. Windows 11 x64; everything Binder needs is included.",
+          "published_at": "2026-12-05T22:06:02Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 838425487,
+              "name": "Binder-Setup-0.1.2.exe",
+              "size": 93473355,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.2/Binder-Setup-0.1.2.exe",
+              "digest": "sha256:a04212ab5d602a7823136656e740f07201c70debf92ab2680492fe80470aa730"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.1",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.1",
