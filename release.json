@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T22:28:39.482Z",
+  "generated": "2026-12-06T22:42:12.142Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -4457,6 +4457,24 @@
     "fezcode/tivi": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.5.5",
+          "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.5.5",
+          "body": "## tivi v0.5.5\n\n### Playlist end\n\n- **Next button disabled on the last item** — when nothing follows (no later item, Repeat all and Shuffle off) the next button dims and hovering it shows a hint: \"Last in playlist · R for repeat all\", or \"Nothing queued next\" for a single file. With Repeat all or Shuffle on it stays active.\n\n### Validation\n\n- Windows release build passed; the dimmed button and hover hint were checked in the running app.",
+          "published_at": "2026-12-06T22:41:48Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 842862063,
+              "name": "tivi-Setup-0.5.5.exe",
+              "size": 69618407,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.5.5/tivi-Setup-0.5.5.exe",
+              "digest": "sha256:7ca599c5c7a4b89b2c02205c7e96ccd559aa182452df80a4a4cd784ae20cd5e6"
+            }
+          ]
+        },
         {
           "tag_name": "v0.5.4",
           "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.5.4",
