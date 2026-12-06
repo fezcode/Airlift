@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T13:38:53.503Z",
+  "generated": "2026-12-06T14:16:56.709Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -758,6 +758,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.6",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.6",
+          "body": "## Changes\n\n- **Binder opens your home folder.** A new window now starts in your home folder instead of wherever you left off. To get the old behaviour back, turn on **Reopen the last folder** in Settings > General. Opening a specific folder (for example `binder D:\\Work`, a double-click, or Win+E when Binder replaces Explorer) still goes straight there.\n\n## Install\n\nDownload **Binder-Setup-0.1.6.exe** below and run it. Windows 11 x64; everything Binder needs is included.\n",
+          "published_at": "2026-12-06T14:16:33Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 841203250,
+              "name": "Binder-Setup-0.1.6.exe",
+              "size": 93477725,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.6/Binder-Setup-0.1.6.exe",
+              "digest": "sha256:56704562f806586d692cce759a86345b79f4cebe10d93365ee56942fedbf7303"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.5",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.5",
