@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T17:45:31.085Z",
+  "generated": "2026-12-06T22:28:39.482Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -4457,6 +4457,24 @@
     "fezcode/tivi": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.5.4",
+          "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.5.4",
+          "body": "## tivi v0.5.4\n\n### Media session integration\n\n- **tivi now shows up as a media app in Windows** — the volume/media flyout and lock screen show what's playing (title, play/pause state and progress), and the flyout's play/pause/next/previous buttons control tivi.\n- **Media keys go through Windows** — the keyboard's transport keys are routed to tivi only while it is the active media session, instead of being caught globally alongside other players. The old key hook remains as a fallback where the media session API is unavailable.\n- The flyout labels the session \"tivi\" (via the app's shell identity on its shortcuts).\n- macOS: the Now Playing widget shows the real title, state and progress.\n\n### Installer\n\n- Glass installer theme.\n\n### Validation\n\n- Windows release build passed; the global media session list reports tivi (`Fezcode.tivi`, Video, Playing, live position) while a file plays.",
+          "published_at": "2026-12-06T22:28:07Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 842819546,
+              "name": "tivi-Setup-0.5.4.exe",
+              "size": 69618036,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.5.4/tivi-Setup-0.5.4.exe",
+              "digest": "sha256:47ac726b44ab1f471349187a4bf4d795a4b541a093f88c770495e2ff2177a25e"
+            }
+          ]
+        },
         {
           "tag_name": "v0.5.3",
           "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.5.3",
