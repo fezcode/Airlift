@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T13:21:10.003Z",
+  "generated": "2026-12-06T13:38:53.503Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -758,6 +758,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.5",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.5",
+          "body": "## Fixes\n\n- **Windows-style window buttons line up with the toolbar.** Minimize, maximize and close now fill the toolbar's full height in the corner, so their symbols sit level with the toolbar buttons.\n- **No more double hover.** The window buttons and the Settings back and forward buttons light up once and stay lit while the pointer is on them, as the Settings tiles already do.\n\n## Install\n\nDownload **Binder-Setup-0.1.5.exe** below and run it. Windows 11 x64; everything Binder needs is included.\n",
+          "published_at": "2026-12-06T13:38:27Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 841078981,
+              "name": "Binder-Setup-0.1.5.exe",
+              "size": 93477005,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.5/Binder-Setup-0.1.5.exe",
+              "digest": "sha256:333827de6ecd20b37621f08b4cdfd3ed97cdfc3f33ef47e69959585b803fa796"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.4",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.4",
