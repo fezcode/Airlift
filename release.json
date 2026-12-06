@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T14:16:56.709Z",
+  "generated": "2026-12-06T17:45:31.085Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -4457,6 +4457,24 @@
     "fezcode/tivi": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.5.3",
+          "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.5.3",
+          "body": "## tivi v0.5.3\n\n### Fixes\n\n- **Fullscreen from a maximized window** — pressing F / double-clicking while the window is maximized (maximize button, Win+Up, snap to top) now goes fullscreen; leaving fullscreen returns to the maximized window.\n- **Screen stays awake during playback** — the display no longer sleeps while a video plays (audio-only playback keeps the system awake but lets the display sleep). The request is released on pause, stop or exit; no power settings are changed.\n\n### Validation\n\n- Windows release build passed; fullscreen-from-maximized verified in the real app (2560×1320 maximized → full 2560×1440 monitor cover → back to maximized).",
+          "published_at": "2026-12-06T17:45:04Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 841925450,
+              "name": "tivi-Setup-0.5.3.exe",
+              "size": 69612515,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.5.3/tivi-Setup-0.5.3.exe",
+              "digest": "sha256:68f1f5b05425369af8bbe22d47475e9222e6db27d2603b6e75ed84808b91cd57"
+            }
+          ]
+        },
         {
           "tag_name": "v0.5.2",
           "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.5.2",
