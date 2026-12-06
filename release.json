@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T00:29:32.045Z",
+  "generated": "2026-12-06T13:21:10.003Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -758,6 +758,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.4",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.4",
+          "body": "## New\n\n- **The `binder` command.** Type `binder` in any terminal to open a window, `binder .` to open the current folder, or `binder` followed by a path. It works in Windows Terminal, PowerShell, Command Prompt and Git Bash, and gives the prompt back straight away.\n- **Add binder to PATH, in Settings > Terminal.** A fresh install turns it on. If you're upgrading, turn it on there once. Only your own PATH changes, and no administrator rights are needed. Uninstalling Binder always takes it off again.\n\n## Install\n\nDownload **Binder-Setup-0.1.4.exe** below and run it. Windows 11 x64; everything Binder needs is included.\n",
+          "published_at": "2026-12-06T13:20:36Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 841017141,
+              "name": "Binder-Setup-0.1.4.exe",
+              "size": 93476205,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.4/Binder-Setup-0.1.4.exe",
+              "digest": "sha256:30a39a9f2bf41fe4e489645ad683880e472a6026a6dc2710202db5a9a479de66"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.3",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.3",
