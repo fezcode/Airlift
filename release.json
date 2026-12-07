@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-06T22:42:12.142Z",
+  "generated": "2026-12-07T00:00:37.214Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -758,6 +758,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.7",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.7",
+          "body": "## New\n\n- **Operations button.** File operations show up in a button on the left of the toolbar's right-hand group, with a progress ring while one runs. Click it for the running operation (progress, Cancel) and recent ones (done, cancelled, or what went wrong). It replaces the progress strip at the bottom.\n- **Open in New Window** in the right-click menus for files and folders, empty space, sidebar items and the path bar.\n- **Fit a column to its content** by double-clicking the divider after it.\n- **Back and Up select the folder you came from**, as in Finder.\n\n## Fixes\n\n- **Closing a tab no longer crashes Binder.** Also fixed: a crash when dragging Recycle Bin or ZIP items out of Binder.\n- **Typing a name to jump to it works every time.** Before, it depended on which part of the window had focus.\n- **Win+E stays with Binder after an update.** Installing used to hand Win+E back to File Explorer until you signed out.\n- **Every window refreshes after copy, move or delete**, not only the one that did it.\n\n## Faster\n\n- Opening big folders freezes the window for about half as long, and arrow keys, selection and type-to-find do far less work per key.\n- Folders that keep changing (downloads, builds) refresh at most about once a second.\n\n## Security\n\n- Extract All keeps Windows' \"downloaded from the internet\" mark on extracted files, so SmartScreen and Office Protected View still warn before they open.\n- The Hisashi menubar connection only accepts a server running as you, and only runs clicks for menu items Binder showed.\n- Open in Terminal refuses custom Windows PowerShell commands that would run a folder name as code, and keeps Windows Terminal from splitting a folder name on `;`.\n\n## Install\n\nDownload **Binder-Setup-0.1.7.exe** below and run it. Windows 11 x64; everything Binder needs is included.\n",
+          "published_at": "2026-12-07T00:00:12Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 843096587,
+              "name": "Binder-Setup-0.1.7.exe",
+              "size": 93487081,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.7/Binder-Setup-0.1.7.exe",
+              "digest": "sha256:ace6dab3c0581ee2e340e858cc235f0715bb4c0130b1c150b6ecb233c036c233"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.6",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.6",
