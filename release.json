@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-07T00:00:37.214Z",
+  "generated": "2026-12-08T22:06:40.959Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -912,6 +912,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.21.0",
+          "html_url": "https://github.com/fezcode/Cogas/releases/tag/v0.21.0",
+          "body": "## Cogas v0.21.0\n\n### Guides\n\n- A new Guides page: write down how you got past the part you were stuck on, with pictures, and read it back like a small reference book, with an outline, an index built from tags and marked terms, search, links between entries and a list of what refers to each.\n- Guides are plain folders of Markdown and 1280 x 720 pictures in a vault you place yourself. Paste a screenshot with Ctrl+V, drop a picture, or pick one; pictures are stripped of camera and location details.\n- \"Write a guide\" from any game in the library. Games are matched on Wikidata, so a guide follows the game across stores.\n\n### Publishing to cogas.fezcode.studio\n\n- Sign in from Settings or from a guide. Signing in happens on the site in your browser; Cogas never sees your password and keeps only a sign-in token, encrypted for your Windows account.\n- Publish a guide, publish changes as a new revision, take it down and show it again. Before anything is sent, Cogas checks what the site would refuse and says so.\n- When a correction is accepted on the site, Cogas notices and offers to take the site's revision.\n- \"From other players\": see what others published for the selected game, download a guide to read it, update it when a new revision comes out, or remove it. Your own published guides come back as yours to edit.\n\n### Themes\n\n- The Atelier and Binder chrome styles and their palettes.\n\n### Validation\n\n- All 827 tests passed, including an end-to-end run against the live cogas.fezcode.studio with a test account that was removed afterwards.\n\n## Install\n\nRun `Cogas-Setup-0.21.0.exe`. It installs per user to `%LOCALAPPDATA%\\Programs\\Cogas`; settings live in `%APPDATA%\\fezcode\\cogas`.\n\nWindows 10 or later, x64. Self-contained, no .NET install required.\n",
+          "published_at": "2026-12-08T22:06:02Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 852507680,
+              "name": "Cogas-Setup-0.21.0.exe",
+              "size": 69062112,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Cogas/releases/download/v0.21.0/Cogas-Setup-0.21.0.exe",
+              "digest": "sha256:1cab8727de24e3c9caf111354b349e386c376898fb1a67c191ea2fc7e68a7acf"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.20.3",
           "html_url": "https://github.com/fezcode/Cogas/releases/tag/v0.20.3",
           "body": "## Cogas v0.20.3\n\n### Remember library filters\n\n- Restore platform, genre, installed-only, search and collection filters when Cogas starts.\n- Remember the library's sort order and grid, small-icon or list layout.\n- Keep saved genre selections while metadata loads, restore renamed collections by ID, and clear deleted collection filters.\n- Save changes immediately so they survive closing Cogas right after changing a filter.\n\n### Validation\n\n- All 458 tests passed in Release configuration, including 9 new regression tests for filter persistence and startup behavior.\n- Built the self-contained Windows x64 installer and verified that its version matches the published app.\n",
@@ -1250,24 +1268,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Cogas/releases/download/v0.11.0/Cogas-Setup-0.11.0.exe",
               "digest": "sha256:0aa29899b18b02d478b30377fc673f05a87802a0c2343f7ec615cada5df26871"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.10.0",
-          "html_url": "https://github.com/fezcode/Cogas/releases/tag/v0.10.0",
-          "body": "The Store page grew a second half: a **Steam tab** that searches Steam's storefront and shows the store page — screenshots, price and discount, review summary, developer and publisher, minimum requirements — without leaving Cogas. Prices and availability follow the country configured in Settings, and visited pages are cached for a day, so browsing back through results costs nothing.\n\nThe Library stopped making you pay for its size up front:\n\n- **Tiles now page in as you scroll.** The cover grids can't virtualize (a wrapping panel builds every tile it's given), so a ~900-game library used to build ~900 tiles the moment the page opened — that multi-second freeze is gone. Search and filtering got snappier for the same reason.\n- **Clicking a Steam game fills the drawer from its store page** — description, developer and publisher, and the category line (Single-player · Steam Achievements · Full controller support…). Fetched only when you open the game, same as achievements, and cached for a day. Only real numeric Steam appids are looked up, so a title-derived id can never fetch the wrong game's page.\n- **Every cover now carries a store badge** in its bottom-left corner — the platform's colour dot and name — so a mixed library reads at a glance in both grid sizes.\n\nAlso fixed: in the list view, the **Play** button on installed rows squeezed the store and status columns leftwards, so those rows looked out of line with the rest. The button's column is now reserved on every row.\n\n## Install\n\nDownload **`Cogas-Setup-0.10.0.exe`** below and run it. Per-user install to `%LOCALAPPDATA%\\Programs\\Cogas`, no admin needed. Upgrading keeps your library, collections, play history, wishlist, custom cover art and settings — they live in `%APPDATA%\\fezcode\\cogas`.\n\n**Requirements:** Windows 10 or later, x64. Self-contained, no .NET install required.\n",
-          "published_at": "2026-08-27T21:39:31Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 532903224,
-              "name": "Cogas-Setup-0.10.0.exe",
-              "size": 69109158,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Cogas/releases/download/v0.10.0/Cogas-Setup-0.10.0.exe",
-              "digest": "sha256:5db4b69b11dc256bffdb24c3274ec2db0316f969e070481f49dfe7c8ad1665be"
             }
           ]
         }
