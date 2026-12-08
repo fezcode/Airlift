@@ -468,6 +468,26 @@
       "defaultDirectory": "${LOCALAPPDATA}/Programs/Binder",
       "homepage": "https://github.com/fezcode/Binder",
       "artifacts": []
+    },
+    {
+      "id": "com.fezcode.whdm",
+      "name": "WHDM",
+      "version": "1.0.1",
+      "publisher": "Fezcode",
+      "category": "Utilities",
+      "tagline": "Grab it. Keep it.",
+      "description": "A download manager that splits every file across many connections and resumes where it stopped, saves video or music from 1800+ sites, and makes an MP3 in one click.",
+      "color": "#d9c45a",
+      "icon": "/icons/com.fezcode.whdm.ico",
+      "project": "WarHeadDownloadManager",
+      "repository": "fezcode/WarHeadDownloadManager",
+      "manifest": "WarHeadDownloadManager/forge.toml",
+      "platforms": [
+        "windows"
+      ],
+      "defaultDirectory": "${LOCALAPPDATA}/Programs/WHDM",
+      "homepage": "https://github.com/fezcode/WarHeadDownloadManager",
+      "artifacts": []
     }
   ]
 }

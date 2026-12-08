@@ -30,6 +30,7 @@ const editorial = {
   texticle: ['Productivity', 'Open a folder. Start writing.', 'A quiet text editor with folder workspaces, tabs, and search that finds things across every file as you type.', '#ffb547'],
   Stagecraft: ['Creative', 'Write the demo. Get the video.', 'Turn a script into a polished demo video: Stagecraft drives the real app, records its window, and adds the zooms, cursor, captions and slides.', '#b8c5ac'],
   Binder: ['Utilities', 'A calm place for your files.', 'A Finder-style file manager for Windows 11: folders that open in place, four views, Quick Look, colour tags, tabs, and undo for everything. It can stand in for File Explorer.', '#e8a0cf'],
+  WarHeadDownloadManager: ['Utilities', 'Grab it. Keep it.', 'A download manager that splits every file across many connections and resumes where it stopped, saves video or music from 1800+ sites, and makes an MP3 in one click.', '#d9c45a'],
 };
 // A sibling project joins the shelf by inviting itself: a `properties.piml` holding `(airlift) true`.
 // Without that line a project stays out however complete its Forge manifest is, which is how work in
