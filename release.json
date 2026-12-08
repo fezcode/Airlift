@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-08T22:40:14.964Z",
+  "generated": "2026-12-08T22:57:37.878Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -930,6 +930,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.21.1",
+          "html_url": "https://github.com/fezcode/Cogas/releases/tag/v0.21.1",
+          "body": "## Cogas v0.21.1\n\n### Scores and prices are looked up once\n\n- A game's critic and player scores, price and genres are fetched the first time Cogas sees it, then read from the cache. Starting Cogas no longer goes back to the stores for games it already knows, including games where nothing was found.\n- The progress bar at startup counts only games that are actually being fetched.\n- **Sync library**, next to Rescan, looks every game up again. **Sync scores and price** in a game's right-click menu, and the sync button in its details panel, do the same for one game. A sync that cannot reach the stores keeps what was there.\n\n### Guides\n\n- Sign in to cogas.fezcode.studio from the bottom of the Guides page, as well as from Settings and from a guide's Publish panel.\n\n## Install\n\nRun `Cogas-Setup-0.21.1.exe`. It installs per user to `%LOCALAPPDATA%\\Programs\\Cogas`; settings live in `%APPDATA%\\fezcode\\cogas`.\n\nWindows 10 or later, x64. Self-contained, no .NET install required.\n",
+          "published_at": "2026-12-08T22:57:04Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 852678319,
+              "name": "Cogas-Setup-0.21.1.exe",
+              "size": 69075954,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Cogas/releases/download/v0.21.1/Cogas-Setup-0.21.1.exe",
+              "digest": "sha256:0dc0afacbb035c5017331057946f2fa1fa1f910f7fd7a8f76f471edecbbda6f7"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.21.0",
           "html_url": "https://github.com/fezcode/Cogas/releases/tag/v0.21.0",
           "body": "## Cogas v0.21.0\n\n### Guides\n\n- A new Guides page: write down how you got past the part you were stuck on, with pictures, and read it back like a small reference book, with an outline, an index built from tags and marked terms, search, links between entries and a list of what refers to each.\n- Guides are plain folders of Markdown and 1280 x 720 pictures in a vault you place yourself. Paste a screenshot with Ctrl+V, drop a picture, or pick one; pictures are stripped of camera and location details.\n- \"Write a guide\" from any game in the library. Games are matched on Wikidata, so a guide follows the game across stores.\n\n### Publishing to cogas.fezcode.studio\n\n- Sign in from Settings or from a guide. Signing in happens on the site in your browser; Cogas never sees your password and keeps only a sign-in token, encrypted for your Windows account.\n- Publish a guide, publish changes as a new revision, take it down and show it again. Before anything is sent, Cogas checks what the site would refuse and says so.\n- When a correction is accepted on the site, Cogas notices and offers to take the site's revision.\n- \"From other players\": see what others published for the selected game, download a guide to read it, update it when a new revision comes out, or remove it. Your own published guides come back as yours to edit.\n\n### Themes\n\n- The Atelier and Binder chrome styles and their palettes.\n\n### Validation\n\n- All 827 tests passed, including an end-to-end run against the live cogas.fezcode.studio with a test account that was removed afterwards.\n\n## Install\n\nRun `Cogas-Setup-0.21.0.exe`. It installs per user to `%LOCALAPPDATA%\\Programs\\Cogas`; settings live in `%APPDATA%\\fezcode\\cogas`.\n\nWindows 10 or later, x64. Self-contained, no .NET install required.\n",
@@ -1268,24 +1286,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Cogas/releases/download/v0.12.0/Cogas-Setup-0.12.0.exe",
               "digest": "sha256:98d51fcf417e0a656d5c6cd9d733b79363cf17814b4680f5cfe72677d642f2e4"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.11.0",
-          "html_url": "https://github.com/fezcode/Cogas/releases/tag/v0.11.0",
-          "body": "Steam stopped being just a search box. This release pulls the parts of Steam worth seeing into the tabs where they belong:\n\n- **The Steam tab now opens onto Steam's front page** — top sellers, specials and new releases fill the results column the moment the tab opens, each row tagged with the shelf it came from. Pick one for its page, or search as before. One keyless request, cached for an hour.\n- **The Deals tab grew a Steam Specials strip** — capsule cards with the price, the strikethrough original and the cut. It needs no key at all, so the tab has live deals in it even before an IsThereAnyDeal key is configured. Clicking a card opens the game's page on the Steam tab, inside Cogas.\n- **Your Steam wishlist appears in the Wishlist tab**, hand-ranked games first, then newest-added — with prices, discounts and release dates resolved through the store-page cache. Read-only on purpose: ranking and removing stay on Steam. Long wishlists show their first 40 and say so, to stay under Steam's storefront throttle on a cold cache; later sessions come from cache.\n- **Clicking your player card opens a native profile page** instead of a browser: avatar, name and level, four figures from the last scan — games on Steam, installed here, hours played, never started — and your most played and recently played lists. Built entirely from data Cogas already holds, so it opens instantly and costs no requests. \"Open on Steam\" is still there for the real thing.\n\nThe cover tiles' store badges now wear the platform's own color — Steam blue, GOG purple, Xbox green — with ink that flips light or dark to stay readable on each.\n\nAlso fixed: hovering the player card (and collection rows) could wash the sidebar out with a light hover under pale text. The culprit was Fluent's own pointer-over style winning by naming the template part our styles left anonymous; the sidebar's hover styles now name it too, so the dark hover always wins.\n\n## Install\n\nDownload **`Cogas-Setup-0.11.0.exe`** below and run it. Per-user install to `%LOCALAPPDATA%\\Programs\\Cogas`, no admin needed. Upgrading keeps your library, collections, play history, wishlist, custom cover art and settings — they live in `%APPDATA%\\fezcode\\cogas`.\n\n**Requirements:** Windows 10 or later, x64. Self-contained, no .NET install required.\n",
-          "published_at": "2026-08-27T22:03:45Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 532925551,
-              "name": "Cogas-Setup-0.11.0.exe",
-              "size": 69183052,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Cogas/releases/download/v0.11.0/Cogas-Setup-0.11.0.exe",
-              "digest": "sha256:0aa29899b18b02d478b30377fc673f05a87802a0c2343f7ec615cada5df26871"
             }
           ]
         }
