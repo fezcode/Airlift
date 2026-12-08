@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-08T22:06:40.959Z",
+  "generated": "2026-12-08T22:40:14.964Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -758,6 +758,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.8",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.8",
+          "body": "## Fixes\n\n- **One folder, one window.** Opening a folder from another app (a browser's \"Show in folder\", a double-click, `binder .`) could open the same folder several times while Binder was starting cold. Each request is now handed to the running Binder once, and the launch waits for it instead of giving up after 1.5 s.\n\n## Faster\n\n- **The first window appears almost at once.** When Binder runs in the background (\"Open folders with Binder\"), it quietly prepares a window a few seconds after sign-in. The first window you open uses it and shows up in about 0.15 s instead of several seconds.\n- **Opening a folder from outside Binder is quicker.** A new launch hands its folder to the running Binder before starting any of its interface, so it takes a fraction of a second.\n\n## Install\n\nDownload **Binder-Setup-0.1.8.exe** below and run it. Windows 11 x64; everything Binder needs is included.\n",
+          "published_at": "2026-12-08T22:39:47Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 852624132,
+              "name": "Binder-Setup-0.1.8.exe",
+              "size": 93489035,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.8/Binder-Setup-0.1.8.exe",
+              "digest": "sha256:b972721d0f919cd1ed178fe741ec74a9242105dec6587a9b8f277d007d17be2c"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.7",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.7",
