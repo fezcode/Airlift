@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-08T22:57:37.878Z",
+  "generated": "2026-12-08T23:18:43.051Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -5095,6 +5095,29 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/typewriter/releases/download/v0.2.0/typewriter.exe",
               "digest": "sha256:99039613aaadc85ccffc8eb40a156ddd4723eecbebc981229a687b4a952ca3c7"
+            }
+          ]
+        }
+      ]
+    },
+    "fezcode/WarHeadDownloadManager": {
+      "available": true,
+      "releases": [
+        {
+          "tag_name": "v1.0.0",
+          "html_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/tag/v1.0.0",
+          "body": "## What's new\r\n\r\nThe first release of WarHead Download Manager.\r\n\r\n### Fast, resumable downloads\r\nUp to 32 connections per file with dynamic segmentation: whenever a connection finishes its part, it takes over half of the largest part still downloading, so every connection stays busy to the end. Downloads resume after a pause, a crash or a reboot.\r\n\r\n### Video and music from 1800+ sites\r\nYouTube, Dailymotion, Vimeo, X, TikTok, SoundCloud, Twitch and every other site yt-dlp supports, plus embedded players and HLS/DASH streams. Choose a video quality and container, or switch to Audio for MP3, M4A, Opus, FLAC or WAV. More options:\r\n- Embed cover art, tags and chapters.\r\n- Add subtitles in your languages.\r\n- Cut sponsor segments.\r\n- Clip a time range.\r\n- Pick playlist items.\r\n\r\n### Nothing to set up\r\nWHDM finds yt-dlp and ffmpeg wherever they are, or installs them on first start, and keeps its own yt-dlp current. Neither ever has to be on PATH.\r\n\r\n### Built for Windows\r\nWinUI 3 with an olive-drab look and one signal color you choose, plus a tray icon, notifications, clipboard watching and batch adding.\r\n\r\n## Install\r\nDownload `WHDM-Setup-1.0.0.exe` and run it. It installs for your user, with no administrator rights needed, and brings its own runtimes. Requires Windows 10 1809 or later, x64.\r\n",
+          "published_at": "2026-12-08T23:03:48Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 852700054,
+              "name": "WHDM-Setup-1.0.0.exe",
+              "size": 91105346,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/download/v1.0.0/WHDM-Setup-1.0.0.exe",
+              "digest": "sha256:ee5d29379792583719403e8a99426cb3c951bd20ea818a362f258fb2acddb044"
             }
           ]
         }
