@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-08T23:18:43.051Z",
+  "generated": "2026-12-08T23:54:58.881Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -5103,6 +5103,24 @@
     "fezcode/WarHeadDownloadManager": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v1.0.1",
+          "html_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/tag/v1.0.1",
+          "body": "## What's new\n\n### A tighter first release\nWHDM 1.0.1 focuses the app on what ships today: fast multi-connection downloads, video and music from 1800+ sites, and one-click MP3.\n- Browser integration settings are hidden until the Firefox extension is released.\n- The Settings tab for clipboard and tray behavior is now called Desktop.\n\n### Available in Airlift\nWHDM is now on Airlift's Utilities shelf, and every release notifies Airlift, so updates appear there within minutes.\n\n## Install\nDownload `WHDM-Setup-1.0.1.exe` and run it. It installs for your user, with no administrator rights needed, and brings its own runtimes. Updating over 1.0.0 keeps your settings and download list. Requires Windows 10 1809 or later, x64.\n",
+          "published_at": "2026-12-08T23:54:26Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 852858658,
+              "name": "WHDM-Setup-1.0.1.exe",
+              "size": 91089994,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/download/v1.0.1/WHDM-Setup-1.0.1.exe",
+              "digest": "sha256:27d70901b75fff42eb928c1301e42c0ea80b57ecf183ccfc72d902947489c44b"
+            }
+          ]
+        },
         {
           "tag_name": "v1.0.0",
           "html_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/tag/v1.0.0",
