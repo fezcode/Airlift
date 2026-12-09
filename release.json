@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-09T00:02:43.688Z",
+  "generated": "2026-12-09T00:05:25.774Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -776,6 +776,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.9",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.9",
+          "body": "## Binder 0.1.9\n\n- **Privacy:** with \"Reopen the last folder\" off (the default), Binder no longer saves which folder you were in. Turning the option off erases the folder saved before.\n- **Crash log size:** `crash.log` is now capped. At 256 KB it is moved to `crash.old.log`, so at most two small logs are kept.\n",
+          "published_at": "2026-12-09T00:04:59Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 852889892,
+              "name": "Binder-Setup-0.1.9.exe",
+              "size": 93489692,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.9/Binder-Setup-0.1.9.exe",
+              "digest": "sha256:6815165e83711ab68b6d75904ad6c278542b181f6cc4071dcfd25f74498ef425"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.8",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.8",
