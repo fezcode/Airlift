@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-09T01:03:02.126Z",
+  "generated": "2026-12-09T01:06:50.132Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -3721,6 +3721,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.4.0",
+          "html_url": "https://github.com/fezcode/pidi/releases/tag/v0.4.0",
+          "body": "## pidi v0.4.0\n\n### Sharper everywhere\n\n- **Native-resolution renderer** — every shape in the interface is anti-aliased exactly and text is rasterised at its real pixel size.\n- **HiDPI** — the interface and the page rendering follow the monitor's display scale.\n\n### New palette\n\n- A lifted cool graphite with a soft blue accent replaces the warm-dark and gold look.\n\n### Fixes\n\n- The bottom bar drops lower-priority groups on narrow windows instead of overlapping itself; they remain on the keyboard and in the menus.\n- With the thumbnail panel open, visible pages are no longer re-rendered continuously at two competing sizes.\n- Thumbnails are smoother, and page edges sit on whole pixels.\n- The maximise button shows a restore glyph when maximised.\n\n### Validation\n\n- Windows release build passed. The interface was checked through offscreen captures at 100% and 150% scale and several window sizes; it was not exercised by hand in the running app.\n",
+          "published_at": "2026-12-09T01:06:40Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 853079092,
+              "name": "pidi-Setup-0.4.0.exe",
+              "size": 21978094,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/pidi/releases/download/v0.4.0/pidi-Setup-0.4.0.exe",
+              "digest": "sha256:857158d8f9eb10fc95adb4a8ec2793022ea5615fdf3e9e2ad33be74c44b30823"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.3.1",
           "html_url": "https://github.com/fezcode/pidi/releases/tag/v0.3.1",
           "body": "## pidi v0.3.1\r\n\r\n### Refreshed application icon\r\n\r\n- Apply the approved icon design with a transparent background and crisp sizes for Windows shortcuts and taskbars.\r\n- Keep executable and runtime artwork consistent, with the approved master and reproducible asset exporter in the repository.\r\n\r\n### Validation\r\n\r\n- Windows release build and required checks passed. The installer and payload contain all seven approved icon frames, with transparency preserved.\r\n\r\n### Included from 0.3.0\r\n\r\n- Tabs, page tones, saved reading positions, document properties, and search results are included from the current main branch.\r\n",
@@ -4124,6 +4142,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.1.5",
+          "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.5",
+          "body": "## Texticle v0.1.5\n\n### ✨ Selection you can see\nThe selection highlight now takes a mid-tone of your app colour with white text, so it stays visible in every theme, focused or not.\n\n### ✨ Denser layout\nCompact controls, ruled tabs with an accent line on the active one, and a slimmer status bar. Drag the edge of the sidebar to resize it; double-click the edge to reset it. Text stays clear of the scroll bar.\n\n### ✨ Text tools\nNew **Lines** and **Text** menus: duplicate, move, delete, join and sort lines, remove duplicates, trim whitespace, change case, indent and outdent, toggle comments, hard wrap and unwrap, Base64, URL, HTML and JSON conversions, and jump to the matching bracket. Tab and Enter keep your indentation and continue Markdown lists.\n\n### ✨ Better search\nFind and replace now supports regular expressions, whole-word matching and match case, with Alt+R, Alt+W and Alt+C to switch them.\n\n### ✨ Markdown preview\nA Markdown file opens with a rendered preview beside it (**Ctrl+Shift+V**). It is drawn with native text controls: there is no browser engine, HTML and scripts appear as plain text, images are never loaded, and only `http`, `https` and `mailto` links can be opened, after Texticle shows the address and asks.\n\n### ✨ Hisashi menu bar\nWhen Hisashi is running, Texticle publishes its menus to the Hisashi menu bar over the hoswl protocol. Turn it off in Settings.\n\n### ✨ Working with files\nRecent files, reopen closed tab, optional session restore and auto-save, reload when a file changes on disk, and encoding, line-ending and indent controls in the status bar.\n\n### ✨ Settings location\nPreferences now live in `%APPDATA%\\fezcode\\Texticle`. Settings from earlier versions are not carried over.\n",
+          "published_at": "2026-12-09T01:06:30Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 853076784,
+              "name": "Texticle-Setup-0.1.5.exe",
+              "size": 91128657,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/texticle/releases/download/v0.1.5/Texticle-Setup-0.1.5.exe",
+              "digest": "sha256:83f88120758cd4d5c26160960b05a7c97b98bb71f64c2647616f3b398687caf2"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.1.4",
           "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.4",
           "body": "## Texticle v0.1.4\n\n### ✨ Document totals\n\nThe status bar now shows the total lines and words in the active document as you type.\n\n### ✨ Optional line numbers\n\nTurn on **Settings → Editor → Show line numbers** to number each line in the editor. Wrapped lines keep a single number, and Texticle remembers your preference when you reopen it.\r\n",
@@ -4200,6 +4236,24 @@
     "fezcode/timp": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.14.0",
+          "html_url": "https://github.com/fezcode/timp/releases/tag/v0.14.0",
+          "body": "## Timp v0.14.0\n\n### Sharper everywhere\n\n- **Native-resolution renderer** — the interface is no longer drawn at 2× and shrunk. Every shape is anti-aliased exactly and text is rasterised at its real pixel size.\n- **HiDPI** — the window follows the monitor's display scale.\n\n### New palette\n\n- A lifted cool graphite replaces the near-black warm background. The accent still follows the cover art, and is a soft blue when nothing is loaded.\n\n### Layout fixes\n\n- The cover, cards and outlines share one corner radius.\n- Toggle knobs sit concentric in their tracks, and value pills size to their text.\n- The equalizer header no longer collides with its label.\n- The spectrum has even bar spacing and no dashed line when silent.\n- Settings are re-spaced, and the art square has a proper empty state.\n- Clicking the equalizer, settings or lyrics buttons no longer also starts a window drag.\n\n### Validation\n\n- Windows release build passed. The interface was checked through offscreen captures at 100% and 150% scale; it was not exercised by hand in the running app. The macOS build was not compiled.\n",
+          "published_at": "2026-12-09T01:06:32Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 853078426,
+              "name": "Timp-Setup-0.14.0.exe",
+              "size": 19252513,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/timp/releases/download/v0.14.0/Timp-Setup-0.14.0.exe",
+              "digest": "sha256:608d4c9e60141517897d96314b3957703948d3ce111c98b9294f3c16d206712f"
+            }
+          ]
+        },
         {
           "tag_name": "v0.13.1",
           "html_url": "https://github.com/fezcode/timp/releases/tag/v0.13.1",
@@ -4529,6 +4583,24 @@
     "fezcode/tivi": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.6.0",
+          "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.6.0",
+          "body": "## tivi v0.6.0\n\n### Sharper everywhere\n\n- **Native-resolution renderer** — the interface is no longer drawn at 2× and shrunk. Every shape is anti-aliased exactly and text is rasterised at its real pixel size, so edges are clean, borders match their fills, and letter spacing is even.\n- **HiDPI** — the interface follows the monitor's display scale.\n\n### New default theme\n\n- **Mist** — a lifted cool graphite with a soft blue accent replaces the near-black and gold default. Gold is still in the theme row, and a saved Adaptive choice is kept. Adaptive itself is lifted off black.\n\n### Layout fixes\n\n- The control bar tightens in steps on narrow windows instead of overlapping.\n- Subtitles lift above the controls instead of being squashed.\n- Sliders no longer bleed into each other, and the seek bar shows the time under the pointer.\n- Long toasts are shortened to fit, and playlist rows fit their names.\n\n### Validation\n\n- Windows release build passed. The interface was checked through offscreen captures at 100% and 150% scale and several window sizes; it was not exercised by hand in the running app. The macOS build was not compiled.\n",
+          "published_at": "2026-12-09T01:06:20Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 853077002,
+              "name": "tivi-Setup-0.6.0.exe",
+              "size": 69652853,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.6.0/tivi-Setup-0.6.0.exe",
+              "digest": "sha256:92145eac1d5179a60b1843edb171301418ea2fe32c44a2b3daf914e472c9281c"
+            }
+          ]
+        },
         {
           "tag_name": "v0.5.5",
           "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.5.5",
