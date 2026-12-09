@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-09T01:06:50.132Z",
+  "generated": "2026-12-09T01:12:05.098Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -4236,6 +4236,24 @@
     "fezcode/timp": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.14.1",
+          "html_url": "https://github.com/fezcode/timp/releases/tag/v0.14.1",
+          "body": "## Timp v0.14.1\n\n### Empty state\n\n- **Redrawn placeholder artwork** — the note shown when nothing is loaded was built from translucent parts that darkened where they overlapped. It is now a clean beamed pair of notes in a single tone, set in a soft disc.\n\n### Validation\n\n- Windows release build passed; the empty state was checked through an offscreen capture.\n",
+          "published_at": "2026-12-09T01:11:39Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 853095382,
+              "name": "Timp-Setup-0.14.1.exe",
+              "size": 19252641,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/timp/releases/download/v0.14.1/Timp-Setup-0.14.1.exe",
+              "digest": "sha256:828495c2e5caf5f82c199a6628b4d4f83f5df2c4158142747489c9384e432883"
+            }
+          ]
+        },
         {
           "tag_name": "v0.14.0",
           "html_url": "https://github.com/fezcode/timp/releases/tag/v0.14.0",
