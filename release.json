@@ -1,10 +1,28 @@
 {
   "schema": 1,
-  "generated": "2026-12-08T23:54:58.881Z",
+  "generated": "2026-12-09T00:02:43.688Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.3.10",
+          "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.10",
+          "body": "## Airlift v0.3.10\n\n### ✨ WHDM joins the shelf\n\n- **WHDM** (WarHead Download Manager) is now in the catalog under Utilities: a download manager that splits every file across many connections and resumes where it stopped, saves video or music from 1800+ sites, and makes an MP3 in one click.\n- Install it from Discover like any other app; its releases reach Airlift as soon as they are published.\n",
+          "published_at": "2026-12-09T00:02:25Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 852881737,
+              "name": "Airlift-Setup-0.3.10.exe",
+              "size": 93359499,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.3.10/Airlift-Setup-0.3.10.exe",
+              "digest": "sha256:80d0a6181059c2c145af57091119dfbaa63a47d4fba21b1adad87d01c1572074"
+            }
+          ]
+        },
         {
           "tag_name": "v0.3.9",
           "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.9",
