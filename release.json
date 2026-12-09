@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-09T00:05:25.774Z",
+  "generated": "2026-12-09T01:03:02.126Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -966,6 +966,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.21.2",
+          "html_url": "https://github.com/fezcode/Cogas/releases/tag/v0.21.2",
+          "body": "## Cogas v0.21.2\n\n### Guides\n\n- A link inside a guide can be clicked wherever it sits. Before, a link only answered on the first line of its paragraph: once the text wrapped, links on the second line and below looked like links but did nothing.\n- The whole of a link's last letter now counts as the link, not just its left half.\n\n## Install\n\nRun `Cogas-Setup-0.21.2.exe`. It installs per user to `%LOCALAPPDATA%\\Programs\\Cogas`; settings live in `%APPDATA%\\fezcode\\cogas`.\n\nWindows 10 or later, x64. Self-contained, no .NET install required.\n",
+          "published_at": "2026-12-09T01:02:26Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 853064434,
+              "name": "Cogas-Setup-0.21.2.exe",
+              "size": 69076128,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Cogas/releases/download/v0.21.2/Cogas-Setup-0.21.2.exe",
+              "digest": "sha256:b1f29b04f0850452373af7e92a1c4e6e9668446eacd347b4e0929f36dd948bee"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.21.1",
           "html_url": "https://github.com/fezcode/Cogas/releases/tag/v0.21.1",
           "body": "## Cogas v0.21.1\n\n### Scores and prices are looked up once\n\n- A game's critic and player scores, price and genres are fetched the first time Cogas sees it, then read from the cache. Starting Cogas no longer goes back to the stores for games it already knows, including games where nothing was found.\n- The progress bar at startup counts only games that are actually being fetched.\n- **Sync library**, next to Rescan, looks every game up again. **Sync scores and price** in a game's right-click menu, and the sync button in its details panel, do the same for one game. A sync that cannot reach the stores keeps what was there.\n\n### Guides\n\n- Sign in to cogas.fezcode.studio from the bottom of the Guides page, as well as from Settings and from a guide's Publish panel.\n\n## Install\n\nRun `Cogas-Setup-0.21.1.exe`. It installs per user to `%LOCALAPPDATA%\\Programs\\Cogas`; settings live in `%APPDATA%\\fezcode\\cogas`.\n\nWindows 10 or later, x64. Self-contained, no .NET install required.\n",
@@ -1304,24 +1322,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Cogas/releases/download/v0.13.0/Cogas-Setup-0.13.0.exe",
               "digest": "sha256:1cffba62acf7f8d90a2515b71ac53efbb02e7e798b47b3c119bef62a3de01206"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.12.0",
-          "html_url": "https://github.com/fezcode/Cogas/releases/tag/v0.12.0",
-          "body": "The library now tells you what's on disk before you read a single badge:\n\n- **Games you don't have installed sit muted** — the art dimmed under a gray veil that lifts with a quick fade when you hover, so the cover blooms back to full color under the pointer.\n- **Installed games carry a quiet green edge and glow** at rest, and on hover a sparkle — a gold comet with a green tail — travels around the card's frame. The animation only runs on the tile you're hovering: the grid holds perfectly still otherwise, and an idle library costs nothing to render.\n\nThe Steam wishlist section in the Wishlist tab now actually appears. Two faults stacked: Steam's wishlist service rejects anything that is not a numeric SteamID64, and a vanity name in Settings — which the player card happily resolves — was being passed through unresolved; the failure was then swallowed silently and never retried. The wishlist load now resolves vanity names the same way the card does, retries on the next visit after a failure, and reports its problems in the status bar — including telling you when Steam's own privacy setting (\"Game details\" must be Public) is what's hiding your list.\n\nTwo smaller changes with the same theme — the app being upfront with you:\n\n- **Clicking a recently played game in the sidebar no longer launches it.** One stray click starting a game was a hazard; the click now opens the game's details in the Library, with Launch one deliberate click away.\n- **Settings now says where your keys live**: each API key card states that the key is stored only on this PC, in Cogas's local database, encrypted with your Windows account (DPAPI), and sent nowhere except to its own service. This was always true — now it's written down where you type the key.\n\n## Install\n\nDownload **`Cogas-Setup-0.12.0.exe`** below and run it. Per-user install to `%LOCALAPPDATA%\\Programs\\Cogas`, no admin needed. Upgrading keeps your library, collections, play history, wishlist, custom cover art and settings — they live in `%APPDATA%\\fezcode\\cogas`.\n\n**Requirements:** Windows 10 or later, x64. Self-contained, no .NET install required.\n",
-          "published_at": "2026-08-27T22:18:12Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 532939600,
-              "name": "Cogas-Setup-0.12.0.exe",
-              "size": 69191904,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Cogas/releases/download/v0.12.0/Cogas-Setup-0.12.0.exe",
-              "digest": "sha256:98d51fcf417e0a656d5c6cd9d733b79363cf17814b4680f5cfe72677d642f2e4"
             }
           ]
         }
