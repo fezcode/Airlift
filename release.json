@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-10T16:21:16.450Z",
+  "generated": "2026-12-10T17:26:38.656Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -776,6 +776,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.11",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.11",
+          "body": "## Binder 0.1.11\n\n- **Movable dialogs:** every dialog is now a small window of its own that you can drag anywhere. It stays above its Binder window, which takes no input until you answer.\n- **Window buttons on dialogs:** dialogs follow your window-button setting (dots on the left or right, or the Windows-style close button).\n- **Fixed:** hovering Delete or Cancel no longer turns the button grey and hides its label.\n",
+          "published_at": "2026-12-10T17:26:13Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 861452633,
+              "name": "Binder-Setup-0.1.11.exe",
+              "size": 93494200,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.11/Binder-Setup-0.1.11.exe",
+              "digest": "sha256:b83f75144cb5970b179565f1ddd25983e7f0dc64a62f66558021e5c1e8b41917"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.10",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.10",
