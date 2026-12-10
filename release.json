@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-09T01:12:05.098Z",
+  "generated": "2026-12-10T16:21:16.450Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -776,6 +776,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.10",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.10",
+          "body": "## Binder 0.1.10\n\n- **Modals:** every dialog has the same new look: an icon, a title, a short message and pill buttons, with the window dimmed behind it. Permanent delete starts on Cancel, so Enter cannot delete by accident.\n- **Fixed:** Space no longer opens Quick Look (and shortcuts no longer run) behind an open dialog.\n- **Fixed:** pressing the same letter again moves to the next item starting with it, instead of staying on the first.\n- **New setting:** Settings > General > Typing letters: \"Type the name\" (default) or \"First letter only\".\n",
+          "published_at": "2026-12-10T16:20:43Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 861210122,
+              "name": "Binder-Setup-0.1.10.exe",
+              "size": 93492674,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.10/Binder-Setup-0.1.10.exe",
+              "digest": "sha256:0be49daf2e4ac7187f946f1f08d13e3a02c7b11f717e00d15264f1950f7d095f"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.9",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.9",
