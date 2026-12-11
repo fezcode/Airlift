@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-10T17:26:38.656Z",
+  "generated": "2026-12-11T18:37:06.412Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -776,6 +776,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.12",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.12",
+          "body": "## Binder 0.1.12\n\n**This PC is now a page of drive cards.**\n\n- A ring per drive fills as the page opens and is coloured by how full the drive is.\n- Free space in large type, with a bar across the top showing every drive side by side.\n- Click a card to open the drive, its ring to switch between used and free, and the pill under it to see what the free space would hold (photos, songs, films, games).\n- A Recycle Bin card shows how many items it holds and how much space emptying it gives back.\n",
+          "published_at": "2026-12-11T18:36:36Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 866705518,
+              "name": "Binder-Setup-0.1.12.exe",
+              "size": 93503787,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.12/Binder-Setup-0.1.12.exe",
+              "digest": "sha256:55165027e240ea607c432378b4fb9d51da666b52d0332dad888403ee35442b46"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.11",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.11",
