@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-12T14:32:10.402Z",
+  "generated": "2026-12-12T15:01:25.127Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -5301,6 +5301,24 @@
     "fezcode/WarHeadDownloadManager": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v1.1.0",
+          "html_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/tag/v1.1.0",
+          "body": "## What's new\n\n### WHDM for Firefox\nThe Firefox extension is back in WHDM, rebuilt and submitted to Firefox Add-ons, where it is in Mozilla's review. The **Firefox** dot in the status bar and **Tools, Get WHDM for Firefox** open its listing.\n- A Download bar on video and audio players: **Download video** or **Download audio**, and **MP3**.\n- Firefox downloads of the file types you choose go to WHDM; when WHDM isn't running, Firefox keeps them.\n- The toolbar popup lists the video, music and streams a page plays, each a click away.\n- Everything stays on your computer: the extension talks only to WHDM at 127.0.0.1.\n\n### Music opens as music\nSongs from SoundCloud, Bandcamp, a page's audio player or a plain audio link now open in Audio mode, ready to save as MP3 (or your default audio format), instead of in Video mode.\n\n### MP3 from any page\nWhen yt-dlp can't read a page, WHDM now tries the media the page actually played, so music can still be converted to MP3 rather than saved as it was.\n\n### Settings\nThe Firefox extension port and \"Show the New download window for downloads from the browser\" are back under **Settings, Desktop**.\n\n## Install\nDownload `WHDM-Setup-1.1.0.exe` and run it. It installs for your user, with no administrator rights needed, and brings its own runtimes. Updating keeps your settings and download list. Requires Windows 10 1809 or later, x64.\n",
+          "published_at": "2026-12-12T15:00:54Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 870543324,
+              "name": "WHDM-Setup-1.1.0.exe",
+              "size": 91090894,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/download/v1.1.0/WHDM-Setup-1.1.0.exe",
+              "digest": "sha256:62778b43ed35c8b9ae6bc647b040bcb50df1bf5721966f979e07049faebbf4ad"
+            }
+          ]
+        },
         {
           "tag_name": "v1.0.1",
           "html_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/tag/v1.0.1",
