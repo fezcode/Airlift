@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-11T18:37:06.412Z",
+  "generated": "2026-12-12T14:32:10.402Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -776,6 +776,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.13",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.13",
+          "body": "## What's new\n\n- **File paths in the address bar.** Typing or pasting the full path of a file now opens the folder that holds it and selects the file. Before, only folder paths were accepted.\n- Starting Binder with a file path (`binder some\\file.png`) selects the file too.\n- \"Show in Folder\" on a file in the path bar selects that file.\n\nA `.zip` path still opens the archive like a folder.\n",
+          "published_at": "2026-12-12T14:31:44Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 870437625,
+              "name": "Binder-Setup-0.1.13.exe",
+              "size": 93504624,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.13/Binder-Setup-0.1.13.exe",
+              "digest": "sha256:2222ef01fefa4829d6a03fb3b07fbfb4e7c0ff5d7b8bca07ec333b21c8ef8760"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.12",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.12",
