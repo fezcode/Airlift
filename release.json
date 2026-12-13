@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T18:29:27.375Z",
+  "generated": "2026-12-13T18:44:56.463Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -794,6 +794,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.18",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.18",
+          "body": "- When an operation finishes, a small toast in the bottom-right corner says what was done for 5 seconds. Hover to keep it, click it for the details.\n",
+          "published_at": "2026-12-13T18:44:25Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 875876840,
+              "name": "Binder-Setup-0.1.18.exe",
+              "size": 93528528,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.18/Binder-Setup-0.1.18.exe",
+              "digest": "sha256:080a45d5a3637d4819192493e095920025c988cc431cbc78d3769a31b090fbe1"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.17",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.17",
