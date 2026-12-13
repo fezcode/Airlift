@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T16:50:20.030Z",
+  "generated": "2026-12-13T18:19:10.779Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -794,6 +794,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.16",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.16",
+          "body": "- **Operation details**: click an operation in the Operations list to see it in its own window: percent done, a speed graph, current and average speed, time elapsed and remaining, items and size left, and the file it's on. It doesn't block Binder; closing it leaves the operation running.\n- The Operations list shows a small speed graph, speed and time left for a running operation, and how long a finished one took and how much it moved.\n",
+          "published_at": "2026-12-13T18:18:48Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 875802520,
+              "name": "Binder-Setup-0.1.16.exe",
+              "size": 93526553,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.16/Binder-Setup-0.1.16.exe",
+              "digest": "sha256:d962a934f19f281553ba278a251f3fb0fb57d7270ff79be66a42a97822470350"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.15",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.15",
