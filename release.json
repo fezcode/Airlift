@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T19:25:17.945Z",
+  "generated": "2026-12-13T19:30:24.045Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -794,6 +794,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.19",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.19",
+          "body": "- A small toast now also appears when an operation starts (for example \"Copying “photo.jpg”…\", from where to where). Click it for the details.\n",
+          "published_at": "2026-12-13T19:29:50Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 876059191,
+              "name": "Binder-Setup-0.1.19.exe",
+              "size": 93528640,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.19/Binder-Setup-0.1.19.exe",
+              "digest": "sha256:e2782f44a354ad50cb15b42e5878efa591eb24debc53a9b945247e05d37298c5"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.18",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.18",
