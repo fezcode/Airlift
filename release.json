@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T16:45:41.727Z",
+  "generated": "2026-12-13T16:50:20.030Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -794,6 +794,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.15",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.15",
+          "body": "## What's new\n\n- **Set as Desktop Wallpaper.** Right-click a picture, then Quick Actions > Set as Desktop Wallpaper (JPEG, PNG, BMP, GIF, TIFF).\n- The wallpaper is set at full quality: Binder sets Windows' `JPEGImportQuality` to 100 for your account, so a JPEG is not re-saved at 85 %. The fit (fill, fit, span…) stays as you chose in Windows.\n- **Clearer Operations list.** A running operation says what it is working on (\"Moving 3 items…\") with its progress bar; a finished one says what was done (\"Moved 3 items\"), no longer \"Moving…\" above \"Done\".\n",
+          "published_at": "2026-12-13T16:49:55Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 875466421,
+              "name": "Binder-Setup-0.1.15.exe",
+              "size": 93516225,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.15/Binder-Setup-0.1.15.exe",
+              "digest": "sha256:fa014fdf68d35368c6f3dacf268ad91785c557636f0e4580fb679b2efe90d0fc"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.14",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.14",
