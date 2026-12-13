@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-12T15:01:25.127Z",
+  "generated": "2026-12-13T12:24:42.029Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -776,6 +776,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.14",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.14",
+          "body": "## What's new\n\n- **Failures are shown in a modal**, not only a banner: which item, and why. Several failed items are listed.\n- **A file in use names the program holding it**, with **Try Again** for delete and rename.\n- **A stuck operation asks you.** After 10 seconds without progress, Binder offers to keep waiting or cancel. The prompt closes by itself if the operation gets going again.\n- **Hidden Windows prompts are brought to the front**, so an operation no longer waits on a question you can't see.\n- A second operation started while one is running says it will start afterwards.\n- **New Operations button**: a checklist when idle, transfer arrows while running, a red warning after a failure.\n",
+          "published_at": "2026-12-13T12:24:13Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 874507368,
+              "name": "Binder-Setup-0.1.14.exe",
+              "size": 93513938,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.14/Binder-Setup-0.1.14.exe",
+              "digest": "sha256:f51cc3d981fec37ae29cc2a2912ec2a3e744625ba91ab2cb7dd0a3167ef86aa8"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.13",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.13",
@@ -5301,6 +5319,24 @@
     "fezcode/WarHeadDownloadManager": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v1.1.1",
+          "html_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/tag/v1.1.1",
+          "body": "## What's new\n\n### Open and Show in folder, separately\nEach download now has two buttons at the end of its row. The first does the next thing: pause, resume, retry, or **Open** a finished file. The second, **Show in folder**, opens Explorer with the file selected. Before, a finished download's single button was labelled Show in folder but opened the file.\n\n### Sharper row icons\nThe row icons are drawn at the icon font's native 16 px instead of a blurry 13 px, use plain line glyphs, and the folder icon now matches the toolbar's.\n\n## Install\nDownload `WHDM-Setup-1.1.1.exe` and run it. It installs for your user, with no administrator rights needed, and brings its own runtimes. Updating keeps your settings and download list. Requires Windows 10 1809 or later, x64.\n",
+          "published_at": "2026-12-13T12:24:23Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 874508012,
+              "name": "WHDM-Setup-1.1.1.exe",
+              "size": 91090428,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/download/v1.1.1/WHDM-Setup-1.1.1.exe",
+              "digest": "sha256:443000dba0dbee63ee51006cc1cfc66fecd0a0f2ddfe0e1dbfea55904c0851d5"
+            }
+          ]
+        },
         {
           "tag_name": "v1.1.0",
           "html_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/tag/v1.1.0",
