@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T19:30:24.045Z",
+  "generated": "2026-12-13T20:48:15.931Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -3283,6 +3283,48 @@
     "fezcode/osXos": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.2.13",
+          "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.13",
+          "body": "## osXos v0.2.13\n\n### ✨ Pick what a cleanup deletes\n- Cleanup tools now show a checkbox on every found row, all ticked to start. Untick what you want to keep; Run is handed only the ticked rows.\n- **All** and **None** act on whatever the filter is showing, so \"filter, then None\" unticks one kind of thing in a list of thousands.\n- The line under the list says what is about to happen: \"4 of 5 ticked — 3.8 GB. Unticked rows are left exactly as they are.\"\n\n### ✨ Reports you can read\n- A report now ends at the list: no second \"Apply\" page repeating it. The finding is the first line, rows sit under headings, and long lists get a filter box and **Copy report**.\n- **Installed Drivers**: grouped by running and stopped, each with its module, type, start mode and file.\n- **Connections & Listening Ports**: names the program behind each port and separates ports listening for the network from ones only this PC can reach.\n- **Network Configuration**: adapters with an address first, as name and value pairs.\n- **Sleep States**: each unavailable state carries Windows' reason.\n- Other command reports keep the utility's own output, now fixed-width so columns line up.\n\n### ✨ Switches that say which way they go\n- The line under a switch's name now reads \"On now. Switch off: …\" in plain words, instead of a summary that contradicted the switch and a line of registry values.\n- The word beside the switch is always On, Off or Partly on.\n\n### 🐛 Fixes\n- The Review list's scrollbar no longer covers the size column.\n\n### Platforms\n- **Windows** is the only platform this release was built, tested and run on.\n- The macOS and Linux tarballs are cross-compiled and have not been run on those systems. There is no installer for them.\n",
+          "published_at": "2026-12-13T20:47:53Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 876337312,
+              "name": "osXos-0.2.13-linux-x64.tar.gz",
+              "size": 55809963,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.13/osXos-0.2.13-linux-x64.tar.gz",
+              "digest": "sha256:d3fbbc54ee25c292ac86c12ddf3f5e41fffce66c7c0967ad1a80b1ee2d2d9e1e"
+            },
+            {
+              "id": 876322052,
+              "name": "osXos-0.2.13-osx-arm64.tar.gz",
+              "size": 56464360,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.13/osXos-0.2.13-osx-arm64.tar.gz",
+              "digest": "sha256:6747d80f87d9ec6d9404f94f8828fba97a1eead0b25723ee8c2082597cad81ff"
+            },
+            {
+              "id": 876336285,
+              "name": "osXos-0.2.13-osx-x64.tar.gz",
+              "size": 58744461,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.13/osXos-0.2.13-osx-x64.tar.gz",
+              "digest": "sha256:568c1b9527c1dfab1c0c166b37848bacb94b93b9fe6c690aac3e91da42218900"
+            },
+            {
+              "id": 876321277,
+              "name": "osXos-Setup-0.2.13.exe",
+              "size": 66735639,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/osXos/releases/download/v0.2.13/osXos-Setup-0.2.13.exe",
+              "digest": "sha256:13123c77ad9699c0d127ad15801b7db44faf9a6ffc42f5a5b5047c9ec6b9dee8"
+            }
+          ]
+        },
         {
           "tag_name": "v0.2.12",
           "html_url": "https://github.com/fezcode/osXos/releases/tag/v0.2.12",
