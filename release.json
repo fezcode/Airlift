@@ -1,10 +1,28 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T16:39:27.472Z",
+  "generated": "2026-12-13T16:45:41.727Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.3.11",
+          "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.11",
+          "body": "## Airlift v0.3.11\n\n### ✨ Tug joins the shelf\n\n- **Tug** is now in the catalog under Utilities: hold Alt and drag anywhere in a window to move it, or right-drag to resize it, with magnetic edges and screen-edge snapping. It is built so that it does not quietly stop working.\n- Install it from Discover like any other app; its releases reach Airlift as soon as they are published.\n",
+          "published_at": "2026-12-13T16:45:27Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 875428116,
+              "name": "Airlift-Setup-0.3.11.exe",
+              "size": 93363232,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.3.11/Airlift-Setup-0.3.11.exe",
+              "digest": "sha256:e7741ea1990c7e9900441bd749f167289a65feb313ba041041552526cc9644d7"
+            }
+          ]
+        },
         {
           "tag_name": "v0.3.10",
           "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.10",
