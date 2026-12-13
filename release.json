@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T14:15:42.176Z",
+  "generated": "2026-12-13T16:39:27.472Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -5012,6 +5012,29 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.1.0/tivi-Setup-0.1.0.exe",
               "digest": "sha256:22d863060b035606a608d399e81448f77a27bb0a034fbb231d179767767ef035"
+            }
+          ]
+        }
+      ]
+    },
+    "fezcode/Tug": {
+      "available": true,
+      "releases": [
+        {
+          "tag_name": "v0.1.0",
+          "html_url": "https://github.com/fezcode/Tug/releases/tag/v0.1.0",
+          "body": "## Tug v0.1.0\n\nFirst release. Hold Alt and drag anywhere in a window to move or resize it: the AltDrag idea for Windows 10 and 11, rewritten in Rust and built to keep working.\n\n### Gestures\n\n- **Alt + left-drag** moves a window; **Alt + right-drag** resizes it from the nearest edge or corner, or around the centre when you grab the middle.\n- **Alt + middle-click** or **Alt + double-click** maximizes or restores.\n- **Escape** during a drag puts the window back where it was.\n- The pointer shows a move or resize arrow during a drag, and the size in pixels is shown while resizing.\n- Every mouse button and the wheel can be given another action: close, minimize, send to back, always on top, borderless, center, kill, volume, transparency, zoom, sideways scroll.\n\n### Snapping\n\n- Window edges stick to screen edges and to other windows. Hold Shift to switch that off or on for one drag.\n- Drag to a screen edge for half the screen, a corner for a quarter, the top to maximize, with a preview before you let go.\n- Dragging a maximized or zoned window away restores its earlier size.\n\n### Built to keep working\n\n- The input hook only decides whether to swallow a click; all window work runs on another thread, so Windows has no reason to disconnect it.\n- A watchdog reinstalls the hooks if they fall behind, and after sleep, unlock and reconnect.\n- A frozen program cannot freeze Tug, and a slow one cannot lag behind the pointer.\n- Runs as administrator so it works on every window, including elevated ones.\n\n### Settings\n\n- A settings window with pages for the key, the mouse buttons, snapping and exceptions, and a \"How it works\" page.\n- Exceptions by program, window class or title; fullscreen windows are left alone by default.\n- Starting with Windows is off until you turn it on in the settings.\n",
+          "published_at": "2026-12-13T16:33:57Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 875407765,
+              "name": "Tug-Setup-0.1.0.exe",
+              "size": 17786345,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Tug/releases/download/v0.1.0/Tug-Setup-0.1.0.exe",
+              "digest": "sha256:5b09febd3fbc1d3833083f1a3589499d721524e4e0aaab346fbe86f63641bc13"
             }
           ]
         }
