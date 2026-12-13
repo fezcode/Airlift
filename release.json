@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T12:24:42.029Z",
+  "generated": "2026-12-13T14:15:42.176Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -4691,6 +4691,24 @@
     "fezcode/tivi": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.6.1",
+          "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.6.1",
+          "body": "## tivi v0.6.1\n\n### Media session (SMTC)\n\n- **Filename fallback for blank title tags.** Media containers with an empty or whitespace-only `title` metadata tag now fall back to the file's name instead of publishing a blank title to Windows System Media Transport Controls.",
+          "published_at": "2026-12-13T14:15:16Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 874896425,
+              "name": "tivi-Setup-0.6.1.exe",
+              "size": 69652875,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.6.1/tivi-Setup-0.6.1.exe",
+              "digest": "sha256:c2b1e8f420367872f8a7fbf4896214d9fac5aa65a5b59475f5d4a94b48c9393e"
+            }
+          ]
+        },
         {
           "tag_name": "v0.6.0",
           "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.6.0",
