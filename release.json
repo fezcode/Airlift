@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T18:19:10.779Z",
+  "generated": "2026-12-13T18:29:27.375Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -794,6 +794,24 @@
     "fezcode/Binder": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.17",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.17",
+          "body": "- Clicking a running operation in the Operations list now opens its details window.\n- Rows in the Operations list no longer flash under the pointer while an operation runs.\n",
+          "published_at": "2026-12-13T18:29:03Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 875840462,
+              "name": "Binder-Setup-0.1.17.exe",
+              "size": 93527494,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.17/Binder-Setup-0.1.17.exe",
+              "digest": "sha256:4feae553a4c0b6bcf38e057e2ffc25d63d8cdd9a62b4f2efcd670a4b80d1f02b"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.16",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.16",
