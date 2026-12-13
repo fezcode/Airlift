@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T19:22:28.497Z",
+  "generated": "2026-12-13T19:25:17.945Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -5110,24 +5110,6 @@
     "fezcode/Tug": {
       "available": true,
       "releases": [
-        {
-          "tag_name": "v0.1.1",
-          "html_url": "https://github.com/fezcode/Tug/releases/tag/v0.1.1",
-          "body": "Tug now shows a notification when it starts, so you can tell it is running even when the tray icon is tucked away in the overflow area. The notification names the key to hold.\n",
-          "published_at": "2026-12-13T19:22:06Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 876030079,
-              "name": "Tug-Setup-0.1.1.exe",
-              "size": 17781662,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Tug/releases/download/v0.1.1/Tug-Setup-0.1.1.exe",
-              "digest": "sha256:b9bf5b5335bb7a3ae79d527fe99b096df7ae12f92691143fb84f2c407b784915"
-            }
-          ]
-        },
         {
           "tag_name": "v0.1.0",
           "html_url": "https://github.com/fezcode/Tug/releases/tag/v0.1.0",
