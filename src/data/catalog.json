@@ -488,6 +488,26 @@
       "defaultDirectory": "${LOCALAPPDATA}/Programs/WHDM",
       "homepage": "https://github.com/fezcode/WarHeadDownloadManager",
       "artifacts": []
+    },
+    {
+      "id": "com.fezcode.tug",
+      "name": "Tug",
+      "version": "0.1.0",
+      "publisher": "Fezcode",
+      "category": "Utilities",
+      "tagline": "Grab a window anywhere.",
+      "description": "Hold Alt and drag anywhere in a window to move it, or right-drag to resize it, with magnetic edges and screen-edge snapping. Built so that it does not quietly stop working.",
+      "color": "#6ea8ff",
+      "icon": "/icons/com.fezcode.tug.ico",
+      "project": "Tug",
+      "repository": "fezcode/Tug",
+      "manifest": "Tug/forge.toml",
+      "platforms": [
+        "windows"
+      ],
+      "defaultDirectory": "${PROGRAMFILES}/Tug",
+      "homepage": "https://github.com/fezcode/Tug",
+      "artifacts": []
     }
   ]
 }
