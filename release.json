@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-16T18:27:07.385Z",
+  "generated": "2026-12-16T19:57:04.396Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -2516,6 +2516,22 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/drops-for-desktop/releases/download/v0.1.2/Drops-0.1.2-linux-x64.tar.gz",
               "digest": "sha256:b010f891104b876b1c5509b735a50fe98fca5165a3b43183c9a0785d65712cfd"
+            },
+            {
+              "id": 891961054,
+              "name": "Drops-0.1.2-osx-arm64.dmg",
+              "size": 47910675,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/drops-for-desktop/releases/download/v0.1.2/Drops-0.1.2-osx-arm64.dmg",
+              "digest": "sha256:9245e843448469fc366052902ff4f0f989c847aee4c58c9353a0a444212235ed"
+            },
+            {
+              "id": 891920334,
+              "name": "Drops-0.1.2-osx-x64.dmg",
+              "size": 49395629,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/drops-for-desktop/releases/download/v0.1.2/Drops-0.1.2-osx-x64.dmg",
+              "digest": "sha256:7929e6bb375cd228008891d99e2851a1b34cd6af90ea9ee926302d5be5cb9805"
             },
             {
               "id": 891838113,
