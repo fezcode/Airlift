@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-13T20:48:15.931Z",
+  "generated": "2026-12-16T18:26:42.847Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -2501,6 +2501,24 @@
     "fezcode/drops-for-desktop": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.2",
+          "html_url": "https://github.com/fezcode/drops-for-desktop/releases/tag/v0.1.2",
+          "body": "## What's new\n\n### Paste a picture\nA screenshot, or an image you copied out of a browser, is now sent as a picture, just like on the Drops website. Press **Ctrl+V** in the window, use the new **Paste** button, or pick **Send clipboard** in the tray menu. It arrives as `pasted-HHMMSS.png`.\n\n### Paste button\nNext to **Choose files**. Copied files and pictures are sent straight away. Copied text goes into the text box, so you can check it before sending.\n\n### Admin\nAn admin sees an **Admin** button at the top, which opens the server's admin page in the browser.\n\n### Version\nThe version is shown at the bottom of the window.\n\n## Install\nDownload `Drops-Setup-0.1.2.exe` below and run it. It upgrades earlier versions in place.\n\nmacOS (`.dmg`) and Linux (`.tar.gz`) builds are attached to this release automatically a few minutes after it is published.\n",
+          "published_at": "2026-12-16T18:26:12Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 891838113,
+              "name": "Drops-Setup-0.1.2.exe",
+              "size": 58291166,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/drops-for-desktop/releases/download/v0.1.2/Drops-Setup-0.1.2.exe",
+              "digest": "sha256:62261b678eef4ce28ed8921c46aae2b06fd3d6bb79d2c1c583d0f459b50ec923"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.1",
           "html_url": "https://github.com/fezcode/drops-for-desktop/releases/tag/v0.1.1",
