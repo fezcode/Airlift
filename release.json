@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-16T18:26:42.847Z",
+  "generated": "2026-12-16T18:27:07.385Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -2509,6 +2509,14 @@
           "prerelease": false,
           "draft": false,
           "assets": [
+            {
+              "id": 891841025,
+              "name": "Drops-0.1.2-linux-x64.tar.gz",
+              "size": 40612649,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/drops-for-desktop/releases/download/v0.1.2/Drops-0.1.2-linux-x64.tar.gz",
+              "digest": "sha256:b010f891104b876b1c5509b735a50fe98fca5165a3b43183c9a0785d65712cfd"
+            },
             {
               "id": 891838113,
               "name": "Drops-Setup-0.1.2.exe",
