@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-16T19:57:04.396Z",
+  "generated": "2026-12-16T21:09:17.096Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -4883,6 +4883,24 @@
     "fezcode/tivi": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.6.2",
+          "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.6.2",
+          "body": "## tivi v0.6.2\n\n### Subtitles\n\n- **Blu-ray (PGS) subtitles show on cropped video.** Image subtitles positioned in the black bars were discarded when the encode had those bars cropped off. They are now placed on their original full frame, kept inside the window and above the control bar.\n- **Image subtitles clear on time**, and the old line no longer lingers after a seek.\n- **Better default track.** If the automatic pick is only a short fragment and a much fuller track exists in the same language, tivi uses the full one. Tracks marked default or forced are respected.\n\n### Windows\n\n- **tivi registers as a media player.** The installer adds it to *Open with* and to Settings › Apps › Default apps for all supported video and audio types. Your existing defaults are not changed.\n\n### Known issue\n\n- For a silent install (`/S`), run the installer from an elevated prompt. Started without admin rights it exits with code 1603.\n",
+          "published_at": "2026-12-16T21:08:36Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 892454153,
+              "name": "tivi-Setup-0.6.2.exe",
+              "size": 69654592,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.6.2/tivi-Setup-0.6.2.exe",
+              "digest": "sha256:e0cda7484e8e04c9b7a74a40cbb822413da91c3029cbd16f63be6ff7a9fd63d0"
+            }
+          ]
+        },
         {
           "tag_name": "v0.6.1",
           "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.6.1",
