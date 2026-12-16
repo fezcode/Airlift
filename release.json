@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-16T21:09:17.096Z",
+  "generated": "2026-12-16T22:18:17.062Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -4883,6 +4883,24 @@
     "fezcode/tivi": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.6.3",
+          "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.6.3",
+          "body": "## tivi v0.6.3\n\n### Fullscreen\n\n- **Fullscreen no longer spills onto a second monitor.** The window was slightly larger than the screen on every side, so a thin strip of the picture could show on the display next to it. It now stays on its own monitor, and goes back to the right size if something else resizes it.\n\n### Known issue\n\n- For a silent install (`/S`), run the installer from an elevated prompt. Started without admin rights it exits with code 1603. The normal installer is not affected.\n",
+          "published_at": "2026-12-16T22:17:40Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 892725569,
+              "name": "tivi-Setup-0.6.3.exe",
+              "size": 69655327,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.6.3/tivi-Setup-0.6.3.exe",
+              "digest": "sha256:f46d2b54dddbf5b0865e5c74724e7bea62d3f55bf502ef3bc4b04872ca72aeb6"
+            }
+          ]
+        },
         {
           "tag_name": "v0.6.2",
           "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.6.2",
