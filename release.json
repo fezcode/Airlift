@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-16T23:28:52.995Z",
+  "generated": "2026-12-17T00:35:25.228Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -4423,6 +4423,24 @@
     "fezcode/texticle": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.6",
+          "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.6",
+          "body": "## Texticle v0.1.6\n\n### ✨ Rich text\n`.rtf` files now open with their formatting, ready to edit. A bar above the page sets the font, size, bold, italic, underline, strikethrough, text color, alignment, and lists. Start a new one from **File → New rich text document**, or use **Save as** to turn plain text into RTF and back.\n\n### ✨ Readable on a dark page\nRich text uses the same page as your other documents. In dark mode, text and highlight colors are adjusted for reading, while the file and anything you copy keep their own colors.\n\n### ✨ Tools that respect formatting\nFind, replace, change case, and insert work in rich text without disturbing the formatting around a change. Line tools, Markdown commands, and line numbers stay with plain text.\n\n### ✨ No silent losses\nTexticle cannot keep headers, footers, footnotes, comments, or named styles in an RTF file. If a file has any of these, it lists them before first overwriting the file and offers to save a copy. Damaged RTF files open as source.\n\n### ✨ Open with Texticle\nSetup now offers Texticle for `.rtf` files as well as `.txt`.\n\n### ✨ Switching tabs\n**Ctrl+Tab** and **Ctrl+Shift+Tab** now switch documents while you are typing in plain text, instead of inserting a tab.\n",
+          "published_at": "2026-12-17T00:34:57Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 893196038,
+              "name": "Texticle-Setup-0.1.6.exe",
+              "size": 91159009,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/texticle/releases/download/v0.1.6/Texticle-Setup-0.1.6.exe",
+              "digest": "sha256:6fcc44ae09779805c189ca819ff227537f23c3868268c528f36f99aca6368241"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.5",
           "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.5",
