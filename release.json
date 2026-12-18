@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T15:43:21.352Z",
+  "generated": "2026-12-18T17:31:15.640Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1529,6 +1529,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.101.0",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.101.0",
+          "body": "## Math, typeset\n\n`$...$` and `$$...$$` are now typeset like Obsidian's MathJax instead of being swapped for Unicode look-alikes: fractions, roots, sub/superscripts, `\\sum`/`\\lim` with limits, integrals, `\\left( ... \\right)`, matrices, `cases`, `aligned`, accents, `\\mathbb`/`\\mathcal`/`\\text` and colours. A `$$...$$` paragraph is a centred display block; an unknown command shows in red. The font, Latin Modern Math (GUST Font License), is built into the app.\n\n## Reading view\n\n- **Code blocks** are syntax-highlighted (about 30 languages; diffs in red and green).\n- **Footnotes**: `[^1]` becomes a small number that jumps to a numbered list at the end of the note.\n- **HTML** renders: `<kbd>` keycaps, `<sup>`, `<sub>`, `<mark>`, `<u>`, entities, `<p>`, `<details>`/`<summary>`, `<br>`, `<hr>`, `<img>`; HTML comments are hidden.\n- **Nested blockquotes** get a bar per level, also beside headings and lists in a quote.\n- **Strikethrough** is drawn again.\n\n## Fixes\n\n- A note mixing callouts and footnotes could crash (memory overrun in the callout pass).\n- `#include` inside inline code no longer becomes a tag.\n\n## Downloads\n\n- Windows: `Descry-Setup-0.101.0.exe` (installer) or `Descry-0.101.0-windows-x64-portable.zip`\n- macOS 15+: `Descry-0.101.0.dmg` / `Descry-0.101.0-macos-arm64.zip`\n- Linux: `Descry-0.101.0-x86_64.AppImage`\n- `SHA256SUMS.txt`\n\nThe non-installer packages are attached by CI a few minutes after release.\n",
+          "published_at": "2026-12-18T17:30:39Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 902220257,
+              "name": "Descry-Setup-0.101.0.exe",
+              "size": 23659081,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.101.0/Descry-Setup-0.101.0.exe",
+              "digest": "sha256:b9e8371cfa6cfb80b924cc3cbf35bb9dce217f03e8f3d96913dec999b6de07f3"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.100.0",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.100.0",
           "body": "## Editable properties\n\nThe properties table at the top of a note's preview is now editable, like Obsidian's.\n\n- **Dates** (`2026-12-18`, `2026-12-18T14:30`) open a calendar picker: month grid, ‹ › months, hour and minute fields, Today/Now, Clear and Set. Keyboard: arrows move a day or a week, PgUp/PgDn a month, `T` today, Enter sets, Esc cancels.\n- **Checkboxes**: `true` / `false` values are checkboxes that flip on click.\n- **Text and lists** (tags, aliases, `[a, b]` or `- a` lines) open an edit box; lists take comma-separated items.\n- Click the **title** to rename it, **+ Add property** to add one, **right-click** a row to remove it.\n- Empty properties take their type (date, datetime, checkbox, list) from the vault's `.obsidian/types.json`.\n\nEach edit rewrites only that property's lines, keeps the note's list style, quoting and line endings, and is one undo step. Quoted values such as `'it''s'` now show unescaped.\n\n## Downloads\n\n- Windows: `Descry-Setup-0.100.0.exe` (installer) or `Descry-0.100.0-windows-x64-portable.zip`\n- macOS 15+: `Descry-0.100.0.dmg` / `Descry-0.100.0-macos-arm64.zip`\n- Linux: `Descry-0.100.0-x86_64.AppImage`\n- `SHA256SUMS.txt`\n\nThe non-installer packages are attached by CI a few minutes after release.\n",
@@ -2555,24 +2573,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.0/Descry-Setup-0.90.0.exe",
               "digest": "sha256:84efa82ec6612cd9c5b2ad49614dc6fbf4d17e5a5e9177c2d03ee456dc3a8ec7"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.89.1",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.89.1",
-          "body": "## Fixes\n- **Mouse selection works inside tables in preview.** Drag within a cell or across cells and rows. Copied text keeps the cells tab-separated, so it pastes straight into a spreadsheet.\n\nThe macOS .dmg follows separately.\n",
-          "published_at": "2026-09-23T11:10:15Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 583605648,
-              "name": "Descry-Setup-0.89.1.exe",
-              "size": 26045567,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.89.1/Descry-Setup-0.89.1.exe",
-              "digest": "sha256:cbf69d7dc72b696cc7da0e12da801fc02afa59bad2cf6c134e35139655367668"
             }
           ]
         }
