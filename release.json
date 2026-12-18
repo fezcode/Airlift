@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T17:31:15.640Z",
+  "generated": "2026-12-18T19:47:07.800Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1537,12 +1537,52 @@
           "draft": false,
           "assets": [
             {
+              "id": 902264656,
+              "name": "Descry-0.101.0-macos-arm64.zip",
+              "size": 5590686,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.101.0/Descry-0.101.0-macos-arm64.zip",
+              "digest": "sha256:61bdc2429c5fa59c993c1986b35d6909ce155ea35da5a922eb2e9ff637a484c9"
+            },
+            {
+              "id": 902264659,
+              "name": "Descry-0.101.0-windows-x64-portable.zip",
+              "size": 8175041,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.101.0/Descry-0.101.0-windows-x64-portable.zip",
+              "digest": "sha256:fedf3b5c5cbdb21416534c9140fbd0a39a8df3315aa5c351c7420f68438b9513"
+            },
+            {
+              "id": 902264657,
+              "name": "Descry-0.101.0-x86_64.AppImage",
+              "size": 6740472,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.101.0/Descry-0.101.0-x86_64.AppImage",
+              "digest": "sha256:f6afc2851ae01e9b571991e980f11ee1e1110fdd3c065cfd29091febfa5dba2d"
+            },
+            {
+              "id": 902264664,
+              "name": "Descry-0.101.0.dmg",
+              "size": 6088327,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.101.0/Descry-0.101.0.dmg",
+              "digest": "sha256:673ed869c5bb6dca2deede765f4aa1cccbc487bfa9419e9f07349f090c4e5259"
+            },
+            {
               "id": 902220257,
               "name": "Descry-Setup-0.101.0.exe",
               "size": 23659081,
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.101.0/Descry-Setup-0.101.0.exe",
               "digest": "sha256:b9e8371cfa6cfb80b924cc3cbf35bb9dce217f03e8f3d96913dec999b6de07f3"
+            },
+            {
+              "id": 902264872,
+              "name": "SHA256SUMS.txt",
+              "size": 476,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.101.0/SHA256SUMS.txt",
+              "digest": "sha256:591371f1cb3fcfd62490f36df62facefaf9c639174c3cebeef6c6bf3707a528a"
             }
           ]
         },
@@ -4503,6 +4543,24 @@
     "fezcode/texticle": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.9",
+          "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.9",
+          "body": "## Texticle v0.1.9\n\n### ✨ File name beside the app name\nThe file name now sits right after **Texticle** at the left of the title bar, so long names have room instead of being squeezed between the menus and the tools.\n",
+          "published_at": "2026-12-18T19:46:30Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 902711574,
+              "name": "Texticle-Setup-0.1.9.exe",
+              "size": 91470077,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/texticle/releases/download/v0.1.9/Texticle-Setup-0.1.9.exe",
+              "digest": "sha256:d9a780725d03484e773c9762990fd3347748a798c1eb5b4d7b7499117747c376"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.8",
           "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.8",
