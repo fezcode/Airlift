@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T23:49:19.632Z",
+  "generated": "2026-12-18T23:54:36.240Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -352,6 +352,24 @@
     "fezcode/Anwebte": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v1.0.1",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v1.0.1",
+          "body": "ANWEBTE 1.0.1 is a polish release: environments that are easy to find and use, menus and alignment that match WHDM, a new icon, and tools to clean up what the app keeps.\n\n## Environments\n- **Title bar picker:** the active environment is now chosen in the title bar, next to search, where Postman has it. It replaces the small picker in the status bar.\n- **Missing variable hint:** when a request uses a `{{variable}}` that has no value, a hint under the URL bar says so and offers a one-click button for each environment that defines it.\n- **Use this environment:** available in the environment editor, and by right-clicking an environment in the sidebar.\n\n## Title bar\n- WHDM-style icon actions next to **+ New**:\n  - send and stop the open request;\n  - run its collection;\n  - show the workspace folder;\n  - **More**, with Flows, mock servers, scheduled runs, the capture proxy, import, open workspace, the data folder and Settings.\n\n## Cleaning up\n- **History:** delete a single entry, a whole day or everything.\n- **Saved runs:** forget one, or clear them all, from the runner.\n- **Settings → Data:**\n  - keep history forever, or for 90, 30 or 7 days;\n  - clear history, saved runs and cookies for the open workspace.\n- **Confirmation:** every destructive button asks for a second click.\n\n## Look\n- **New icon:** an A whose crossbar leaves as a gold arrow. It appears on the exe, the taskbar, the title bar and the installer.\n- **Menus:** context menus and dropdown menus now look like WHDM's:\n  - rows inset with a rounded hover;\n  - muted shortcuts;\n  - hairline separators.\n- **Centring:** text in every button, field, tab, list row and menu is centred to the pixel, in light and dark themes. A test measures this on every screen.\n- **Empty states:** mock servers, scheduled runs, the capture proxy and flows now explain what to do when they are empty. The start page lists the main shortcuts.\n- **Forms:** the runner's fields are proper inputs, and the mock server form labels its fields.\n\n## Fixes\n- After a workspace file changed on disk, the sidebar could show a collection twice.\n- The environment picker could come up blank at startup even though an environment was active.\n",
+          "published_at": "2026-12-18T23:53:50Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903597755,
+              "name": "ANWEBTE-Setup-1.0.1.exe",
+              "size": 76886370,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v1.0.1/ANWEBTE-Setup-1.0.1.exe",
+              "digest": "sha256:5b7799d00a47e6019a5517fa7a389e0c550524e0c84613fa2ce95986a89199ca"
+            }
+          ]
+        },
         {
           "tag_name": "v1.0.0",
           "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v1.0.0",
