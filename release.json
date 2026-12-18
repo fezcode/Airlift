@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-17T00:35:25.228Z",
+  "generated": "2026-12-18T08:48:19.032Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -795,6 +795,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.1.21",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.21",
+          "body": "- Selected names are readable in every view, with every accent and theme.\n- Icons view: a grey box behind a selected icon and the accent pill behind its name; no more grey boxes around tiles.\n- Columns view uses Binder's accent selection (grey for the open folder in parent columns).\n- Gallery outlines selected thumbnails; selected rows in the list keep their text colour under the pointer.\n",
+          "published_at": "2026-12-18T08:47:44Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 900188680,
+              "name": "Binder-Setup-0.1.21.exe",
+              "size": 93532517,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.21/Binder-Setup-0.1.21.exe",
+              "digest": "sha256:ead873be0c8af5e3e689767e7099a2c5b2bb78abb642f5acf4c3ab316cf6ed97"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.1.20",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.20",
           "body": "- Dragging files from Binder to the desktop or an Explorer window now moves or copies them (it used to do nothing).\n- F5 refreshes from anywhere in the window; Refresh is also in the folder's right-click menu.\n- Archives: the right-click menu shows \"Extract to “name\\”\", naming the folder it creates.\n- With a light accent colour, a selected file's name is now readable (it stayed white).\n",
@@ -1133,24 +1151,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.2/Binder-Setup-0.1.2.exe",
               "digest": "sha256:a04212ab5d602a7823136656e740f07201c70debf92ab2680492fe80470aa730"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.1.1",
-          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.1",
-          "body": "## Fixes\n\n- **Settings tiles no longer flash on hover.** Pointing at a pane in Settings lit the tile up and faded it straight back out; it now shows a steady highlight while the pointer is on it.\n- **Settings move to `%APPDATA%\\fezcode\\Binder`**, where fezcode's desktop apps keep their preferences. Settings from 0.1.0 (in `%LOCALAPPDATA%\\Binder`) aren't carried over; Binder starts with its defaults.\n\n## Install\n\nDownload **Binder-Setup-0.1.1.exe** below and run it. Windows 11 x64; everything Binder needs is included.",
-          "published_at": "2026-12-05T21:30:24Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 838322691,
-              "name": "Binder-Setup-0.1.1.exe",
-              "size": 93466588,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.1/Binder-Setup-0.1.1.exe",
-              "digest": "sha256:2a5625682d7faae9fd751bf0a8dca68705ee9c5377dd0100ce0df5b42cbd8ba5"
             }
           ]
         }
