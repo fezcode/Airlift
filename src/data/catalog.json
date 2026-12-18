@@ -508,6 +508,26 @@
       "defaultDirectory": "${PROGRAMFILES}/Tug",
       "homepage": "https://github.com/fezcode/Tug",
       "artifacts": []
+    },
+    {
+      "id": "com.fezcode.anwebte",
+      "name": "ANWEBTE",
+      "version": "1.0.0",
+      "publisher": "Fezcode",
+      "category": "Developer tools",
+      "tagline": "Every API call. No account.",
+      "description": "An offline API client that does what Postman does without a sign-in: collections as files in Git, every auth scheme, scripts and tests, gRPC, GraphQL, WebSocket and MQTT, mock servers and visual flows.",
+      "color": "#8fb573",
+      "icon": "/icons/com.fezcode.anwebte.ico",
+      "project": "Anwebte",
+      "repository": "fezcode/Anwebte",
+      "manifest": "Anwebte/forge.toml",
+      "platforms": [
+        "windows"
+      ],
+      "defaultDirectory": "${LOCALAPPDATA}/Programs/ANWEBTE",
+      "homepage": "https://github.com/fezcode/Anwebte",
+      "artifacts": []
     }
   ]
 }

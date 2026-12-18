@@ -32,6 +32,7 @@ const editorial = {
   Binder: ['Utilities', 'A calm place for your files.', 'A Finder-style file manager for Windows 11: folders that open in place, four views, Quick Look, colour tags, tabs, and undo for everything. It can stand in for File Explorer.', '#e8a0cf'],
   WarHeadDownloadManager: ['Utilities', 'Grab it. Keep it.', 'A download manager that splits every file across many connections and resumes where it stopped, saves video or music from 1800+ sites, and makes an MP3 in one click.', '#d9c45a'],
   Tug: ['Utilities', 'Grab a window anywhere.', 'Hold Alt and drag anywhere in a window to move it, or right-drag to resize it, with magnetic edges and screen-edge snapping. Built so that it does not quietly stop working.', '#6ea8ff'],
+  Anwebte: ['Developer tools', 'Every API call. No account.', 'An offline API client that does what Postman does without a sign-in: collections as files in Git, every auth scheme, scripts and tests, gRPC, GraphQL, WebSocket and MQTT, mock servers and visual flows.', '#8fb573'],
 };
 // A sibling project joins the shelf by inviting itself: a `properties.piml` holding `(airlift) true`.
 // Without that line a project stays out however complete its Forge manifest is, which is how work in
