@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T22:44:39.847Z",
+  "generated": "2026-12-18T22:49:15.096Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -799,6 +799,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.1.25",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.25",
+          "body": "## Binder 0.1.25\n\n- **Dialogs are windows of their own.** A dialog now has its own taskbar button and Alt+Tab entry, and can be moved to another monitor or desktop or covered by other windows. Its Binder window stays locked until it is answered.\n- **Like Windows dialogs:** clicking the locked Binder window (or switching to it) brings the dialog forward, plays the default beep and makes it blink.\n",
+          "published_at": "2026-12-18T22:48:45Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903384528,
+              "name": "Binder-Setup-0.1.25.exe",
+              "size": 96132626,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.25/Binder-Setup-0.1.25.exe",
+              "digest": "sha256:15a4e143dba6fc1d10cd09afc2f2be21d5444bfd091df07c82b33f8eb5654dcc"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.1.24",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.24",
           "body": "## Binder 0.1.24\n\n- **Sizes like File Explorer.** Settings > General > Sizes can now be *Binary, like Explorer*: 1 KB counts as 1024 bytes, so drives, files and free space show the same numbers as Explorer (a 2 TB disk reads 1.81 TB). *Decimal* (1 KB = 1000 bytes) stays the default.\n",
@@ -1137,24 +1155,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.6/Binder-Setup-0.1.6.exe",
               "digest": "sha256:56704562f806586d692cce759a86345b79f4cebe10d93365ee56942fedbf7303"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.1.5",
-          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.5",
-          "body": "## Fixes\n\n- **Windows-style window buttons line up with the toolbar.** Minimize, maximize and close now fill the toolbar's full height in the corner, so their symbols sit level with the toolbar buttons.\n- **No more double hover.** The window buttons and the Settings back and forward buttons light up once and stay lit while the pointer is on them, as the Settings tiles already do.\n\n## Install\n\nDownload **Binder-Setup-0.1.5.exe** below and run it. Windows 11 x64; everything Binder needs is included.\n",
-          "published_at": "2026-12-06T13:38:27Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 841078981,
-              "name": "Binder-Setup-0.1.5.exe",
-              "size": 93477005,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.5/Binder-Setup-0.1.5.exe",
-              "digest": "sha256:333827de6ecd20b37621f08b4cdfd3ed97cdfc3f33ef47e69959585b803fa796"
             }
           ]
         }
