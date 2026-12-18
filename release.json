@@ -1,10 +1,28 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T23:09:40.378Z",
+  "generated": "2026-12-18T23:41:25.924Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.3.12",
+          "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.12",
+          "body": "## Airlift v0.3.12\n\n### ✨ Updates wait for running apps\n\n- Updating or uninstalling an app that is still open no longer just fails. Airlift tells you it is running, waits for you to quit it, and continues by itself once it exits.\n- It asks before downloading, and checks again right before installing in case you reopened the app.\n- **Force quit** is there when you want it, with a warning about unsaved work. Airlift never uses it unless you choose it.\n- `airlift-cli` stops before downloading with a clear message, and never force-quits an app.\n\n### ✨ Small fixes\n\n- Apps running as administrator are now noticed too.\n- Fixed garbled characters in two messages on the Downloads page.\n",
+          "published_at": "2026-12-18T23:40:57Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903557254,
+              "name": "Airlift-Setup-0.3.12.exe",
+              "size": 93376795,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.3.12/Airlift-Setup-0.3.12.exe",
+              "digest": "sha256:8f51bd43b295a342dc11cf394076bd4d1e97c95e55be0300a9f49199d81514de"
+            }
+          ]
+        },
         {
           "tag_name": "v0.3.11",
           "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.11",
