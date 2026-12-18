@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T22:49:15.096Z",
+  "generated": "2026-12-18T23:09:40.378Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -799,6 +799,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.1.26",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.26",
+          "body": "## Binder 0.1.26\n\n- **Settings is a window of its own.** It has its own taskbar button and moves anywhere, and the Binder window stays usable while it is open. It keeps its look; its height still follows the page, and dialogs opened from it sit over it.\n",
+          "published_at": "2026-12-18T23:09:08Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903455379,
+              "name": "Binder-Setup-0.1.26.exe",
+              "size": 96133884,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.26/Binder-Setup-0.1.26.exe",
+              "digest": "sha256:2c1d5649946852c26eba2b0a40c3935049d4cac64564a8276e15ad0c534ffe96"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.1.25",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.25",
           "body": "## Binder 0.1.25\n\n- **Dialogs are windows of their own.** A dialog now has its own taskbar button and Alt+Tab entry, and can be moved to another monitor or desktop or covered by other windows. Its Binder window stays locked until it is answered.\n- **Like Windows dialogs:** clicking the locked Binder window (or switching to it) brings the dialog forward, plays the default beep and makes it blink.\n",
@@ -1137,24 +1155,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.7/Binder-Setup-0.1.7.exe",
               "digest": "sha256:ace6dab3c0581ee2e340e858cc235f0715bb4c0130b1c150b6ecb233c036c233"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.1.6",
-          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.6",
-          "body": "## Changes\n\n- **Binder opens your home folder.** A new window now starts in your home folder instead of wherever you left off. To get the old behaviour back, turn on **Reopen the last folder** in Settings > General. Opening a specific folder (for example `binder D:\\Work`, a double-click, or Win+E when Binder replaces Explorer) still goes straight there.\n\n## Install\n\nDownload **Binder-Setup-0.1.6.exe** below and run it. Windows 11 x64; everything Binder needs is included.\n",
-          "published_at": "2026-12-06T14:16:33Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 841203250,
-              "name": "Binder-Setup-0.1.6.exe",
-              "size": 93477725,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.6/Binder-Setup-0.1.6.exe",
-              "digest": "sha256:56704562f806586d692cce759a86345b79f4cebe10d93365ee56942fedbf7303"
             }
           ]
         }
