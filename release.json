@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T23:45:56.930Z",
+  "generated": "2026-12-18T23:49:19.632Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -350,8 +350,207 @@
       ]
     },
     "fezcode/Anwebte": {
-      "available": false,
-      "releases": []
+      "available": true,
+      "releases": [
+        {
+          "tag_name": "v1.0.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v1.0.0",
+          "body": "ANWEBTE 1.0 completes the roadmap with **Flows**: requests and logic wired together on a canvas.\n\n## Flows\n\n- A new **Flows** page, opened from the main menu. Flows are files in the workspace (`flows/<name>.flow.piml`), next to your collections.\n- **Nodes:**\n  - **Start**\n  - **Request**, with inputs that become `{{variables}}`, and success and fail outputs\n  - **Evaluate**\n  - **If**\n  - **For each**\n  - **Set**, which sets flow variables that later requests see\n  - **Delay**\n  - **Output**\n- **Editing:** drag a node by its title, and drag from a port to another node to wire them. The inspector edits the selected node and lists its wires.\n- **Running:**\n  - Run shows a green or red strip on every node that ran, and the node's last value or error.\n  - A run log and the outputs appear below the canvas.\n  - Secret values are masked everywhere, including values that scripts set during the run.\n- **Order:** values travel depth first, so everything one value causes runs before the next one is sent.\n  - A loop's side branches see each round's value.\n  - For each sends its \"done\" output after all of its items.\n- **Limits:**\n  - Expressions run in the script sandbox.\n  - A loop stops after 10,000 steps, and a run after five minutes.\n  - For each takes at most 1,000 items, and a Delay waits at most a minute.\n- **Hand-edited flow files:** they load with notes about anything skipped, such as unknown nodes, duplicate ids or wires to nowhere.\n- **Unsaved changes:** they are kept when you switch flows or close the window, and they are offered in the unsaved-changes prompt.\n\n## Command line\n\n- `anwebte-cli flow <workspace> --flow <name>` prints each step and the outputs. It exits with 1 when a step failed.\n- `--json <file>` writes the result.\n- Secrets come from `ANWEBTE_SECRET_<NAME>` or `--secrets`, as they do for `run`. They are masked in the output and the report.\n",
+          "published_at": "2026-12-18T22:42:09Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903361891,
+              "name": "ANWEBTE-Setup-1.0.0.exe",
+              "size": 76894182,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v1.0.0/ANWEBTE-Setup-1.0.0.exe",
+              "digest": "sha256:9919c62a4714344d1856ce500147800c78d209aad87e0e9161bb9bb1fae3ed05"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.10.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.10.0",
+          "body": "ANWEBTE 0.10.0 completes phase 4 (tooling) with the visualizer and a capture proxy.\n\n**Visualizer**\n- `pm.visualizer.set(template, data)` renders Postman-style Handlebars templates, shown in a Visualize view of the response.\n- Inline scripts and styles run, but the page is sealed off: every request, WebSocket, WebRTC connection, frame, worker and form is refused.\n- A note says so when a template tries to reach the network.\n\n**Capture proxy**\n- Point a browser or client at the proxy (127.0.0.1) and it records the requests. ANWEBTE never changes your system proxy.\n- HTTPS passes through unseen unless you install ANWEBTE's own capture certificate (Windows asks to confirm). One click removes it again.\n- Responses stream through as they arrive.\n- Save captured requests to a collection, with credentials moved to the vault, or add them to history with secret values redacted.\n\n**Also**\n- Saving waits out a brief lock on a request file (a virus scanner, for example) instead of failing.\n",
+          "published_at": "2026-12-18T22:10:00Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903246045,
+              "name": "Anwebte-Setup-0.10.0.exe",
+              "size": 76847458,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.10.0/Anwebte-Setup-0.10.0.exe",
+              "digest": "sha256:5b284eb562eaa7614ae646965a93ef7c5dd66e627cc75fd3ebf01da4a3bc81c4"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.9.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.9.0",
+          "body": "ANWEBTE 0.9.0 continues phase 4 (tooling) with mock servers, performance runs and scheduled runs.\n\n**Mock servers**\n- A local server that answers with a collection's saved examples.\n- Matching follows Postman: method, path (literal or variable segments), query, body, and `x-mock-response-name` / `x-mock-response-code`. A miss is a 404 that says why.\n- Listens on this computer only unless you choose otherwise.\n- Delays and a bounded call log with secrets masked.\n- Keeps running while you work, and stops with the workspace.\n- Tools > Mock servers, or `anwebte-cli mock`.\n\n**Performance runs**\n- Virtual users (up to 1,000) send a collection's requests in order, with fixed, ramp-up or spike load, for up to 24 hours.\n- Live charts of requests per second, 90th-percentile latency, errors and active users, plus a per-request table and an HTML or JSON report.\n- Exact counts, a stop within a second, and memory that stays flat over long runs.\n- A run keeps going when you leave its page and stops when the workspace closes.\n- `anwebte-cli perf` exits 1 when any request failed.\n\n**Scheduled runs**\n- Run a collection every N minutes or daily at a time, while ANWEBTE is open.\n- Runs never overlap, results go to the runner's history, and failures show in the status bar.\n- Each schedule shows its `anwebte-cli` command to paste into Windows Task Scheduler. ANWEBTE never sets up autostart or Windows tasks itself.\n",
+          "published_at": "2026-12-18T21:42:36Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903144385,
+              "name": "Anwebte-Setup-0.9.0.exe",
+              "size": 76793356,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.9.0/Anwebte-Setup-0.9.0.exe",
+              "digest": "sha256:f23317ac278790b73f5cb2a45b2d0ab8b57c9d77fe94de2c29828b8f175f068c"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.8.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.8.0",
+          "body": "ANWEBTE 0.8.0 starts phase 4 (tooling) with interop: getting APIs in and out.\n\n**OpenAPI and Swagger**\n- Import OpenAPI 3 or Swagger 2, as JSON or YAML. You get a folder per tag and a request per operation, with parameters, sample bodies, auth from the security schemes, and responses as saved examples.\n- Large or hostile documents are refused with a clear message. A `$ref` is followed only to files in the document's folder, never over the network.\n- **Sync:** re-read the file to update the generated requests in place. Your edits, scripts and examples are kept. Operations that disappeared are marked, never deleted.\n- **Contract checking:** responses from a linked collection are validated against the documented response for that status. Violations show as `Contract: …` tests in the app, the runner and `anwebte-cli`.\n- **Export** any collection as OpenAPI 3.1. Credentials are never exported.\n\n**More imports**\n- HAR recordings, Insomnia v4 exports and Bruno collection folders.\n- Bruno scripts are translated to `pm.*` for the common calls, and its assert blocks become checks.\n- Credentials found in any import go to the vault, never into your files. File fields that point outside an import are cleared.\n\n**API documentation**\n- Generate one self-contained HTML page per collection, in the app or with `anwebte-cli docs`.\n- Everything is escaped, and no secret value is included.\n",
+          "published_at": "2026-12-18T20:50:21Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 902956964,
+              "name": "Anwebte-Setup-0.8.0.exe",
+              "size": 65200808,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.8.0/Anwebte-Setup-0.8.0.exe",
+              "digest": "sha256:2970821a0bb5d5547d53fb1f076f8b3f5522f9b563adfecf6a81e2aaedce64d4"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.7.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.7.0",
+          "body": "ANWEBTE 0.7.0 adds gRPC and MQTT, which completes phase 3 (more protocols).\n\n**gRPC**\n- Unary, server, client and bidirectional streaming calls.\n- Types come from server reflection or from your `.proto` files, read inside the app without `protoc`.\n- Messages are JSON, with field completion and a sample body for each method.\n- Status, metadata and trailers show like any response. Streaming calls use the Messages tab.\n- Import `.proto` files to get one request per method, or copy a call as a `grpcurl` command.\n- `.proto` files are read only from the workspace, or from files you pick on this machine.\n\n**MQTT**\n- MQTT 5 and 3.1.1, over TCP, TLS and WebSocket.\n- Subscriptions with QoS, publishing with QoS and retain, and a last-will message.\n- When the broker refuses the login or drops the connection, you see its reason.\n- The login is the request's Basic auth, so the password stays in the vault.\n\n**Runs and the command line**\n- gRPC and MQTT requests are steps in the collection runner and `anwebte-cli`, with the same tests.\n- Streaming steps stop at a message count, their timeout, or a script close.\n- A gRPC error status fails its step, with the server's detail.\n",
+          "published_at": "2026-12-18T20:00:40Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 902781439,
+              "name": "Anwebte-Setup-0.7.0.exe",
+              "size": 65043245,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.7.0/Anwebte-Setup-0.7.0.exe",
+              "digest": "sha256:d2d497056388ec8a67972a114739100ae273348ef1e05f7c93ba8684e90b65a1"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.6.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.6.0",
+          "body": "ANWEBTE 0.6.0 adds more protocols. Phase 3 is under way; gRPC and MQTT follow in 0.7.\n\n**New request kinds**\n- **GraphQL**: an operation name field, schema introspection (cached per endpoint), a type tree, and completion of fields, arguments and types. Servers with introspection turned off still work as a plain editor.\n- **WebSocket**: headers and subprotocols, a message composer, saved messages in the request file, and a timeline that stays responsive under a flood.\n- **Socket.IO** (Engine.IO v4): namespaces, events, emits with acknowledgements, and a filter for which events to listen to.\n- **Server-Sent Events**: a live event stream; reconnecting resumes after the last event id.\n- **SOAP 1.1 and 1.2**: envelopes, SOAPAction, and fault display. Import a WSDL from a file or a URL. Imports are followed only inside the WSDL's folder or on the same server.\n\n**Scripts and runs**\n- On-message scripts run with `pm.message`, `pm.socket.send()` and `pm.socket.close()`.\n- Streaming requests run as steps in the collection runner and in `anwebte-cli`. Each one sends its saved messages, runs its tests, and stops at a message count, its timeout, or a script close.\n",
+          "published_at": "2026-12-18T18:48:23Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 902521475,
+              "name": "Anwebte-Setup-0.6.0.exe",
+              "size": 63981155,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.6.0/Anwebte-Setup-0.6.0.exe",
+              "digest": "sha256:940c2a6b3c7c4dca7d81156e6d543839b841a2f138f018584dc6b4c09b786b3a"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.5.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.5.0",
+          "body": "ANWEBTE 0.5.0 completes phase 2: runs.\n\n**Collection runner**\n- Run a collection or folder: pick and order the requests, iterations, delay, CSV or JSON data (one row per iteration, `pm.iterationData` and `{{column}}`), stop at the first failure, keep or discard the variables the run sets.\n- `setNextRequest` jumps and stops work as in Postman, with a guard against endless loops.\n- Live results with every test, assertion and console line; export as HTML, JUnit or JSON. The last runs are kept on this computer, never in your workspace.\n\n**Command line: `anwebte-cli`**\n- `anwebte-cli run <workspace> --collection <name> [--environment] [--data] [--reporters cli,json,junit,html]` runs a collection exactly as the app does, for CI or Task Scheduler. Exit code 0 when everything passed, 1 when a test or request failed, 2 for a wrong command or workspace.\n- It never reads the app's vault: secret variables come from `ANWEBTE_SECRET_<NAME>` or a `--secrets` file, and secret values (also URL-encoded, escaped or in base64) never appear in the output or the reports.\n- Installed beside the app; add the install folder to your PATH to call it from anywhere.\n\n**Snapshot tests**\n- Approve a response as the snapshot (examples menu). Every later send, run and CLI run checks the response still matches, ignoring the paths you list, and shows what changed.\n\n**Benchmark a single request**\n- Send it up to a million times, up to 256 at once, and get requests per second, p50/p90/p95/p99 and a latency histogram.\n",
+          "published_at": "2026-12-18T17:58:49Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 902333868,
+              "name": "Anwebte-Setup-0.5.0.exe",
+              "size": 63905222,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.5.0/Anwebte-Setup-0.5.0.exe",
+              "digest": "sha256:647a5babf36a3610089886b3bc64f2e65068299c28ed129221510d39d1dbd5f1"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.4.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.4.0",
+          "body": "ANWEBTE 0.4.0 runs your Postman scripts.\n\n**Scripts**\n- Pre-request and post-response scripts at collection, folder and request level, in Postman's order.\n- The `pm` API: variables in every scope, `pm.request` changes before sending, `pm.response`, `pm.test`, `pm.expect` with Postman's response assertions (`pm.response.to.have.status`, `.header`, `.jsonBody`, `.jsonSchema`, `.be.ok` and the rest), `pm.sendRequest`, `pm.cookies`, `pm.execution.skipRequest` / `setNextRequest`, `pm.info`, plus the legacy `postman.*`, `tests[...]`, `responseBody` and friends.\n- `async`/`await` (also at the top level), promises and timers.\n- The libraries Postman bundles: chai, lodash (`_`), moment, crypto-js (`CryptoJS`), ajv, tv4, uuid, cheerio, xml2js / `xml2Json`, csv-parse, Buffer, URL, atob/btoa. Your own modules go in the workspace's `packages` folder for `pm.require`.\n- Scripts run in an embedded JavaScript engine with time and memory limits: no Node, no extra process, no access to your files, and the network only through `pm.sendRequest`. Script-set secret variables go to the encrypted vault.\n\n**Seeing what happened**\n- Tests tab with pass, fail and skip for every test and check.\n- Console (Ctrl+`): each send with its script output and the raw request and response, credentials masked.\n- Hover a `{{variable}}` in the URL bar: its value and scope, and after a send the script line that set it and where it was used.\n\n**Checks without code**\n- Assertions: status, header, JSONPath, XPath, JSON Schema, response time or size.\n- Captures: a JSONPath, header, regex group or the status into a variable, to chain requests without a script.\n",
+          "published_at": "2026-12-18T17:23:59Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 902194401,
+              "name": "Anwebte-Setup-0.4.0.exe",
+              "size": 63751665,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.4.0/Anwebte-Setup-0.4.0.exe",
+              "digest": "sha256:2cb42f782244adb177bc757917c93f4c49d6bb74baf313c119fbd10d463aa61c"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.3.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.3.0",
+          "body": "ANWEBTE 0.3.0 completes phase 1: the core client.\n\n**Interop**\n- Import Postman v2.1 collections, environments, globals and data dumps (Ctrl+O). Credentials found in auth blocks and headers move to this computer's vault or are left out with a note; they never reach your files.\n- Export a collection or environment back to Postman v2.1, with secrets left out unless you choose otherwise.\n- Copy any request as cURL (bash or Windows cmd), or as code in 17 languages: cURL, PowerShell, C#, fetch, axios, Node, Python, Go, Java, Kotlin, PHP, Ruby, Rust, Swift, wget and HTTPie. Every value is quoted as data, so an imported collection cannot smuggle commands into a generated snippet.\n- Paste a cURL command, a HAR entry or a raw HTTP request into the URL bar and it becomes the request.\n\n**Insight**\n- Request waterfall: every redirect hop with its own timings and headers, plus the TLS certificate (chain, names, expiry).\n- Response diff: compare against the previous response, a saved example or history, structurally for JSON and XML, with paths to ignore.\n- Environment compare: environments side by side, missing and differing keys highlighted (secret values compared, never shown).\n- Offline HTML preview: rendered with scripts off, nothing fetched.\n\n**Editing**\n- Split view: two requests side by side (right-click a tab, Split right).\n- Saved examples per request.\n- Bulk edit for params, headers and form fields as `key: value` lines.\n",
+          "published_at": "2026-12-18T16:35:25Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 901995485,
+              "name": "Anwebte-Setup-0.3.0.exe",
+              "size": 62039423,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.3.0/Anwebte-Setup-0.3.0.exe",
+              "digest": "sha256:42d3838a6301d61d9119f3e2c6698186c34fa8f733653aa4e5306cf84cc6b9f0"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.2.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.2.0",
+          "body": "## What's new\n\n### Every auth scheme\nDigest (MD5 and SHA-256, answering the server's challenge), NTLM (with your Windows sign-in when the username is empty), OAuth 1.0 (HMAC, PLAINTEXT, RSA), OAuth 2.0, Hawk, AWS Signature v4, Akamai EdgeGrid, JWT bearer (HS, RS, PS and ES algorithms) and ASAP. The Auth tab is built from each scheme's own fields. Secret fields are masked and kept in this computer's vault.\n\n### OAuth 2.0 without the busywork\nAll grants: authorization code with PKCE and implicit through your system browser (ANWEBTE waits on 127.0.0.1 or the localhost redirect URI you set), client credentials, password and refresh. Tokens are stored only in the vault and refreshed before a request when they expire. Client-credential and password grants fetch a token on their own. Token requests use your proxy and certificates and never follow a redirect with secrets in them.\n\n### Certificates and proxy\nClient certificates per host or wildcard (PFX or PEM pair), an extra CA bundle to trust (the server's intermediates are used too), and a proxy: system, environment variables, or your own with an optional password. Bypass rules work like curl's NO_PROXY. Any request can skip the proxy in its Settings tab. Passwords and passphrases stay in an app-wide vault.\n\n### Cookie manager\nSee, edit, add and delete the workspace's cookies by domain, or clear a domain at once.\n\n### Safer by default\nWindows and Digest credentials are only answered for the site you addressed, never for a site a redirect points at. Tokens added to a URL's query are redacted before the URL is written to history.\n\n## Install\n\nRun `Anwebte-Setup-0.2.0.exe` over the earlier version; your workspaces and settings stay as they are.\n",
+          "published_at": "2026-12-18T15:44:19Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 901788737,
+              "name": "Anwebte-Setup-0.2.0.exe",
+              "size": 61616693,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.2.0/Anwebte-Setup-0.2.0.exe",
+              "digest": "sha256:7dd75ffcccb44818e285a5b285c56daf04720e136bb57cef06514d524f06e463"
+            }
+          ]
+        },
+        {
+          "tag_name": "v0.1.0",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v0.1.0",
+          "body": "## What's new\n\nThe first release of ANWEBTE: an API client with no account and no cloud. Collections, environments and themes are `.piml` files in a folder you choose, usually your API's repository.\n\n### Workspaces are folders\nOne request is one file, so moves and reviews are small diffs. ANWEBTE notices `git pull`, branch switches and edits from other editors and reloads; a request you are editing asks before taking the change. A file it cannot read shows up under Problems instead of stopping the workspace from opening.\n\n### Requests\nEvery body type (form-data with files, URL-encoded, raw JSON/XML/text/HTML/JavaScript, binary, GraphQL), query and path parameters kept in step with the URL, headers, and per-request settings (redirects, TLS verification, HTTP/1.1, 2 or 3, timeout, cookies, maximum response size). Paste a cURL command into the URL bar and it becomes a request.\n\n### Variables and secrets\nGlobals, environments, collection and folder variables with Postman's precedence and the `{{$guid}}`/`{{$random…}}` dynamic variables. Variables are colored in the URL, and unknown ones are underlined. Passwords, tokens and secret variables are kept in an encrypted vault on this computer and never written to the workspace files. That includes credentials in a pasted cURL command.\n\n### Auth\nInherit from the folder or collection, none, Basic, Bearer token and API key (header or query). Collection and folder settings hold auth, variables, scripts and a description.\n\n### Responses\nStatus, time, size and protocol; Pretty, Raw, Tree and Hex views; JSONPath and XPath filters; response and sent headers; cookies; a DNS/connect/TLS/wait/download timing breakdown. Large bodies are kept on disk and never freeze the window.\n\n### History and cookies\nEvery send is recorded per day, and any entry can be saved as a request. Cookies are kept per workspace and stay on their own site when a request is redirected.\n\n### The WHDM look\nOlive surfaces, one signal color and dense 36 px rows. Pick the theme, the window theme (system, dark, light), an app color and the glass level in Settings. Themes are short `.piml` files; drop your own into `%APPDATA%\\fezcode\\Anwebte\\themes`.\n\n## Install\n\nRun `Anwebte-Setup-0.1.0.exe`. It installs for your user only; administrator rights are not needed. Settings live in `%APPDATA%\\fezcode\\Anwebte`; the uninstaller leaves them unless you ask it to remove them.\n",
+          "published_at": "2026-12-18T15:08:00Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 901640186,
+              "name": "Anwebte-Setup-0.1.0.exe",
+              "size": 61560785,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v0.1.0/Anwebte-Setup-0.1.0.exe",
+              "digest": "sha256:13358381c10b209cabe3f49de841c356631d17552e8a728201fbf1668686d05a"
+            }
+          ]
+        }
+      ]
     },
     "fezcode/Atelier": {
       "available": true,
