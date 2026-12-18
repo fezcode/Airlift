@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T22:13:28.478Z",
+  "generated": "2026-12-18T22:44:39.847Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -330,6 +330,10 @@
           ]
         }
       ]
+    },
+    "fezcode/Anwebte": {
+      "available": false,
+      "releases": []
     },
     "fezcode/Atelier": {
       "available": true,
