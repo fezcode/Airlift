@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T08:48:19.032Z",
+  "generated": "2026-12-18T11:45:14.012Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1529,6 +1529,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.99.0",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.99.0",
+          "body": "Obsidian-style reading view.\n\n**New**\n- Frontmatter shows as a properties table: every key in its own row, long values wrap, lists (tags, aliases) as chips; tags stay clickable.\n- Wiki links show just their text: `[[note|alias]]`, `[[note#Heading]]`, `[[#Heading]]`, `[[folder/note]]`. Hover tells you where each goes.\n- Links resolve through frontmatter `aliases`; clicking a link to a note that doesn't exist offers to create it.\n- `[text](#heading)` links (tables of contents) jump to the heading.\n- `==highlight==` marks text; `%%comments%%` are hidden, inline or as whole paragraphs.\n- Callouts: `> [!note] Title` and Obsidian's other kinds render as coloured boxes; `[!kind]-` starts folded, click the title to fold/unfold.\n\n**Fixed**\n- Ticking a task checkbox in preview no longer turned the note's frontmatter into body text.\n\n**Downloads**: Windows installer (this upload), plus macOS 15+ (.dmg / arm64 zip), Linux AppImage and a Windows portable zip, attached by CI shortly, with SHA256SUMS.txt.\n",
+          "published_at": "2026-12-18T11:44:26Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 900839325,
+              "name": "Descry-Setup-0.99.0.exe",
+              "size": 23125526,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.99.0/Descry-Setup-0.99.0.exe",
+              "digest": "sha256:b12b4389c4f0bf281a57dee73a98608f83fff5902b5e972a6c3e932f17cc8d83"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.98.3",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.98.3",
           "body": "## Fixes\n\n- **Destructive buttons are red:** Discard, Delete, Remove, Overwrite and Don't save buttons in confirmation dialogs are solid red with white text in every theme. On Scriptorium the Discard button used to be almost invisible.\n- **The window's Close button waits for dialogs:** while a dialog, Settings, a picker or another popup is open, the title-bar ✕ does nothing and no longer turns red on hover. Minimize and maximize still work.\n\n## Downloads\n\n- `Descry-Setup-0.98.3.exe`: Windows installer\n- `Descry-0.98.3-windows-x64-portable.zip`: Windows portable\n- `Descry-0.98.3.dmg` / `Descry-0.98.3-macos-arm64.zip`: macOS (Apple silicon, macOS 15+)\n- `Descry-0.98.3-x86_64.AppImage`: Linux\n- `SHA256SUMS.txt`: checksums for all of the above\n\nCI adds the macOS, Linux and portable Windows builds and the checksums shortly after the release is published.\n",
@@ -2475,24 +2493,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.89.0/Descry-Setup-0.89.0.exe",
               "digest": "sha256:d86f59345b89398139fbd4fa913441f569118ec69d904e6ed4ec66ea4ed90392"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.88.0",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.88.0",
-          "body": "## README badges render\n\nDescry rasterizes SVG with nanosvg, which is a shape rasterizer: it has no\nhandler for `<text>`, `<image>` or `<clipPath>` and silently drops all three.\nThat is most of a shields.io badge, so a README's badges showed up as bare\ncolour bars — no labels, no logos, square corners.\n\nA new second pass (`src/svg_extra.c`) composites what nanosvg leaves out:\n\n- **Labels** — `<text>` shaped with HarfBuzz and rasterized with FreeType,\n  through the full transform chain, honouring `text-anchor` and `textLength`\n  (the mechanism a badge uses to make its label fit its box). `font-family`\n  lists resolve against a per-OS table, with synthetic bold/oblique when a\n  variant is missing.\n- **Logos** — `<image>` data URIs (`image/svg+xml`, base64 or percent-encoded)\n  rasterized as nested SVG.\n- **Rounded corners** — the `<clipPath>` rect as an antialiased mask, applied\n  only when it covers the whole canvas, so a clip aimed at one sub-element can\n  never erase the rest of the image.\n\n### Also fixed\n\n`load_svg` un-premultiplied a buffer `nsvgRasterize` had already\nun-premultiplied. Dividing by alpha twice inflated every antialiased edge\npixel of every SVG; on a badge it pushed channels past 255 and wrapped them —\nthe cyan Go gopher rendered green.\n\n### Tests\n\n`tests/test_svg_extra.c` pins the parser against the real shields.io document\n(transforms, colours, inheritance, `style=\"\"` precedence, entities, tspans,\n`<title>` exclusion, clipPath inside `<defs>`, truncated input). The parser\nand compositor were also fuzzed with 75k mutated and garbage inputs against a\nguard page.\n\nNo macOS code changed in this release.\n",
-          "published_at": "2026-09-20T00:26:59Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 575758539,
-              "name": "Descry-Setup-0.88.0.exe",
-              "size": 26003610,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.88.0/Descry-Setup-0.88.0.exe",
-              "digest": "sha256:82c9fcec46252789ce14da02a46d2e6d449a12fb563a731a836eac49db4ab842"
             }
           ]
         }
