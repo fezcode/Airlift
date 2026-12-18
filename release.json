@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T15:39:03.120Z",
+  "generated": "2026-12-18T15:43:21.352Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1537,12 +1537,52 @@
           "draft": false,
           "assets": [
             {
+              "id": 901773882,
+              "name": "Descry-0.100.0-macos-arm64.zip",
+              "size": 5020400,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.100.0/Descry-0.100.0-macos-arm64.zip",
+              "digest": "sha256:d51348493b00e722ef7975c294ee6724905b4e9ae6c37647b99f7ea1ba4b84d8"
+            },
+            {
+              "id": 901773870,
+              "name": "Descry-0.100.0-windows-x64-portable.zip",
+              "size": 7595229,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.100.0/Descry-0.100.0-windows-x64-portable.zip",
+              "digest": "sha256:926b519f4971e4895aa3a8c6aedad83b76c9e0407a20d3f8f6117ba6bca5ca18"
+            },
+            {
+              "id": 901773883,
+              "name": "Descry-0.100.0-x86_64.AppImage",
+              "size": 6191608,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.100.0/Descry-0.100.0-x86_64.AppImage",
+              "digest": "sha256:61ee793c47b691cc223f34f17d8f89143fc5c30768e8b31ed58a1deaed373f1f"
+            },
+            {
+              "id": 901773874,
+              "name": "Descry-0.100.0.dmg",
+              "size": 5508128,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.100.0/Descry-0.100.0.dmg",
+              "digest": "sha256:7b3f11d07d6ff774bbb22ddcc98a241e8952fcd5e6cc0753f85099dc6f12013d"
+            },
+            {
               "id": 901767813,
               "name": "Descry-Setup-0.100.0.exe",
               "size": 23139312,
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.100.0/Descry-Setup-0.100.0.exe",
               "digest": "sha256:eb65d98871f66e06d0059c0d99bf0bdfc7f46e5cbdb6e69b0c0918f9537b1421"
+            },
+            {
+              "id": 901774062,
+              "name": "SHA256SUMS.txt",
+              "size": 476,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.100.0/SHA256SUMS.txt",
+              "digest": "sha256:ee85d6f6dd52a0292b1b074c968d60ec7558dffbd0418c20cee5c9d8c2fb85e0"
             }
           ]
         },
@@ -4463,6 +4503,24 @@
     "fezcode/texticle": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.8",
+          "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.8",
+          "body": "## Texticle v0.1.8\n\n### ✨ Ambient sound\nA player at the foot of the sidebar plays rain, snow, wind and a distant city behind your writing. Press play to resume your last mix, or open the chevron to set each sound's level and the overall volume. Every sound is generated as it plays, so it never loops: hundreds of separate raindrops a second, gusts that rise and fall, snow sliding off a branch, and cars that pass from one ear to the other. Pausing fades out and releases the sound device. **View › Ambient sound** toggles it too.\n\n### ✨ Ctrl + wheel zoom\nHold Ctrl and scroll to zoom the text; Ctrl + middle click resets it.\n\n### ✨ A centred title\nThe file name in the title bar now sits in the middle of the window.\n",
+          "published_at": "2026-12-18T15:42:28Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 901782244,
+              "name": "Texticle-Setup-0.1.8.exe",
+              "size": 91470247,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/texticle/releases/download/v0.1.8/Texticle-Setup-0.1.8.exe",
+              "digest": "sha256:942add297afb36a8f98198055ab535911d0cf35e9d89e9eb8f66476402d2c055"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.7",
           "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.7",
