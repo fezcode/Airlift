@@ -278,10 +278,39 @@ public sealed partial class MainWindow
     }
     private async Task RunOperation(CatalogApp app, string action, bool allowUnverified, bool silentUpdate = false)
     {
-        try { await _manager.ExecuteAsync(app, action, allowUnverified, silentUpdate: silentUpdate); }
+        try { await _manager.ExecuteAsync(app, action, allowUnverified, silentUpdate: silentUpdate, closeRunningApp: AskToClose); }
         catch (Exception e) { Notice(e.Message); }
         await Dispatcher.UIThread.InvokeAsync(Render);
     }
+    private Task<bool> AskToClose(RunningAppPrompt prompt, CancellationToken ct) => Dispatcher.UIThread.InvokeAsync(async () =>
+    {
+        var name = prompt.App.Name; var window = Dialog($"{name} is running", 485); var closed = false;
+        var error = Ui.Text("", 12, p => p.DangerText); error.IsVisible = false;
+        var quit = Ui.AsyncButton("Force quit", async () =>
+        {
+            try { await Task.Run(prompt.ForceQuit); if (!closed) window.Close(true); }
+            catch (Exception e) { error.Text = e.Message; error.IsVisible = true; }
+        }, "danger");
+        var buttons = Ui.Row(9, Ui.Button("Cancel", () => window.Close(false)), quit); buttons.HorizontalAlignment = HorizontalAlignment.Right;
+        var body = Ui.Stack(22, Ui.Text($"{name} is running", 23, weight: FontWeight.SemiBold),
+            Ui.MutedText($"Save your work and quit {name}. If it stays in the tray after you close its window, quit it from its tray icon. Airlift will continue the {prompt.Action} as soon as it exits.", 12),
+            Ui.MutedText($"Force quit ends {name} immediately. Unsaved work and anything in progress may be lost.", 12), error, buttons);
+        Frame(window, new Border { Child = body, Padding = new Thickness(28, 10, 28, 28) });
+        window.Closed += (_, _) => closed = true;
+        async Task Watch()
+        {
+            while (!closed)
+            {
+                if (ct.IsCancellationRequested) { window.Close(false); return; }
+                var running = await Task.Run(prompt.IsRunning);
+                if (closed) return;
+                if (!running) { window.Close(true); return; }
+                await Task.Delay(500);
+            }
+        }
+        window.Opened += async (_, _) => { try { await Watch(); } catch (Exception e) { error.Text = e.Message; error.IsVisible = true; } };
+        return await window.ShowDialog<bool>(this);
+    });
     private static Window Dialog(string title, double width)
     {
         var window = new Window { Title = title, Width = width, SizeToContent = SizeToContent.Height, MaxHeight = 800, CanResize = false, WindowStartupLocation = WindowStartupLocation.CenterOwner };

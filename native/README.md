@@ -1,4 +1,4 @@
-# Native Airlift 0.3.11
+# Native Airlift 0.3.12
 
 The desktop app and CLI use the same `Airlift.Core` library: catalog/version resolution, SQLite persistence, GitHub caching, downloads, package validation and OS providers. `Airlift.Desktop` contains Avalonia 12 views; `Airlift.Tests` covers core behavior and headless rendering. Available versions always come from published GitHub releases, not local Forge manifests.
 
@@ -24,7 +24,7 @@ Windows outputs:
 
 - `dist/win-x64/desktop/Airlift.exe`
 - `dist/win-x64/cli/airlift-cli.exe`
-- `dist/installer/Airlift-Setup-0.3.11.exe`
+- `dist/installer/Airlift-Setup-0.3.12.exe`
 
 The release version lives in `native/Directory.Build.props`; `Airlift.Core.AppVersion` reads the resulting assembly stamp, so the CLI banner, both `--version` outputs, the GitHub User-Agent and the desktop About card never hardcode it. `version.ps1` bumps that value and the three inputs that cannot read an assembly: `forge.toml` and the installer references in both READMEs. It exits non-zero if they disagree.
 
@@ -59,7 +59,7 @@ Use `--help` for all commands. `--data-dir <path>` isolates state. `--allow-unve
 - Explicit legacy rules map each known Forge `Name-Setup-Version.exe` to Windows x64. Typewriter's named macOS universal/Linux x64 archives use the portable adapter. No first-executable or guessed-architecture selection occurs.
 - Downloads stream into partial files. Retry resumes where HTTP Range is supported and safely restarts if a server ignores it. Size and GitHub SHA-256 are checked before a file is promoted. Redirects are restricted to GitHub's known asset hosts. A hash is integrity metadata, not a publisher code signature; absent digests are disclosed and require explicit acceptance for installation.
 - The read-only Forge inspector checks the PE, footer version/bounds, payload SHA-256, app ID and version without executing the downloaded file. The Windows provider launches the actual installer process with the required elevation/profile arguments, waits, and reconciles the installed version. A failed or cancelled setup never becomes a successful install merely because the first process exited.
-- Installed-app discovery reads both registry scopes/views for the catalog's stable IDs. Airlift uses the installed Forge uninstaller in a controlled relay to await actual removal. Detected running apps must be closed first; settings are preserved and no purge flag is passed.
+- Installed-app discovery reads both registry scopes/views for the catalog's stable IDs. Airlift uses the installed Forge uninstaller in a controlled relay to await actual removal. If the app is running, Airlift asks before downloading an update, checks again before installing, and continues once the app exits. Force quit is a separate, explicit choice; the CLI never force-quits and stops with a message instead. Uninstall follows the same rule; settings are preserved and no purge flag is passed.
 - Typewriter portable archives are extracted into Airlift-owned version directories with path/link/size limits and explicit payload checks. `typewriter.ini` is preserved across updates. Uninstall removes the mapped executable and preserves settings and documents beside it. Older settings directories can remain intentionally.
 - Package operations are serialized across desktop/CLI processes by a process lock. Queue/download stages can be paused. Active installers are completed/cancelled in their wizard, not terminated by Airlift. Interrupted operations are marked for review on restart. Closed-process startup reconciliation reads the actual OS state.
 

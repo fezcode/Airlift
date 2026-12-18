@@ -1,6 +1,6 @@
 [app]
 name = "Airlift"
-version = "0.3.11"
+version = "0.3.12"
 id = "com.fezcode.airlift"
 icon = "native/Airlift.Desktop/Assets/airlift.ico"
 

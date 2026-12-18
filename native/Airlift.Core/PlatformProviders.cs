@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Formats.Tar;
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using Microsoft.Win32;
 
@@ -13,7 +14,13 @@ public interface IPlatformProvider
     Task<InstalledApp> UpdateSilentlyAsync(PackagePlan plan, string file, CancellationToken ct) =>
         throw new NotSupportedException("Silent updates are only available for Windows Forge apps.");
     Task UninstallAsync(CatalogApp app, InstalledApp installed, CancellationToken ct);
+    /// <summary>Names of the processes running from this installation that must exit before its files change.</summary>
+    IReadOnlyList<string> FindRunning(InstalledApp installed) => [];
+    /// <summary>Ends those processes immediately. Only call this after the user explicitly chose it.</summary>
+    void ForceQuit(InstalledApp installed) => throw new NotSupportedException("Airlift cannot close this app. Quit it yourself to continue.");
 }
+/// <summary>Asks the user about an app that is in the way of its own update or removal.</summary>
+public sealed record RunningAppPrompt(CatalogApp App, string Action, Func<bool> IsRunning, Action ForceQuit);
 public interface IProcessRunner
 {
     Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, bool elevated, string workingDirectory);
@@ -93,15 +100,46 @@ public sealed class WindowsForgeProvider(StateStore store, IProcessRunner runner
             .Select(Environment.GetFolderPath).Where(p => !string.IsNullOrWhiteSpace(p))
             .Any(p => PathSafety.IsWithin(p, installed.Directory));
     }
-    private static void RequireAppClosed(string directory)
+    public IReadOnlyList<string> FindRunning(InstalledApp installed)
+    {
+        var names = new List<string>();
+        VisitRunning(installed.Directory, process => names.Add(process.ProcessName));
+        return names;
+    }
+    public void ForceQuit(InstalledApp installed)
+    {
+        // Only processes running from the installation folder: anything else the app started is not ours to end.
+        VisitRunning(installed.Directory, process =>
+        {
+            try { process.Kill(); process.WaitForExit(5000); }
+            catch (System.ComponentModel.Win32Exception) { throw new IOException($"Windows did not let Airlift close {process.ProcessName}. It may be running as administrator. Quit it yourself to continue."); }
+        });
+        if (FindRunning(installed) is [var name, ..]) throw new IOException($"{name} is still running. Quit it yourself to continue.");
+    }
+    // Last guard before an installer starts. PackageManager normally has the app closed by now.
+    private static void RequireAppClosed(string directory) =>
+        VisitRunning(directory, process => throw new InvalidOperationException($"Close {process.ProcessName} and save your work before continuing."));
+    // Process.MainModule cannot read an app running as administrator; the limited query can.
+    internal static string? ExecutablePath(int processId)
+    {
+        const uint queryLimitedInformation = 0x1000;
+        var handle = OpenProcess(queryLimitedInformation, false, (uint)processId);
+        if (handle == 0) return null;
+        try { var path = new char[32768]; var length = (uint)path.Length; return QueryFullProcessImageName(handle, 0, path, ref length) ? new string(path, 0, (int)length) : null; }
+        finally { CloseHandle(handle); }
+    }
+    [DllImport("kernel32.dll")] private static extern nint OpenProcess(uint access, bool inherit, uint processId);
+    [DllImport("kernel32.dll")] private static extern bool CloseHandle(nint handle);
+    [DllImport("kernel32.dll", EntryPoint = "QueryFullProcessImageNameW", CharSet = CharSet.Unicode)]
+    private static extern bool QueryFullProcessImageName(nint process, uint flags, [Out] char[] path, ref uint length);
+    private static void VisitRunning(string directory, Action<Process> visit)
     {
         foreach (var process in Process.GetProcesses())
         {
             using (process)
             {
-                string? executable;
-                try { executable = process.MainModule?.FileName; } catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException or NotSupportedException) { continue; }
-                if (executable != null && PathSafety.IsWithin(directory, executable)) throw new InvalidOperationException($"Close {process.ProcessName} and save your work before continuing.");
+                var executable = ExecutablePath(process.Id);
+                if (executable != null && PathSafety.IsWithin(directory, executable)) visit(process);
             }
         }
     }

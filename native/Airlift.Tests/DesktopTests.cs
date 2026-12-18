@@ -43,6 +43,37 @@ public sealed class DesktopTests
         window.Close();
     }
 
+    [AvaloniaTheory]
+    [InlineData("quit")]
+    [InlineData("force")]
+    [InlineData("cancel")]
+    public async Task ARunningAppIsAskedAboutInsteadOfFailingTheUpdate(string answer)
+    {
+        if (HostPlatform.Os != "windows" || HostPlatform.Arch != "x64") return;
+        var data = CoreTests.ForgeFixture();
+        var provider = new UpdateOperationTests.UpdatingProvider { Running = true };
+        using var http = new HttpClient(new ReleaseHistoryTests.Handler(_ => new(System.Net.HttpStatusCode.OK) { Content = new ByteArrayContent(data) }));
+        using var manager = new PackageManager(new StateStore(CoreTests.TestDirectory()), http, provider);
+        manager.RefreshInventory();
+        manager.Store.Put("releases", CoreTests.App.Id + ":stable", new ReleaseCache(CoreTests.Release(data), null, DateTimeOffset.UtcNow, null));
+        var main = new MainWindow(manager, false); main.Show(); main.UpdateLayout(); Dispatcher.UIThread.RunJobs();
+        void Click(Window window, string text) => window.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == text).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        main.GetVisualDescendants().OfType<Button>().First(b => b.Classes.Contains("identity")).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        var details = Assert.Single(main.OwnedWindows); details.UpdateLayout(); Dispatcher.UIThread.RunJobs(); Click(details, "Update to 0.87.0");
+        var review = Assert.Single(main.OwnedWindows); review.UpdateLayout(); Dispatcher.UIThread.RunJobs(); Click(review, "Continue to installation");
+        Window? Prompt() => main.OwnedWindows.SingleOrDefault(w => w.Title == $"{CoreTests.App.Name} is running");
+        for (var i = 0; i < 300 && Prompt() == null; i++) { await Task.Delay(10); Dispatcher.UIThread.RunJobs(); }
+        var prompt = Prompt(); Assert.NotNull(prompt); prompt.UpdateLayout(); Dispatcher.UIThread.RunJobs(); SaveScreenshot(prompt, "running-app-prompt");
+        Assert.Equal(0, provider.Installs);
+        if (answer == "quit") provider.Running = false; else Click(prompt, answer == "force" ? "Force quit" : "Cancel");
+        var expected = answer == "cancel" ? "Paused" : "Succeeded";
+        for (var i = 0; i < 500 && manager.Store.All<Operation>("operations").All(o => o.Status != expected); i++) { await Task.Delay(10); Dispatcher.UIThread.RunJobs(); }
+        Assert.Equal(expected, Assert.Single(manager.Store.All<Operation>("operations")).Status);
+        Assert.Null(Prompt()); Assert.Equal(answer == "force" ? 1 : 0, provider.ForceQuits); Assert.Equal(answer == "cancel" ? 0 : 1, provider.Installs);
+        for (var i = 0; i < 100 && manager.HasActiveOperations; i++) { await Task.Delay(10); Dispatcher.UIThread.RunJobs(); }
+        main.Close();
+    }
+
     [AvaloniaFact]
     public async Task ManagedSilentChoiceIsOnlyOfferedForUpdatesAndClearsTheOldVersion()
     {

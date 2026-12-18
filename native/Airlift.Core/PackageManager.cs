@@ -89,7 +89,9 @@ public sealed class PackageManager : IDisposable
         using var lease = Store.AcquireOperationLock();
         return new InstallerCache(Store).ClearOld(CacheInstalledVersions(), preview.Select(i => i.Path).ToHashSet());
     }
-    public async Task ExecuteAsync(CatalogApp app, string action, bool allowUnverified = false, CancellationToken ct = default, bool silentUpdate = false)
+    /// <param name="closeRunningApp">Asks the user to close a running app; returns false to stop. Without it, a running app fails the operation.</param>
+    public async Task ExecuteAsync(CatalogApp app, string action, bool allowUnverified = false, CancellationToken ct = default, bool silentUpdate = false,
+        Func<RunningAppPrompt, CancellationToken, Task<bool>>? closeRunningApp = null)
     {
         if (action is not ("install" or "update" or "download" or "uninstall")) throw new ArgumentException("Unsupported action.");
         if (silentUpdate && action != "update") throw new ArgumentException("Silent mode is only available for updates.");
@@ -100,6 +102,20 @@ public sealed class PackageManager : IDisposable
         {
             op = op with { Status = status, Progress = progress, Message = message, File = file ?? op.File }; Store.Put("operations", op.Id, op); Changed?.Invoke();
         }
+        string? declined = null;
+        async Task EnsureClosed(InstalledApp installed)
+        {
+            // Check again after every answer: the app may have been reopened, or have a second process.
+            while (await Task.Run(() => _provider.FindRunning(installed)) is { Count: > 0 })
+            {
+                if (closeRunningApp == null) throw new InvalidOperationException($"{app.Name} is running. Save your work, quit it (check the tray too), then try again.");
+                Report("Waiting", op.Progress, $"Waiting for {app.Name} to close");
+                var proceed = await closeRunningApp(new(app, action, () => _provider.FindRunning(installed).Count > 0, () => _provider.ForceQuit(installed)), cancel.Token);
+                cancel.Token.ThrowIfCancellationRequested();
+                if (!proceed) { declined = $"Stopped because {app.Name} is still running. Nothing was changed."; throw new OperationCanceledException(); }
+            }
+            cancel.Token.ThrowIfCancellationRequested();
+        }
         var entered = false;
         try
         {
@@ -109,6 +125,7 @@ public sealed class PackageManager : IDisposable
             if (action == "uninstall")
             {
                 var installed = _provider.FindInstalled(app) ?? throw new InvalidOperationException("This app is not installed.");
+                await EnsureClosed(installed);
                 Report("Uninstalling", 0, "Removing the application; keeping personal settings and data");
                 await _provider.UninstallAsync(app, installed, CancellationToken.None);
                 Store.Remove("installed", app.Id); Report("Succeeded", 100, "Application removed; settings preserved"); return;
@@ -121,20 +138,23 @@ public sealed class PackageManager : IDisposable
             if (silentUpdate && (plan.Os != "windows" || plan.Format != "forge-exe")) throw new NotSupportedException("Silent updates require a Windows Forge installer.");
             if (action != "download" && plan.Asset.Sha256 == null && !allowUnverified) throw new InvalidOperationException("GitHub did not publish a SHA-256 digest. Review and explicitly allow this unverified download before installation.");
             if (action != "download" && _provider.FindInstalled(app) is { } prior && !SemVersion.IsNewer(plan.Release.Version, prior.Version)) throw new InvalidOperationException("The same or a newer version is already installed.");
+            // Ask before spending time on the download, and again below in case the app was reopened meanwhile.
+            if (action != "download" && _provider.FindInstalled(app) is { } beforeDownload) await EnsureClosed(beforeDownload);
             Report("Downloading", 0, "Connecting to GitHub");
             var file = await _downloads.DownloadAsync(plan, (p, m) => Report("Downloading", p, m), cancel.Token);
             Report("Verifying", 100, "Validating the package", file); cancel.Token.ThrowIfCancellationRequested();
             if (plan.Format == "forge-exe") await Task.Run(() => ForgeInspector.Verify(file, plan), cancel.Token);
             cancel.Token.ThrowIfCancellationRequested();
-            if (action == "download") { Report("Succeeded", 100, plan.Asset.Sha256 == null ? "Downloaded; no publisher digest available" : "Download complete Â· SHA-256 verified", file); return; }
-            Report("Installing", 100, silentUpdate ? "Updating silently in the existing installation folderâ€¦" : plan.Format == "forge-exe" ? "Complete the Forge setup window. Airlift is waiting for its result." : "Installing the managed application", file);
+            if (action == "download") { Report("Succeeded", 100, plan.Asset.Sha256 == null ? "Downloaded; no publisher digest available" : "Download complete · SHA-256 verified", file); return; }
+            if (_provider.FindInstalled(app) is { } beforeInstall) await EnsureClosed(beforeInstall);
+            Report("Installing", 100, silentUpdate ? "Updating silently in the existing installation folder…" : plan.Format == "forge-exe" ? "Complete the Forge setup window. Airlift is waiting for its result." : "Installing the managed application", file);
             var result = silentUpdate
                 ? await _provider.UpdateSilentlyAsync(plan, file, CancellationToken.None)
                 : await _provider.InstallAsync(plan, file, CancellationToken.None);
             Report("Reconciling", 100, "Verifying the installed version"); Store.Put("installed", app.Id, result);
             Report("Succeeded", 100, $"{app.Name} {result.Version} installed");
         }
-        catch (OperationCanceledException) { Report("Paused", op.Progress, "Paused. Retry resumes the partial download when supported."); }
+        catch (OperationCanceledException) { Report("Paused", op.Progress, declined ?? "Paused. Retry resumes the partial download when supported."); }
         catch (Exception error) { Report("Failed", op.Progress, error.Message); }
         finally
         {

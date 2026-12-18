@@ -23,8 +23,8 @@ public sealed record PackagePlan(CatalogApp App, AppRelease Release, ReleaseAsse
 public sealed record Operation(string Id, string AppId, string AppName, string Action, string Version, string Status,
     double Progress, string Message, DateTimeOffset Started, string? File = null)
 {
-    public bool Active => Status is "Queued" or "Downloading" or "Verifying" or "Installing" or "Uninstalling" or "Reconciling";
-    public bool CanCancel => Status is "Queued" or "Downloading" or "Verifying";
+    public bool Active => Status is "Queued" or "Waiting" or "Downloading" or "Verifying" or "Installing" or "Uninstalling" or "Reconciling";
+    public bool CanCancel => Status is "Queued" or "Waiting" or "Downloading" or "Verifying";
 }
 public static class JsonData
 {
