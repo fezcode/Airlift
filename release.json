@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T11:46:07.981Z",
+  "generated": "2026-12-18T11:47:23.496Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1537,12 +1537,52 @@
           "draft": false,
           "assets": [
             {
+              "id": 900847762,
+              "name": "Descry-0.99.0-macos-arm64.zip",
+              "size": 5007834,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.99.0/Descry-0.99.0-macos-arm64.zip",
+              "digest": "sha256:cff2632f3bfba66b1fc09ddc4503c6149ce07deb9008ca88a84554452fad7deb"
+            },
+            {
+              "id": 900847757,
+              "name": "Descry-0.99.0-windows-x64-portable.zip",
+              "size": 7579519,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.99.0/Descry-0.99.0-windows-x64-portable.zip",
+              "digest": "sha256:fa461d54bd880dfb96e09364b05c1e653ba3405c292d48fdb372b08f8526cce1"
+            },
+            {
+              "id": 900847758,
+              "name": "Descry-0.99.0-x86_64.AppImage",
+              "size": 6175224,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.99.0/Descry-0.99.0-x86_64.AppImage",
+              "digest": "sha256:5e2ef90ccd4bded25e4106b9f6bd04809b06fda5da33d86c8bfc15c6a3b8e9cd"
+            },
+            {
+              "id": 900847759,
+              "name": "Descry-0.99.0.dmg",
+              "size": 5490961,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.99.0/Descry-0.99.0.dmg",
+              "digest": "sha256:82b116f049366038136eb903273227406ccc51f820ad0d74d6b51604c0504c82"
+            },
+            {
               "id": 900839325,
               "name": "Descry-Setup-0.99.0.exe",
               "size": 23125526,
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.99.0/Descry-Setup-0.99.0.exe",
               "digest": "sha256:b12b4389c4f0bf281a57dee73a98608f83fff5902b5e972a6c3e932f17cc8d83"
+            },
+            {
+              "id": 900847905,
+              "name": "SHA256SUMS.txt",
+              "size": 471,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.99.0/SHA256SUMS.txt",
+              "digest": "sha256:c0d1059a42f39bac10f4c43ba11834f5f2e9153435da09e38b82d67244354063"
             }
           ]
         },
@@ -4423,6 +4463,24 @@
     "fezcode/texticle": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.7",
+          "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.7",
+          "body": "## Texticle v0.1.7\n\n### ✨ Notepad paper\nA cream page with a rule under every row and a margin line. The rules follow wrapped lines and your line height. Turn it on from the title bar or **View → Notepad paper**.\n\n### ✨ Rain and snow\nSoft rain with a light wind and splashes, or snow that drifts and sways, falling behind the text in three layers of depth. Both run on the graphics card, stay off when Windows animations are turned off, and are remembered between launches.\n\n### ✨ Line height and font weight\nSet the line height and choose light, normal, medium, or semibold text under **Settings → Editor**. Line numbers and notepad rules follow the spacing.\n\n### ✨ Icons beside the window buttons\nFind, notepad paper, Markdown preview, rain, snow, about, settings, new, open, and save, one click away in the title bar. They step aside in a narrow window.\n\n### ✨ Menus and Hisashi\nWhile Hisashi shows Texticle's menus, the menu bar in the window is hidden (you can turn this off in Settings). When the menus are in the window, press **Alt** on its own to hide or show them.\n\n### ✨ Scroll sync\nThe Markdown preview scrolls with your text, and your text with the preview.\n\n### ✨ Smoother window\nThe colour wash behind the window is drawn without visible bands.\n",
+          "published_at": "2026-12-18T11:46:52Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 900847181,
+              "name": "Texticle-Setup-0.1.7.exe",
+              "size": 91174868,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/texticle/releases/download/v0.1.7/Texticle-Setup-0.1.7.exe",
+              "digest": "sha256:073f53cb584b0a992efc6810d6738a5947fb0fe21a99b6d5a1d1d91feca589f7"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.6",
           "html_url": "https://github.com/fezcode/texticle/releases/tag/v0.1.6",
