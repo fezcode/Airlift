@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T20:32:40.926Z",
+  "generated": "2026-12-18T22:13:28.478Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -795,6 +795,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.1.24",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.24",
+          "body": "## Binder 0.1.24\n\n- **Sizes like File Explorer.** Settings > General > Sizes can now be *Binary, like Explorer*: 1 KB counts as 1024 bytes, so drives, files and free space show the same numbers as Explorer (a 2 TB disk reads 1.81 TB). *Decimal* (1 KB = 1000 bytes) stays the default.\n",
+          "published_at": "2026-12-18T22:12:55Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903256973,
+              "name": "Binder-Setup-0.1.24.exe",
+              "size": 96131198,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.24/Binder-Setup-0.1.24.exe",
+              "digest": "sha256:b085329754abe2aae1c078b7ba06ea362d32f499aec92cf2a491989a4448bc54"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.1.23",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.23",
           "body": "## Servers (SSH/SFTP)\n\nBrowse and work with files on SSH servers right in Binder. Off by default: turn it on in Settings > Servers. While it's off, Binder loads no SSH code and makes no connections.\n\n- Add servers in Settings > Servers, or type `sftp://user@host/path` in the address bar. Hosts in `~/.ssh/config` show up too.\n- Sign in with your keys from ssh-agent or `~/.ssh`, or a password. Passwords and passphrases are asked each time and never saved.\n- Server identities are checked against your `known_hosts`, the same file `ssh` uses. Binder asks before trusting a new server and refuses one whose key changed.\n- Copy and move between your PC and servers, or between servers, by paste or drag, with progress, details, conflict prompts and problem reports. Moving from your PC sends the originals to the Recycle Bin once they arrived.\n- Rename, New Folder and Delete on servers (delete asks first: servers have no Recycle Bin).\n- Search inside server folders, Quick Look server files, and drag server files out to Explorer or the desktop.\n- Open a server file to edit it: saving uploads it back, and Binder asks first if the server's copy changed meanwhile.\n- Optional thumbnails for pictures on servers (Settings > Servers; off by default because it downloads them).\n- Fast uploads (about 200 MB per second locally).\n- Safety: SFTP only, never shell commands; names from a server can never write outside the folder you chose; links on servers are never deleted, renamed or replaced.\n\n## Also\n\n- Settings > General > New windows open in: choose where new windows and Win+E start (Home, This PC, Desktop, Documents, Downloads or any folder).\n- The title button's name now updates for screen readers.\n",
@@ -1133,24 +1151,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.5/Binder-Setup-0.1.5.exe",
               "digest": "sha256:333827de6ecd20b37621f08b4cdfd3ed97cdfc3f33ef47e69959585b803fa796"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.1.4",
-          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.4",
-          "body": "## New\n\n- **The `binder` command.** Type `binder` in any terminal to open a window, `binder .` to open the current folder, or `binder` followed by a path. It works in Windows Terminal, PowerShell, Command Prompt and Git Bash, and gives the prompt back straight away.\n- **Add binder to PATH, in Settings > Terminal.** A fresh install turns it on. If you're upgrading, turn it on there once. Only your own PATH changes, and no administrator rights are needed. Uninstalling Binder always takes it off again.\n\n## Install\n\nDownload **Binder-Setup-0.1.4.exe** below and run it. Windows 11 x64; everything Binder needs is included.\n",
-          "published_at": "2026-12-06T13:20:36Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 841017141,
-              "name": "Binder-Setup-0.1.4.exe",
-              "size": 93476205,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.4/Binder-Setup-0.1.4.exe",
-              "digest": "sha256:30a39a9f2bf41fe4e489645ad683880e472a6026a6dc2710202db5a9a479de66"
             }
           ]
         }
