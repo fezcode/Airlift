@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T23:41:25.924Z",
+  "generated": "2026-12-18T23:45:56.930Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -8,7 +8,7 @@
         {
           "tag_name": "v0.3.12",
           "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.12",
-          "body": "## Airlift v0.3.12\n\n### ✨ Updates wait for running apps\n\n- Updating or uninstalling an app that is still open no longer just fails. Airlift tells you it is running, waits for you to quit it, and continues by itself once it exits.\n- It asks before downloading, and checks again right before installing in case you reopened the app.\n- **Force quit** is there when you want it, with a warning about unsaved work. Airlift never uses it unless you choose it.\n- `airlift-cli` stops before downloading with a clear message, and never force-quits an app.\n\n### ✨ Small fixes\n\n- Apps running as administrator are now noticed too.\n- Fixed garbled characters in two messages on the Downloads page.\n",
+          "body": "## Airlift v0.3.12\n\n### ✨ ANWEBTE joins the shelf\n\n- **ANWEBTE** is now in the catalog under Developer tools: an offline API client that needs no account, with collections as files in Git, scripts and tests, gRPC, GraphQL, WebSocket and MQTT, mock servers and visual flows.\n- It will appear in Discover once its repository is public.\n\n### ✨ Updates wait for running apps\n\n- Updating or uninstalling an app that is still open no longer just fails. Airlift tells you it is running, waits for you to quit it, and continues by itself once it exits.\n- It asks before downloading, and checks again right before installing in case you reopened the app.\n- **Force quit** is there when you want it, with a warning about unsaved work. Airlift never uses it unless you choose it.\n- `airlift-cli` stops before downloading with a clear message, and never force-quits an app.\n\n### ✨ Small fixes\n\n- Apps running as administrator are now noticed too.\n- Fixed garbled characters in two messages on the Downloads page.\n",
           "published_at": "2026-12-18T23:40:57Z",
           "prerelease": false,
           "draft": false,
