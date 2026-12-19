@@ -1,10 +1,28 @@
 {
   "schema": 1,
-  "generated": "2026-12-19T00:38:40.162Z",
+  "generated": "2026-12-19T00:43:14.696Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.3.14",
+          "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.14",
+          "body": "## Airlift v0.3.14\n\n### ✨ New look for ANWEBTE\n\n- ANWEBTE now shows its new logo: an A whose crossbar leaves as a signal arrow.\n",
+          "published_at": "2026-12-19T00:42:53Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903749343,
+              "name": "Airlift-Setup-0.3.14.exe",
+              "size": 93378869,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.3.14/Airlift-Setup-0.3.14.exe",
+              "digest": "sha256:6b81b159e58c32c7fa056580f03ebdaa9c76c1566351d25fe1b507104b2234f2"
+            }
+          ]
+        },
         {
           "tag_name": "v0.3.13",
           "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.13",
@@ -344,24 +362,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.2.6/Airlift-Setup-0.2.6.exe",
               "digest": "sha256:7993e5289eb82e7baf743d18962aa68f7bf5eb4297acaddd82de88a3e5f4aef0"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.2.5",
-          "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.2.5",
-          "body": "## Airlift v0.2.5\n\n### ✨ Optional silent updates\n- Choose silent installation when updating a managed Windows app. The setup wizard remains the default, and fresh installations always use it.\n- Update Airlift silently with a clean shutdown and automatic restart after successful installation.\n- Preserve the existing installation folder, verify downloads, and reject missing installations or downgrades.\n- Use `airlift-cli update <app> --silent` from the command line.\n\n### ✨ Accurate installed versions\n- Refresh installed versions after package operations and when returning to Airlift.\n- Prevent an older inventory refresh from overwriting a completed update, keeping version labels and update counts consistent.\n\n### ✨ A sidebar that fits\n- Scroll navigation independently at smaller window heights, keeping Settings and the profile clear of other items.\n\n### ✨ Complete Windows setup\n- Include all six Mica wizard steps, the MIT license agreement, and optional Desktop and Start Menu shortcuts.\n- Register Airlift's installation folder and version, and use its dedicated icon for shortcuts.\n- Ship the desktop app and CLI as self-contained folders with their required libraries.\n\n### ✨ Validation\n- 53 native tests passed, including UI and update regressions.\n- Forge runtime tests and the disposable install, silent upgrade, and uninstall test passed.\n",
-          "published_at": "2026-09-20T01:07:04Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 575817389,
-              "name": "Airlift-Setup-0.2.5.exe",
-              "size": 109445835,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.2.5/Airlift-Setup-0.2.5.exe",
-              "digest": "sha256:d09c9e9ec7886ef3f67c60757d0319e97b4f6fb018d2c29d57d59b246503d8e9"
             }
           ]
         }
