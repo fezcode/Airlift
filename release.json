@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-19T11:12:53.815Z",
+  "generated": "2026-12-19T23:18:44.151Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1804,6 +1804,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.102.0",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.102.0",
+          "body": "## New\n- **Delete a word** with Ctrl+Backspace / Ctrl+Delete in the editor. Each press is its own undo step. Ctrl+Backspace also works in find / replace, vault search, the quick switcher, the command palette, the theme filter and the link / tag popup.\n- **Line commands:** delete line (Ctrl+Shift+K), select line (Ctrl+L, press again for more), join lines (Ctrl+J), new line below / above (Alt+Enter / Shift+Alt+Enter). Delete to line start / end can be given a key of your own.\n- **Classic clipboard keys** on Windows and Linux: Ctrl+Insert, Shift+Insert and Shift+Delete. Shift+Delete now cuts the selection instead of deleting one character.\n- **All of these are in Help & Keybindings (F1)** and can be rebound, along with the jumps by word, paragraph and to the start / end of the note, and their Shift versions.\n- The command palette now shows default shortcuts too.\n\n## Fixed\n- Moving up in the keybindings list no longer loses the selected row.\n\nOn macOS, Option+Backspace / Option+Delete delete a word and Cmd+Backspace deletes to the start of the line.\n\n## Downloads\n- Windows: `Descry-Setup-0.102.0.exe` (installer) or the portable zip\n- macOS 15+ (Apple silicon): `.dmg` or zip\n- Linux: `.AppImage`\n\nThe macOS, Linux and portable builds are attached by CI shortly after the release.\n",
+          "published_at": "2026-12-19T23:18:11Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 908133487,
+              "name": "Descry-Setup-0.102.0.exe",
+              "size": 23662786,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.102.0/Descry-Setup-0.102.0.exe",
+              "digest": "sha256:f4918d6d33210f6224a43be7f578e272357ee27a0d9608168793bc358e2f9c9f"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.101.0",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.101.0",
           "body": "## Math, typeset\n\n`$...$` and `$$...$$` are now typeset like Obsidian's MathJax instead of being swapped for Unicode look-alikes: fractions, roots, sub/superscripts, `\\sum`/`\\lim` with limits, integrals, `\\left( ... \\right)`, matrices, `cases`, `aligned`, accents, `\\mathbb`/`\\mathcal`/`\\text` and colours. A `$$...$$` paragraph is a centred display block; an unknown command shows in red. The font, Latin Modern Math (GUST Font License), is built into the app.\n\n## Reading view\n\n- **Code blocks** are syntax-highlighted (about 30 languages; diffs in red and green).\n- **Footnotes**: `[^1]` becomes a small number that jumps to a numbered list at the end of the note.\n- **HTML** renders: `<kbd>` keycaps, `<sup>`, `<sub>`, `<mark>`, `<u>`, entities, `<p>`, `<details>`/`<summary>`, `<br>`, `<hr>`, `<img>`; HTML comments are hidden.\n- **Nested blockquotes** get a bar per level, also beside headings and lists in a quote.\n- **Strikethrough** is drawn again.\n\n## Fixes\n\n- A note mixing callouts and footnotes could crash (memory overrun in the callout pass).\n- `#include` inside inline code no longer becomes a tag.\n\n## Downloads\n\n- Windows: `Descry-Setup-0.101.0.exe` (installer) or `Descry-0.101.0-windows-x64-portable.zip`\n- macOS 15+: `Descry-0.101.0.dmg` / `Descry-0.101.0-macos-arm64.zip`\n- Linux: `Descry-0.101.0-x86_64.AppImage`\n- `SHA256SUMS.txt`\n\nThe non-installer packages are attached by CI a few minutes after release.\n",
@@ -2854,40 +2872,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.1/Descry-Setup-0.90.1.exe",
               "digest": "sha256:00c87a2bc82c8cd50438d6f68da7e3209e3fdae74e7c9a9306709b7d3f96bb90"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.90.0",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.90.0",
-          "body": "## New\n- **Copy buttons on tables and code blocks.** In preview, hover a table or a fenced code block and a **Copy** button appears at its top-right.\n  - A table copies as Markdown and pastes back as a table.\n  - A code block copies just the code, without the ``` fences.\n\n## Downloads\n- **Windows** — `Descry-Setup-0.90.0.exe`\n- **macOS (Apple silicon)** — `Descry-0.90.0.dmg` (drag to Applications), or `Descry-0.90.0-macos-arm64.zip` for the bare app bundle\n",
-          "published_at": "2026-09-23T11:16:39Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 583636288,
-              "name": "Descry-0.90.0-macos-arm64.zip",
-              "size": 3185070,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.0/Descry-0.90.0-macos-arm64.zip",
-              "digest": "sha256:0a8bc6811ee83a01e81b7b65b78ef3945cfa9621f9fb1883d3d9539d27b3342b"
-            },
-            {
-              "id": 583636291,
-              "name": "Descry-0.90.0.dmg",
-              "size": 3572822,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.0/Descry-0.90.0.dmg",
-              "digest": "sha256:78f35711494408b72fdae5ddf176003abd527c7408331dd3c4536fbb813eb503"
-            },
-            {
-              "id": 583615692,
-              "name": "Descry-Setup-0.90.0.exe",
-              "size": 26047196,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.0/Descry-Setup-0.90.0.exe",
-              "digest": "sha256:84efa82ec6612cd9c5b2ad49614dc6fbf4d17e5a5e9177c2d03ee456dc3a8ec7"
             }
           ]
         }
