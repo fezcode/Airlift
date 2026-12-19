@@ -1,4 +1,4 @@
-# Native Airlift 0.3.12
+# Native Airlift 0.3.13
 
 The desktop app and CLI use the same `Airlift.Core` library: catalog/version resolution, SQLite persistence, GitHub caching, downloads, package validation and OS providers. `Airlift.Desktop` contains Avalonia 12 views; `Airlift.Tests` covers core behavior and headless rendering. Available versions always come from published GitHub releases, not local Forge manifests.
 
@@ -24,7 +24,7 @@ Windows outputs:
 
 - `dist/win-x64/desktop/Airlift.exe`
 - `dist/win-x64/cli/airlift-cli.exe`
-- `dist/installer/Airlift-Setup-0.3.12.exe`
+- `dist/installer/Airlift-Setup-0.3.13.exe`
 
 The release version lives in `native/Directory.Build.props`; `Airlift.Core.AppVersion` reads the resulting assembly stamp, so the CLI banner, both `--version` outputs, the GitHub User-Agent and the desktop About card never hardcode it. `version.ps1` bumps that value and the three inputs that cannot read an assembly: `forge.toml` and the installer references in both READMEs. It exits non-zero if they disagree.
 
@@ -55,7 +55,7 @@ Use `--help` for all commands. `--data-dir <path>` isolates state. `--allow-unve
 - Pin and prerelease checkboxes persist immediately while keeping app details open. Changing channels refreshes that app's metadata and actions in place; a stale response from an earlier toggle cannot overwrite the current channel. Checkmarks use a dark glyph on the lime accent across pointer and keyboard states.
 - App details include an Overview and an in-app Releases tab. History loads 20 releases at a time, includes labeled prereleases and non-versioned tags, caches pages with ETags, and preserves saved releases when offline. Notes and asset names/sizes appear directly in Airlift. Asset links in history open the browser; managed installs still use the selected channel's validated package. Sources opens history directly.
 - Native typography uses bundled DM Sans and Manrope. The SVG folded-wing logo is the source for the native vector mark, web preview, PNG and Windows ICO; regenerate with `scripts/create-app-icon.ps1` after editing it. Font licenses ship inside the app resources.
-- Stable/prerelease channels are per-app. Prerelease mode selects the highest semantic version among up to 100 recent published releases. Releases are cached in SQLite with ETags, six-hour freshness and rate-limit backoff. Background intervals are 6, 12 or 24 hours while the desktop is running. Background checks never install updates automatically.
+- Stable/prerelease channels are per-app. Prerelease mode selects the highest semantic version among up to 100 recent published releases. Releases are cached in SQLite with ETags, six-hour freshness and rate-limit backoff. Background checks run every 5 minutes by default while the desktop is running (or every 15 minutes, 1, 6 or 24 hours) and read the one release list from the CDN, which answers "not modified" when nothing changed. The Releases tab, cards and installs are all derived from the newest saved list, so they cannot disagree about the latest version. Background checks never install updates automatically.
 - Explicit legacy rules map each known Forge `Name-Setup-Version.exe` to Windows x64. Typewriter's named macOS universal/Linux x64 archives use the portable adapter. No first-executable or guessed-architecture selection occurs.
 - Downloads stream into partial files. Retry resumes where HTTP Range is supported and safely restarts if a server ignores it. Size and GitHub SHA-256 are checked before a file is promoted. Redirects are restricted to GitHub's known asset hosts. A hash is integrity metadata, not a publisher code signature; absent digests are disclosed and require explicit acceptance for installation.
 - The read-only Forge inspector checks the PE, footer version/bounds, payload SHA-256, app ID and version without executing the downloaded file. The Windows provider launches the actual installer process with the required elevation/profile arguments, waits, and reconciles the installed version. A failed or cancelled setup never becomes a successful install merely because the first process exited.

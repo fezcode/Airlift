@@ -38,6 +38,11 @@ public sealed class GitHubClient(HttpClient http, StateStore store)
             throw new InvalidDataException("Asset URL is outside its configured GitHub repository.");
         return uri;
     }
+    /// <summary>When the saved list was last read. Everything shown or installed is derived from that one list.</summary>
+    public DateTimeOffset? IndexCheckedAt => store.Get<ReleaseIndexCache>("release-index", "main")?.CheckedAt;
+    // Anything derived before the saved list was read is out of date, however recent it is. A failed read brings nothing newer.
+    private bool PredatesIndex(DateTimeOffset derivedAt) =>
+        store.Get<ReleaseIndexCache>("release-index", "main") is { Json: not null, Error: null } index && index.CheckedAt > derivedAt;
     private static TimeSpan Age(DateTimeOffset checkedAt) => DateTimeOffset.UtcNow - checkedAt;
 
     public async Task<ReleaseCache> GetReleaseAsync(CatalogApp app, bool prerelease, bool force, CancellationToken ct = default)
@@ -47,7 +52,7 @@ public sealed class GitHubClient(HttpClient http, StateStore store)
         try
         {
             var cached = store.Get<ReleaseCache>("releases", key);
-            if (cached != null && Age(cached.CheckedAt) < (force || cached.Error != null ? Retry : Fresh)) return cached;
+            if (cached != null && Age(cached.CheckedAt) < (force || cached.Error != null ? Retry : Fresh) && !PredatesIndex(cached.CheckedAt)) return cached;
             var next = Derive(app, prerelease, await LoadIndexAsync(force, ct), cached);
             store.Put("releases", key, next); return next;
         }
@@ -63,7 +68,7 @@ public sealed class GitHubClient(HttpClient http, StateStore store)
         try
         {
             var cached = store.Get<ReleaseHistoryPage>("release-history", key);
-            if (cached != null && cached.Error == null && Age(cached.CheckedAt) < (force ? Retry : Fresh)) return cached;
+            if (cached != null && cached.Error == null && Age(cached.CheckedAt) < (force ? Retry : Fresh) && !PredatesIndex(cached.CheckedAt)) return cached;
             if (page > 1) return new([], false, null, DateTimeOffset.UtcNow, null);
             var index = await LoadIndexAsync(force, ct);
             // Keep successful data's timestamp, so an offline attempt cannot make stale releases appear current.

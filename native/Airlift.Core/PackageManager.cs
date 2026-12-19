@@ -31,7 +31,18 @@ public sealed class PackageManager : IDisposable
     /// <summary>The catalog as people should see it: apps without a public repository stay hidden unless already installed.</summary>
     public IReadOnlyList<CatalogApp> VisibleApps => Apps.Where(a => !IsUnavailable(a) || Installed(a) != null).ToList();
     public ReleaseHistoryPage? CachedHistory(CatalogApp app, int page = 1) => Store.Get<ReleaseHistoryPage>("release-history", $"{app.Id}:{page}");
-    public Task<ReleaseHistoryPage> GetReleaseHistoryAsync(CatalogApp app, int page = 1, bool force = false, CancellationToken ct = default) => _github.GetHistoryAsync(app, page, force, ct);
+    public async Task<ReleaseHistoryPage> GetReleaseHistoryAsync(CatalogApp app, int page = 1, bool force = false, CancellationToken ct = default)
+    {
+        var before = _github.IndexCheckedAt; var shown = Release(app)?.Release;
+        var history = await _github.GetHistoryAsync(app, page, force, ct);
+        // Loading history may have read a newer list. Cards, updates and installs must follow it, not only the Releases tab.
+        if (_github.IndexCheckedAt != before)
+        {
+            await CheckReleasesAsync(false, ct); await _github.GetReleaseAsync(SelfUpdater.App, false, false, ct); Changed?.Invoke();
+        }
+        else if ((await _github.GetReleaseAsync(app, Preferences(app).IncludePrerelease, false, ct)).Release?.Tag != shown?.Tag) Changed?.Invoke();
+        return history;
+    }
     public InstalledApp? Installed(CatalogApp app) => Store.Get<InstalledApp>("installed", app.Id);
     public AppSettings Settings => Store.Get<AppSettings>("settings", "main") ?? new();
     public void SetSettings(AppSettings settings) { Store.Put("settings", "main", settings); Changed?.Invoke(); }

@@ -80,7 +80,7 @@ public sealed partial class MainWindow : Window
         {
             if (_dirty) { _dirty = false; Render(); }
             if (IsActive && DateTimeOffset.UtcNow - _lastInventoryCheck > TimeSpan.FromSeconds(5)) await RefreshInventoryView();
-            if (!_checking && DateTimeOffset.UtcNow - _lastScheduledCheck > TimeSpan.FromHours(_manager.Settings.CheckIntervalHours)) await CheckReleases(false);
+            if (!_checking && DateTimeOffset.UtcNow - _lastScheduledCheck > TimeSpan.FromMinutes(_manager.Settings.CheckIntervalMinutes)) await CheckReleases(announce: false);
         };
         Closing += (_, e) => { if (_manager.HasActiveOperations) { e.Cancel = true; Notice("A package operation is active. Pause downloads or finish the installer before closing Airlift."); } };
         Closed += (_, _) => { _timer.Stop(); _manager.Changed -= OnChanged; Themes.Changed -= OnChanged; };
@@ -114,13 +114,14 @@ public sealed partial class MainWindow : Window
     {
         _page = page; _query = ""; _category = "All apps"; _search.Text = ""; Render();
     }
-    private async Task CheckReleases(bool force)
+    // Scheduled checks read the list again like requested ones do; they only keep failures out of a dialog.
+    private async Task CheckReleases(bool announce)
     {
         if (_checking) return; _checking = true; _lastScheduledCheck = DateTimeOffset.UtcNow; Render(); Notice("Checking public GitHub releases…");
         try
         {
-            await Task.Run(_manager.RefreshInventory); await _manager.CheckReleasesAsync(force);
-            await CheckSelfUpdate(force);
+            await Task.Run(_manager.RefreshInventory); await _manager.CheckReleasesAsync(true);
+            await CheckSelfUpdate(true);
             var updates = _manager.Apps.Count(_manager.HasUpdate) + (_manager.SelfUpdate.HasUpdate ? 1 : 0);
             var problems = _manager.Apps.Where(a => !_manager.IsUnavailable(a)).Select(a => _manager.Release(a)?.Error)
                 .Append(_manager.SelfUpdate.Cached?.Error).Where(e => !string.IsNullOrEmpty(e)).Select(e => e!).ToList();
@@ -130,10 +131,10 @@ public sealed partial class MainWindow : Window
             {
                 var reason = problems.GroupBy(e => e).OrderByDescending(g => g.Count()).First().Key;
                 Notice($"{summary} {problems.Count} of {_manager.VisibleApps.Count + 1} apps could not be checked. {reason}", problem: true);
-                if (force) await Problem("Some releases could not be checked", ReasonAdvice(reason), reason);
+                if (announce) await Problem("Some releases could not be checked", ReasonAdvice(reason), reason);
             }
         }
-        catch (Exception e) { Notice(e.Message, problem: true); if (force) await Problem("The release check failed", ReasonAdvice(e.Message), e.Message); }
+        catch (Exception e) { Notice(e.Message, problem: true); if (announce) await Problem("The release check failed", ReasonAdvice(e.Message), e.Message); }
         finally { _checking = false; Render(); }
     }
     // Every check reads one release list from Airlift's GitHub repository, so a failure is nearly

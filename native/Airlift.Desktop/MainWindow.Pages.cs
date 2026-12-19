@@ -78,10 +78,11 @@ public sealed partial class MainWindow
     {
         var startup = new CheckBox { Content = "Check for releases when Airlift starts", IsChecked = _manager.Settings.CheckOnStartup };
         startup.IsCheckedChanged += (_, _) => _manager.SetSettings(_manager.Settings with { CheckOnStartup = startup.IsChecked == true });
-        var interval = new ComboBox { ItemsSource = new[] { 6, 12, 24 }, SelectedItem = _manager.Settings.CheckIntervalHours, Width = 100 };
-        interval.SelectionChanged += (_, _) => { if (interval.SelectedItem is int hours) _manager.SetSettings(_manager.Settings with { CheckIntervalHours = hours }); };
+        var intervals = new (int Minutes, string Label)[] { (5, "5 minutes"), (15, "15 minutes"), (60, "1 hour"), (360, "6 hours"), (1440, "24 hours") };
+        var interval = new ComboBox { Name = "CheckInterval", ItemsSource = intervals.Select(i => i.Label).ToArray(), SelectedIndex = Array.FindIndex(intervals, i => i.Minutes == _manager.Settings.CheckIntervalMinutes), Width = 130 };
+        interval.SelectionChanged += (_, _) => { if (interval.SelectedIndex >= 0) _manager.SetSettings(_manager.Settings with { CheckIntervalMinutes = intervals[interval.SelectedIndex].Minutes }); };
         content.Children.Add(Appearance());
-        content.Children.Add(Ui.Card(Ui.Stack(20, Ui.Text("Release tracking", 19), startup, Ui.Between(Ui.Stack(5, Ui.Text("Background check interval", 13), Ui.MutedText("Hours between checks while Airlift is open. Updates always wait for your review.", 11)), interval))));
+        content.Children.Add(Ui.Card(Ui.Stack(20, Ui.Text("Release tracking", 19), startup, Ui.Between(Ui.Stack(5, Ui.Text("Background check interval", 13), Ui.MutedText("How often Airlift looks for new releases while it is open. Updates always wait for your review.", 11)), interval))));
         var inventory = Ui.Between(Ui.Stack(5, Ui.Text("Installed apps", 13), Ui.MutedText("Reconcile Airlift with installed Forge apps on this computer.", 11)), Ui.AsyncButton("Refresh inventory", async () => { try { await Task.Run(_manager.RefreshInventory); Notice("Installed apps refreshed."); Render(); } catch (Exception e) { Notice(e.Message); } }));
         var storage = Ui.Between(Ui.Stack(5, Ui.Text("Local storage", 13), Ui.MutedText(_manager.Store.Root, 10)), Ui.AsyncButton("Open folder", async () => await Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(_manager.Store.Root))));
         content.Children.Add(Ui.Card(Ui.Stack(18, Ui.Text("Your workspace", 19), inventory, storage)));
@@ -204,9 +205,10 @@ public sealed partial class MainWindow
             scroll.Content = releases ? history : body; scroll.Offset = default;
         }
         overviewTab.Click += (_, _) => SelectTab(false); releasesTab.Click += (_, _) => SelectTab(true);
+        string? shownTag = null; var channelBusy = false;
         void RefreshOverview(bool checking = false)
         {
-            var installed = _manager.Installed(app); var cache = _manager.Release(app); var release = cache?.Release;
+            var installed = _manager.Installed(app); var cache = _manager.Release(app); var release = cache?.Release; shownTag = release?.Tag; channelBusy = checking;
             PackagePlan? plan = null; string? unavailable = null;
             try { plan = _manager.Plan(app); } catch (Exception e) when (e is InvalidOperationException or NotSupportedException) { unavailable = e.Message; }
             facts.Children.Clear();
@@ -234,6 +236,13 @@ public sealed partial class MainWindow
             foreach (var child in actions.Children) child.Margin = new Thickness(0, 0, 8, 8);
         }
         pinned.IsCheckedChanged += (_, _) => _manager.SetPreferences(app, _manager.Preferences(app) with { Pinned = pinned.IsChecked == true });
+        // A refresh in the Releases tab or a background check can find a newer release while this window is open.
+        void FollowRelease() => Dispatcher.UIThread.Post(() =>
+        {
+            if (token.IsCancellationRequested || channelBusy || _manager.Release(app)?.Release?.Tag == shownTag) return;
+            RefreshOverview(); _ = history.LoadAsync();
+        });
+        _manager.Changed += FollowRelease; window.Closed += (_, _) => _manager.Changed -= FollowRelease;
         var channelRevision = 0;
         previews.IsCheckedChanged += async (_, _) =>
         {
@@ -265,6 +274,8 @@ public sealed partial class MainWindow
     {
         try
         {
+            // Review the release that will really be used, so the version shown here is the one that gets installed.
+            if (action != "uninstall") await _manager.CheckReleaseAsync(app);
             PackagePlan? plan = action == "uninstall" ? null : _manager.Plan(app);
             var message = action == "uninstall" ? $"Remove {app.Name} and its installed files from this computer. Personal settings and data will be kept. Save your work and close the app before continuing." :
                 $"{(action == "download" ? "Download" : "Download and install")} {app.Name} {plan!.Release.Version} from {app.Repository}.\n\nPackage: {plan.Asset.Name}\nSize: {Ui.Bytes(plan.Asset.Size)}\n\n{(plan.Asset.Sha256 != null ? "Airlift will verify the published SHA-256 digest." : "This release has no SHA-256 digest. Its download cannot be verified against a published hash.")}\n\n{(action != "download" && plan.Format == "forge-exe" ? "Forge will open its setup wizard. Review its license and installation options there. Windows may ask for administrator permission." : "")}";

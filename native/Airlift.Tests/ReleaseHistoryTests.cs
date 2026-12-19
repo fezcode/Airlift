@@ -59,6 +59,42 @@ public sealed class ReleaseHistoryTests
     }
 
     [Fact]
+    public async Task RefreshingTheReleasesTabAlsoUpdatesWhatInstallUses()
+    {
+        if (HostPlatform.Os != "windows" || HostPlatform.Arch != "x64") return;
+        var store = new StateStore(CoreTests.TestDirectory()); var other = Catalog.Load()[1]; var published = false;
+        using var http = new HttpClient(new Handler(_ => IndexResponse(published
+            ? Index((CoreTests.App.Repository, true, [ReleaseJson("v1.0.1"), ReleaseJson("v1.0.0")]), (other.Repository, true, [ReleaseJson("v0.4.0", repository: other.Repository)]))
+            : Index((CoreTests.App.Repository, true, [ReleaseJson("v1.0.0")]), (other.Repository, true, [ReleaseJson("v0.3.0", repository: other.Repository)])))));
+        using var manager = new PackageManager(store, http, new UpdateOperationTests.UpdatingProvider { Current = null });
+        await manager.CheckReleasesAsync(true);
+        Assert.Equal("1.0.0", manager.Release(CoreTests.App)!.Release!.Version);
+        published = true;
+        store.Put("release-index", "main", store.Get<ReleaseIndexCache>("release-index", "main")! with { CheckedAt = DateTimeOffset.UtcNow.AddMinutes(-2) });
+        store.Put("release-history", CoreTests.App.Id + ":1", new ReleaseHistoryPage([], false, null, DateTimeOffset.UtcNow.AddMinutes(-2), null));
+        Assert.Equal("1.0.1", (await manager.GetReleaseHistoryAsync(CoreTests.App, force: true)).Releases[0].Version);
+        Assert.Equal("1.0.1", manager.Release(CoreTests.App)!.Release!.Version);
+        Assert.Equal("0.4.0", manager.Release(other)!.Release!.Version); // One list serves every app, so every card follows it.
+    }
+
+    [Fact]
+    public async Task AnInstallNeverUsesAnOlderReleaseThanTheSavedList()
+    {
+        if (HostPlatform.Os != "windows" || HostPlatform.Arch != "x64") return;
+        var store = new StateStore(CoreTests.TestDirectory()); var now = DateTimeOffset.UtcNow;
+        using var http = new HttpClient(new Handler(request => throw new HttpRequestException("stop at " + request.RequestUri)));
+        using var manager = new PackageManager(store, http, new UpdateOperationTests.UpdatingProvider { Current = null });
+        store.Put("releases", CoreTests.App.Id + ":stable", new ReleaseCache(CoreTests.Release([1]) with { Tag = "v0.1.0", Version = "0.1.0" }, null, now.AddMinutes(-3), null));
+        store.Put("release-history", CoreTests.App.Id + ":1", new ReleaseHistoryPage([], false, null, now.AddMinutes(-3), null));
+        store.Put("release-index", "main", new ReleaseIndexCache(IndexJson(ReleaseJson("v1.0.1")), null, now, null));
+        await manager.ExecuteAsync(CoreTests.App, "install", allowUnverified: true);
+        Assert.DoesNotContain("0.1.0", Assert.Single(store.All<Operation>("operations")).Version);
+        Assert.Equal("1.0.1", manager.Release(CoreTests.App)!.Release!.Version);
+        // The same holds the other way round: the Releases tab follows a newer list too.
+        Assert.Equal("1.0.1", Assert.Single((await manager.GetReleaseHistoryAsync(CoreTests.App)).Releases).Version);
+    }
+
+    [Fact]
     public async Task PrivateOrUnlistedRepositoriesAreUnavailableWithoutAnError()
     {
         var store = new StateStore(CoreTests.TestDirectory()); var apps = Catalog.Load();
@@ -143,7 +179,8 @@ public sealed class ReleaseHistoryTests
         using var manager = new PackageManager(store, http);
         var page = await manager.GetReleaseHistoryAsync(CoreTests.App);
         Assert.Equal(2, page.Releases.Count); Assert.True(page.Releases.Single(r => r.Tag == "nightly").Prerelease);
-        Assert.Null(manager.Release(CoreTests.App)); Assert.False(manager.Preferences(CoreTests.App).IncludePrerelease);
+        // Installs follow the same list, but stay on the stable channel.
+        Assert.Equal("v1.0.0", manager.Release(CoreTests.App)!.Release!.Tag); Assert.False(manager.Preferences(CoreTests.App).IncludePrerelease);
         using var json = JsonDocument.Parse(ReleaseJson("nightly"));
         Assert.Throws<InvalidDataException>(() => GitHubClient.ParseRelease(json.RootElement, CoreTests.App.Repository));
     }

@@ -75,6 +75,48 @@ public sealed class DesktopTests
     }
 
     [AvaloniaFact]
+    public async Task RefreshingReleasesInDetailsUpdatesTheInstallButton()
+    {
+        if (HostPlatform.Os != "windows" || HostPlatform.Arch != "x64") return;
+        var store = new StateStore(CoreTests.TestDirectory()); var published = false;
+        System.Text.Json.Nodes.JsonNode Release(string version)
+        {
+            var node = System.Text.Json.Nodes.JsonNode.Parse(ReleaseHistoryTests.ReleaseJson("v" + version))!;
+            var name = $"{CoreTests.App.Name}-Setup-{version}.exe";
+            node["assets"] = new System.Text.Json.Nodes.JsonArray(new System.Text.Json.Nodes.JsonObject
+            {
+                ["id"] = 1, ["name"] = name, ["size"] = 10, ["state"] = "uploaded", ["digest"] = "sha256:" + new string('a', 64),
+                ["browser_download_url"] = $"https://github.com/{CoreTests.App.Repository}/releases/download/v{version}/{name}"
+            });
+            return node;
+        }
+        using var http = new HttpClient(new ReleaseHistoryTests.Handler(_ => ReleaseHistoryTests.IndexResponse(published
+            ? ReleaseHistoryTests.IndexJson(Release("1.0.1").ToJsonString(), Release("1.0.0").ToJsonString())
+            : ReleaseHistoryTests.IndexJson(Release("1.0.0").ToJsonString()))));
+        using var manager = new PackageManager(store, http, new UpdateOperationTests.UpdatingProvider { Current = null });
+        await manager.CheckReleasesAsync(true); await manager.GetReleaseHistoryAsync(CoreTests.App);
+        var main = new MainWindow(manager, false); main.Show(); main.UpdateLayout(); Dispatcher.UIThread.RunJobs();
+        main.GetVisualDescendants().OfType<Button>().First(b => b.Classes.Contains("identity")).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        var details = Assert.Single(main.OwnedWindows);
+        for (var i = 0; i < 20; i++) { await Task.Delay(10); details.UpdateLayout(); Dispatcher.UIThread.RunJobs(); }
+        Button? Find(string text) => details.GetVisualDescendants().OfType<Button>().SingleOrDefault(b => b.Content as string == text);
+        Assert.NotNull(Find("Install 1.0.0"));
+        // Publish 1.0.1 and refresh only the Releases tab, as someone waiting for a release would.
+        published = true; var earlier = DateTimeOffset.UtcNow.AddMinutes(-2);
+        store.Put("release-index", "main", store.Get<ReleaseIndexCache>("release-index", "main")! with { CheckedAt = earlier });
+        store.Put("release-history", CoreTests.App.Id + ":1", store.Get<ReleaseHistoryPage>("release-history", CoreTests.App.Id + ":1")! with { CheckedAt = earlier });
+        Find("Releases")!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent)); details.UpdateLayout(); Dispatcher.UIThread.RunJobs();
+        Find("Refresh")!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        for (var i = 0; i < 200 && Find("Install 1.0.1") == null; i++) { await Task.Delay(10); details.UpdateLayout(); Dispatcher.UIThread.RunJobs(); }
+        Assert.NotNull(Find("Install 1.0.1")); Assert.Null(Find("Install 1.0.0"));
+        Find("Install 1.0.1")!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+        for (var i = 0; i < 100 && !main.OwnedWindows.Any(w => w != details); i++) { await Task.Delay(10); Dispatcher.UIThread.RunJobs(); }
+        var review = main.OwnedWindows.Single(w => w != details); review.UpdateLayout(); Dispatcher.UIThread.RunJobs();
+        Assert.Contains(review.GetVisualDescendants().OfType<TextBlock>(), t => t.Text?.Contains($"{CoreTests.App.Name}-Setup-1.0.1.exe") == true);
+        review.Close(); main.Close();
+    }
+
+    [AvaloniaFact]
     public async Task ManagedSilentChoiceIsOnlyOfferedForUpdatesAndClearsTheOldVersion()
     {
         if (HostPlatform.Os != "windows" || HostPlatform.Arch != "x64") return;
@@ -754,6 +796,27 @@ public sealed class DesktopTests
         Assert.False(MarkdownNotes.TryResolveLink(new Uri("https://github.com/a/b"), "javascript:alert(1)", out _));
         Assert.True(MarkdownNotes.TryResolveLink(new Uri("https://github.com/a/b"), "/a/b/issues/1", out var relative)); Assert.Equal("https://github.com/a/b/issues/1", relative!.AbsoluteUri);
         SaveScreenshot(window, "markdown-notes"); window.Close();
+    }
+    [AvaloniaFact]
+    public async Task AScheduledCheckFindsANewReleaseWithoutBeingAsked()
+    {
+        var app = CoreTests.App; var store = new StateStore(CoreTests.TestDirectory()); var earlier = DateTimeOffset.UtcNow.AddMinutes(-20);
+        // Settings saved before the interval was in minutes keep the rest and pick up the new default.
+        store.Put("settings", "main", new { CheckOnStartup = false, CheckIntervalHours = 6, Theme = "altitude" });
+        Assert.Equal(new AppSettings(false, 5, "altitude"), store.Get<AppSettings>("settings", "main"));
+        store.Put("release-index", "main", new ReleaseIndexCache(ReleaseHistoryTests.IndexJson(ReleaseHistoryTests.ReleaseJson("v1.0.0")), null, earlier, null));
+        using (var json = System.Text.Json.JsonDocument.Parse(ReleaseHistoryTests.ReleaseJson("v1.0.0")))
+            store.Put("releases", app.Id + ":stable", new ReleaseCache(GitHubClient.ParseRelease(json.RootElement, app.Repository), null, earlier, null));
+        var calls = 0;
+        using var http = new HttpClient(new AsyncHandler(_ => { calls++; return Task.FromResult(ReleaseHistoryTests.IndexResponse(ReleaseHistoryTests.IndexJson(ReleaseHistoryTests.ReleaseJson("v2.0.0")))); }));
+        using var manager = new PackageManager(store, http, new InstalledFixture(app));
+        var window = new MainWindow(manager); window.Show(); window.UpdateLayout(); Dispatcher.UIThread.RunJobs();
+        for (var i = 0; i < 150; i++) { await Task.Delay(10); Dispatcher.UIThread.RunJobs(); }
+        Assert.Equal(0, calls); // Startup checks are off and 5 minutes have not passed.
+        manager.SetSettings(manager.Settings with { CheckIntervalMinutes = 0 });
+        for (var i = 0; i < 500 && manager.Release(app)?.Release?.Version != "2.0.0"; i++) { await Task.Delay(10); Dispatcher.UIThread.RunJobs(); }
+        Assert.Equal("2.0.0", manager.Release(app)!.Release!.Version); Assert.True(manager.HasUpdate(app));
+        Assert.Equal(1, calls); window.Close();
     }
     [AvaloniaFact]
     public async Task StartupReadsTheIndexOnceAndShowsUpdates()
