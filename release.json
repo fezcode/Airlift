@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-19T00:43:14.696Z",
+  "generated": "2026-12-19T11:12:53.815Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1070,6 +1070,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.1.27",
+          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.27",
+          "body": "## Binder 0.1.27\n\n- **Rename works in every view.** F2, Rename in the menu and a slow second click now rename in Icons (on the tile), Columns (in the row) and Gallery (under the preview), not only in List view.\n",
+          "published_at": "2026-12-19T11:12:23Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 905635060,
+              "name": "Binder-Setup-0.1.27.exe",
+              "size": 96135123,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.27/Binder-Setup-0.1.27.exe",
+              "digest": "sha256:444907989d0dd553c4aea01cfe4c43593b2ac4ab265151470a6e14ec8bf5b651"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.1.26",
           "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.26",
           "body": "## Binder 0.1.26\n\n- **Settings is a window of its own.** It has its own taskbar button and moves anywhere, and the Binder window stays usable while it is open. It keeps its look; its height still follows the page, and dialogs opened from it sit over it.\n",
@@ -1408,24 +1426,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.8/Binder-Setup-0.1.8.exe",
               "digest": "sha256:b972721d0f919cd1ed178fe741ec74a9242105dec6587a9b8f277d007d17be2c"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.1.7",
-          "html_url": "https://github.com/fezcode/Binder/releases/tag/v0.1.7",
-          "body": "## New\n\n- **Operations button.** File operations show up in a button on the left of the toolbar's right-hand group, with a progress ring while one runs. Click it for the running operation (progress, Cancel) and recent ones (done, cancelled, or what went wrong). It replaces the progress strip at the bottom.\n- **Open in New Window** in the right-click menus for files and folders, empty space, sidebar items and the path bar.\n- **Fit a column to its content** by double-clicking the divider after it.\n- **Back and Up select the folder you came from**, as in Finder.\n\n## Fixes\n\n- **Closing a tab no longer crashes Binder.** Also fixed: a crash when dragging Recycle Bin or ZIP items out of Binder.\n- **Typing a name to jump to it works every time.** Before, it depended on which part of the window had focus.\n- **Win+E stays with Binder after an update.** Installing used to hand Win+E back to File Explorer until you signed out.\n- **Every window refreshes after copy, move or delete**, not only the one that did it.\n\n## Faster\n\n- Opening big folders freezes the window for about half as long, and arrow keys, selection and type-to-find do far less work per key.\n- Folders that keep changing (downloads, builds) refresh at most about once a second.\n\n## Security\n\n- Extract All keeps Windows' \"downloaded from the internet\" mark on extracted files, so SmartScreen and Office Protected View still warn before they open.\n- The Hisashi menubar connection only accepts a server running as you, and only runs clicks for menu items Binder showed.\n- Open in Terminal refuses custom Windows PowerShell commands that would run a folder name as code, and keeps Windows Terminal from splitting a folder name on `;`.\n\n## Install\n\nDownload **Binder-Setup-0.1.7.exe** below and run it. Windows 11 x64; everything Binder needs is included.\n",
-          "published_at": "2026-12-07T00:00:12Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 843096587,
-              "name": "Binder-Setup-0.1.7.exe",
-              "size": 93487081,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Binder/releases/download/v0.1.7/Binder-Setup-0.1.7.exe",
-              "digest": "sha256:ace6dab3c0581ee2e340e858cc235f0715bb4c0130b1c150b6ecb233c036c233"
             }
           ]
         }
