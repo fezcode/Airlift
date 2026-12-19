@@ -1,10 +1,28 @@
 {
   "schema": 1,
-  "generated": "2026-12-18T23:54:36.240Z",
+  "generated": "2026-12-19T00:19:33.723Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.3.13",
+          "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.13",
+          "body": "## Airlift v0.3.13\n\n### ✨ Installs the version you see\n\n- Fixed Airlift installing an older version after the Releases tab had already found a newer one. The Releases tab, app cards, updates and the Install button now always agree.\n- If a new version is found while an app's details are open, its Install button updates too.\n\n### ✨ Finds new releases by itself\n\n- Airlift now checks for new releases every 5 minutes while it is open. Before, the shortest interval was 6 hours.\n- Prefer fewer checks? Choose 15 minutes, 1 hour, 6 hours or 24 hours in Settings.\n",
+          "published_at": "2026-12-19T00:19:14Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903677704,
+              "name": "Airlift-Setup-0.3.13.exe",
+              "size": 93378412,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.3.13/Airlift-Setup-0.3.13.exe",
+              "digest": "sha256:0dd2e842065f5c04b08e27ace648967f83d48a5db9e9983bfc9440bf951920f2"
+            }
+          ]
+        },
         {
           "tag_name": "v0.3.12",
           "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.12",
