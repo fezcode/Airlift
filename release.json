@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-19T00:19:33.723Z",
+  "generated": "2026-12-19T00:38:40.162Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -370,6 +370,24 @@
     "fezcode/Anwebte": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v1.0.2",
+          "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v1.0.2",
+          "body": "ANWEBTE 1.0.2 fixes the title bar, replaces every icon, makes gRPC set-up obvious, and gives the installer the glass look.\n\n## Title bar\n- **Window buttons always visible:** a narrow window can no longer push settings, minimize, maximize and close off-screen. As the window narrows:\n  - the environment picker and the search box shrink;\n  - the send, stop, run and folder icons step aside (More and New stay);\n  - the sidebar can't be dragged wide enough to crowd the title bar.\n- **Windows:** proper caption buttons, 46 px wide with the WinUI hover and a red close.\n- **macOS and Linux:** traffic lights at the top left.\n\n## Icons\n- Every icon is now from Microsoft's Fluent UI System Icons, drawn as vector paths. They look the same on every OS (the old icons came from a font that only Windows has) and sit centred.\n- Sidebar icons are easier to see.\n\n## gRPC\n- **Service definition strip:** a gRPC request shows it right under the URL bar:\n  - where its methods come from;\n  - **Add .proto files…** with a file picker, with the files shown as chips that can be removed;\n  - **Use server reflection**;\n  - **Load methods** and the status of the last load.\n- **Paths:** files inside the workspace are saved as workspace-relative paths, and each file's folder becomes an import folder.\n- **No URL needed:** methods load from `.proto` files without a server address.\n- **Automatic loading:** opening the empty method list loads the methods.\n\n## Installer\n- The installer uses the glass theme, like the other Fezcode apps.\n",
+          "published_at": "2026-12-19T00:38:08Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 903733575,
+              "name": "ANWEBTE-Setup-1.0.2.exe",
+              "size": 76903346,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Anwebte/releases/download/v1.0.2/ANWEBTE-Setup-1.0.2.exe",
+              "digest": "sha256:83168d152df0dbecb2a4641d852670000011f77e0e2ee69b74d75161bbe73c8c"
+            }
+          ]
+        },
         {
           "tag_name": "v1.0.1",
           "html_url": "https://github.com/fezcode/Anwebte/releases/tag/v1.0.1",
