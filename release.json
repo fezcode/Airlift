@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-19T23:18:44.151Z",
+  "generated": "2026-12-20T10:54:39.471Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1812,12 +1812,52 @@
           "draft": false,
           "assets": [
             {
+              "id": 908139252,
+              "name": "Descry-0.102.0-macos-arm64.zip",
+              "size": 5594454,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.102.0/Descry-0.102.0-macos-arm64.zip",
+              "digest": "sha256:358ad87710deea6c5139f45e5731850d5adf8adcaea771a1fc53b29e76822565"
+            },
+            {
+              "id": 908139248,
+              "name": "Descry-0.102.0-windows-x64-portable.zip",
+              "size": 8179570,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.102.0/Descry-0.102.0-windows-x64-portable.zip",
+              "digest": "sha256:f260f9bce9d3b5acab658257cb328c2999ab87eb5b963bcc7b94883330e32575"
+            },
+            {
+              "id": 908139250,
+              "name": "Descry-0.102.0-x86_64.AppImage",
+              "size": 6740472,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.102.0/Descry-0.102.0-x86_64.AppImage",
+              "digest": "sha256:29fadae61344f6aea12ba2754d8d9cfbc18241994c15a153480ec83f93b3d56d"
+            },
+            {
+              "id": 908139247,
+              "name": "Descry-0.102.0.dmg",
+              "size": 6092510,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.102.0/Descry-0.102.0.dmg",
+              "digest": "sha256:c85d59adb403b199dec8c53db91cae89ce6417aa70eb4c2ccc769c7b375372ec"
+            },
+            {
               "id": 908133487,
               "name": "Descry-Setup-0.102.0.exe",
               "size": 23662786,
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.102.0/Descry-Setup-0.102.0.exe",
               "digest": "sha256:f4918d6d33210f6224a43be7f578e272357ee27a0d9608168793bc358e2f9c9f"
+            },
+            {
+              "id": 908139446,
+              "name": "SHA256SUMS.txt",
+              "size": 476,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.102.0/SHA256SUMS.txt",
+              "digest": "sha256:2f31b82d4a90b986d49c01c093e96e4d5158df47982d627974c871a50d66806a"
             }
           ]
         },
