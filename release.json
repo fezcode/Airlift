@@ -1,10 +1,28 @@
 {
   "schema": 1,
-  "generated": "2026-12-20T10:54:39.471Z",
+  "generated": "2026-12-22T02:10:46.862Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.3.15",
+          "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.15",
+          "body": "## Airlift v0.3.15\n\n### ✨ Clear Get and Update buttons\n\n- **Get** and **Update** now stand out on app cards and go straight to the confirmation. Click an app's name or icon to open its details.\n\n### ✨ Select several apps\n\n- **Select** on Discover, My library and Updates picks several apps at once, with the count and total size at the bottom of the window.\n- **Update all** on the Updates page takes every available update.\n- One review lists the apps with their versions and sizes. Apps without a published checksum are marked and start unticked.\n\n### ✨ Silent install and update\n\n- **Install silently** now works for new apps too. It skips the setup wizard, accepts the app's license and uses its default options. It is ticked when you review several apps and unticked for one.\n- Airlift asks about running apps before anything starts, then installs one app at a time. A failure does not stop the rest, and a summary shows how each one ended.\n- `airlift-cli install <app> --silent` does the same from the command line.\n- Windows may still ask for permission for apps that install to Program Files.\n\n### ✨ Fixes\n\n- An install no longer fails when Airlift is refreshing its list of installed apps at the same moment.\n",
+          "published_at": "2026-12-22T02:10:24Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 919025564,
+              "name": "Airlift-Setup-0.3.15.exe",
+              "size": 93390659,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.3.15/Airlift-Setup-0.3.15.exe",
+              "digest": "sha256:92143ff9f131fc8511a3fb47ca85185094db4ab5c5e55f5af2d6a6e5dd28a902"
+            }
+          ]
+        },
         {
           "tag_name": "v0.3.14",
           "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.3.14",
@@ -344,24 +362,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.2.7/Airlift-Setup-0.2.7.exe",
               "digest": "sha256:75abccb25b703ac3149897e7f90090294e93a132836b14b18f6befaf33b2bbe3"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.2.6",
-          "html_url": "https://github.com/fezcode/Airlift/releases/tag/v0.2.6",
-          "body": "## Airlift v0.2.6\n\n### ✨ Clear old installers\n- Review and remove cached Forge installers that are older than the installed version of their app, from **Settings → Installer cache** or the **Downloads** header.\n- Airlift's own superseded installers are included, so the cache no longer grows with every self-update.\n- A preview shows how many installers and how much space would be freed before anything is deleted.\n\n### ✨ Careful by default\n- Only completed installers whose embedded Forge identity matches the owning app are eligible.\n- Current versions, newer updates, unknown or unreadable files, unfinished downloads, apps with an active operation and any linked path are kept.\n- Eligibility is rechecked under the package operation lock after the preview, so a stale preview is never deletion authority on its own.\n- Cleanup stays inside Airlift's own download cache; Windows temp folders and user settings are never swept.\n\n### ✨ Validation\n- 59 native tests passed, including new installer-cache eligibility and safety regressions.\n- Setup packaging verified the bundle checksum, six wizard steps, MIT license, shortcuts, registry values, folder payload and finish launch.\n",
-          "published_at": "2026-09-20T01:55:54Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 575887265,
-              "name": "Airlift-Setup-0.2.6.exe",
-              "size": 109451239,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Airlift/releases/download/v0.2.6/Airlift-Setup-0.2.6.exe",
-              "digest": "sha256:7993e5289eb82e7baf743d18962aa68f7bf5eb4297acaddd82de88a3e5f4aef0"
             }
           ]
         }
