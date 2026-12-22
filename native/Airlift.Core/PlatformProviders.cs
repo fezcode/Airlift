@@ -11,6 +11,9 @@ public interface IPlatformProvider
 {
     InstalledApp? FindInstalled(CatalogApp app);
     Task<InstalledApp> InstallAsync(PackagePlan plan, string file, CancellationToken ct);
+    /// <summary>Installs a new app without its wizard. Only call this after the user explicitly chose it.</summary>
+    Task<InstalledApp> InstallSilentlyAsync(PackagePlan plan, string file, CancellationToken ct) =>
+        throw new NotSupportedException("Silent installation is only available for Windows Forge apps.");
     Task<InstalledApp> UpdateSilentlyAsync(PackagePlan plan, string file, CancellationToken ct) =>
         throw new NotSupportedException("Silent updates are only available for Windows Forge apps.");
     Task UninstallAsync(CatalogApp app, InstalledApp installed, CancellationToken ct);
@@ -53,20 +56,18 @@ public sealed class WindowsForgeProvider(StateStore store, IProcessRunner runner
         }
         return null;
     }
-    public Task<InstalledApp> InstallAsync(PackagePlan plan, string file, CancellationToken ct) => InstallAsync(plan, file, ct, false);
-    public Task<InstalledApp> UpdateSilentlyAsync(PackagePlan plan, string file, CancellationToken ct) => InstallAsync(plan, file, ct, true);
-    private async Task<InstalledApp> InstallAsync(PackagePlan plan, string file, CancellationToken ct, bool silentUpdate)
+    public Task<InstalledApp> InstallAsync(PackagePlan plan, string file, CancellationToken ct) => InstallAsync(plan, file, ct, silent: false);
+    public Task<InstalledApp> InstallSilentlyAsync(PackagePlan plan, string file, CancellationToken ct) => InstallAsync(plan, file, ct, silent: true);
+    public Task<InstalledApp> UpdateSilentlyAsync(PackagePlan plan, string file, CancellationToken ct) => InstallAsync(plan, file, ct, silent: true, updateOnly: true);
+    private async Task<InstalledApp> InstallAsync(PackagePlan plan, string file, CancellationToken ct, bool silent, bool updateOnly = false)
     {
         ct.ThrowIfCancellationRequested(); var info = ForgeInspector.Verify(file, plan);
         var previous = FindInstalled(plan.App);
-        if (silentUpdate && previous == null) throw new InvalidOperationException("Silent updates require an existing installation. Use the setup wizard to install this app first.");
+        if (updateOnly && previous == null) throw new InvalidOperationException("Silent updates require an existing installation. Use the setup wizard to install this app first.");
         if (previous != null && !SemVersion.IsNewer(plan.Release.Version, previous.Version)) throw new InvalidOperationException("This version is already installed or older than the installed version.");
         if (previous != null) RequireAppClosed(previous.Directory);
-        // The wizard remains the default; silent mode is an explicit update-only choice.
         // Elevate the process we launch, so its process handle represents the real operation.
-        var args = ProfileArguments();
-        if (silentUpdate) args.AddRange(["--silent", "--accept-license", "--dir", previous!.Directory]);
-        var exit = await runner.RunAsync(file, args, RequiresElevation(info, previous), Path.GetDirectoryName(file)!);
+        var exit = await runner.RunAsync(file, SetupArguments(silent, previous), RequiresElevation(info, previous), Path.GetDirectoryName(file)!);
         if (exit != 0) throw new InvalidOperationException($"Forge returned exit code {exit}.");
         var installed = FindInstalled(plan.App);
         if (installed is null || SemVersion.Compare(installed.Version, plan.Release.Version) != 0)
@@ -88,6 +89,15 @@ public sealed class WindowsForgeProvider(StateStore store, IProcessRunner runner
             if (exit != 0 || FindInstalled(app) != null) throw new InvalidOperationException($"Uninstall did not complete (exit {exit}). Refresh inventory and review Forge's diagnostics.");
         }
         finally { if (File.Exists(executable)) File.Delete(executable); if (Directory.Exists(relay)) Directory.Delete(relay); }
+    }
+    /// <summary>The wizard remains the default. Silent mode is an explicit choice: a new app goes to its
+    /// installer's default folder, and an update stays in the folder where the app was found.</summary>
+    public static List<string> SetupArguments(bool silent, InstalledApp? previous)
+    {
+        var args = ProfileArguments();
+        if (silent) args.AddRange(["--silent", "--accept-license"]);
+        if (silent && previous != null) args.AddRange(["--dir", previous.Directory]);
+        return args;
     }
     private static List<string> ProfileArguments() => ["--user-localappdata", Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "--user-appdata", Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)];
     internal static bool RequiresElevation(ForgeInfo info, InstalledApp? installed)

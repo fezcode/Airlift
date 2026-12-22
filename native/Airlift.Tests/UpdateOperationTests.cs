@@ -24,7 +24,7 @@ public sealed class UpdateOperationTests
             var reads = provider.Reads;
             Assert.False(manager.RefreshInventory()); Assert.Equal(reads, provider.Reads);
         };
-        await manager.ExecuteAsync(CoreTests.App, "update", silentUpdate: silent);
+        await manager.ExecuteAsync(CoreTests.App, "update", silent: silent);
         Assert.Equal(silent, provider.Silent);
         Assert.Equal("0.87.0", manager.Installed(CoreTests.App)!.Version);
         Assert.False(manager.HasUpdate(CoreTests.App));
@@ -35,13 +35,12 @@ public sealed class UpdateOperationTests
     }
 
     [Theory]
-    [InlineData("install")]
     [InlineData("download")]
     [InlineData("uninstall")]
     public async Task SilentModeCannotBeUsedForOtherOperations(string action)
     {
         using var manager = new PackageManager(new StateStore(CoreTests.TestDirectory()), provider: new UpdatingProvider());
-        await Assert.ThrowsAsync<ArgumentException>(() => manager.ExecuteAsync(CoreTests.App, action, silentUpdate: true));
+        await Assert.ThrowsAsync<ArgumentException>(() => manager.ExecuteAsync(CoreTests.App, action, silent: true));
         Assert.Empty(manager.Store.All<Operation>("operations"));
     }
 
@@ -51,7 +50,7 @@ public sealed class UpdateOperationTests
         var provider = new UpdatingProvider { Current = null };
         using var http = new HttpClient(new ReleaseHistoryTests.Handler(_ => throw new Exception("Must not download")));
         using var manager = new PackageManager(new StateStore(CoreTests.TestDirectory()), http, provider);
-        await manager.ExecuteAsync(CoreTests.App, "update", silentUpdate: true);
+        await manager.ExecuteAsync(CoreTests.App, "update", silent: true);
         Assert.Equal("Failed", Assert.Single(manager.Store.All<Operation>("operations")).Status);
         Assert.Equal(0, provider.Installs);
     }
@@ -156,8 +155,9 @@ public sealed class UpdateOperationTests
         public Task<InstalledApp> InstallAsync(PackagePlan plan, string file, CancellationToken ct)
         {
             BeforeCompletion?.Invoke(); Installs++;
-            Current = Current! with { Version = plan.Release.Version }; return Task.FromResult(Current);
+            Current = (Current ?? new(CoreTests.App.Id, "", "default folder", "fixture")) with { Version = plan.Release.Version }; return Task.FromResult(Current);
         }
+        public Task<InstalledApp> InstallSilentlyAsync(PackagePlan plan, string file, CancellationToken ct) { Silent = true; return InstallAsync(plan, file, ct); }
         public Task<InstalledApp> UpdateSilentlyAsync(PackagePlan plan, string file, CancellationToken ct) { Silent = true; return InstallAsync(plan, file, ct); }
         public Task UninstallAsync(CatalogApp app, InstalledApp installed, CancellationToken ct) => throw new NotSupportedException();
     }

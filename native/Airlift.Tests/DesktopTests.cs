@@ -117,7 +117,7 @@ public sealed class DesktopTests
     }
 
     [AvaloniaFact]
-    public async Task ManagedSilentChoiceIsOnlyOfferedForUpdatesAndClearsTheOldVersion()
+    public async Task TheSilentChoiceIsOfferedUntickedForOneAppAndClearsTheOldVersion()
     {
         if (HostPlatform.Os != "windows" || HostPlatform.Arch != "x64") return;
         foreach (var updating in new[] { false, true })
@@ -134,10 +134,9 @@ public sealed class DesktopTests
             var details = Assert.Single(main.OwnedWindows); details.UpdateLayout(); Dispatcher.UIThread.RunJobs();
             details.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == (updating ? "Update to 0.87.0" : "Install 0.87.0")).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
             var review = Assert.Single(main.OwnedWindows); review.UpdateLayout(); Dispatcher.UIThread.RunJobs();
-            var options = review.GetVisualDescendants().OfType<CheckBox>().Where(c => c.Name == "SilentUpdate").ToArray();
-            if (!updating) { Assert.Empty(options); review.Close(); main.Close(); continue; }
+            var options = review.GetVisualDescendants().OfType<CheckBox>().Where(c => c.Name == "InstallSilently").ToArray();
             var silent = Assert.Single(options); Assert.False(silent.IsChecked); silent.IsChecked = true;
-            Assert.True(review.IsVisible); SaveScreenshot(review, "silent-managed-update");
+            Assert.True(review.IsVisible); SaveScreenshot(review, updating ? "silent-managed-update" : "silent-managed-install");
             review.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == "Continue to installation").RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
             for (var i = 0; i < 200 && manager.Store.All<Operation>("operations").All(o => o.Status != "Succeeded"); i++) { await Task.Delay(10); Dispatcher.UIThread.RunJobs(); }
             Assert.True(provider.Silent); Assert.False(manager.HasUpdate(CoreTests.App));

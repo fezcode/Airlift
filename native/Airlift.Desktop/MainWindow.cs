@@ -46,7 +46,7 @@ public sealed partial class MainWindow : Window
         var root = new Grid { ColumnDefinitions = new ColumnDefinitions("228,*") };
         _sidebar = new ContentControl { Content = BuildSidebar() }; _sidebarTheme = Themes.Current.Id;
         root.Children.Add(_sidebar);
-        var main = new Grid { RowDefinitions = new RowDefinitions($"{Chrome.Height},70,*,38") }; Grid.SetColumn(main, 1); root.Children.Add(main);
+        var main = new Grid { RowDefinitions = new RowDefinitions($"{Chrome.Height},70,*,Auto,38") }; Grid.SetColumn(main, 1); root.Children.Add(main);
         main.Children.Add(Chrome.TitleBar(this, null, resizable: true));
         _clearSearch = Ui.Button("", () => { _search.Text = ""; _search.Focus(); }, "clear");
         var clearGlyph = Ui.Glyph(Chrome.CloseGlyph, 8);
@@ -61,7 +61,8 @@ public sealed partial class MainWindow : Window
         var scroll = new ScrollViewer { Content = _body, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
         Grid.SetRow(scroll, 2); main.Children.Add(scroll);
         _status = new Border { Child = _notice, Padding = new Thickness(Gutter, 10), BorderBrush = Ui.Line, BorderThickness = new Thickness(0, 1, 0, 0) };
-        Grid.SetRow(_status, 3); main.Children.Add(_status);
+        Grid.SetRow(_selectionBar, 3); main.Children.Add(_selectionBar);
+        Grid.SetRow(_status, 4); main.Children.Add(_status);
         Content = root;
         Chrome.KeepInsideScreen(this, root);
         // A maximized window gets wider gutters, so the layout breathes instead of stretching.
@@ -112,7 +113,7 @@ public sealed partial class MainWindow : Window
     });
     public void Navigate(string page)
     {
-        _page = page; _query = ""; _category = "All apps"; _search.Text = ""; Render();
+        _page = page; _selecting = false; _selected.Clear(); _query = ""; _category = "All apps"; _search.Text = ""; Render();
     }
     // Scheduled checks read the list again like requested ones do; they only keep failures out of a dialog.
     private async Task CheckReleases(bool announce)
@@ -239,7 +240,7 @@ public sealed partial class MainWindow : Window
             case "Settings": BuildSettings(content); break;
         }
         content.Children.Add(Ui.Separator()); content.Children.Add(Ui.Between(Ui.MutedText($"●  {_manager.VisibleApps.Count} apps  ·  GitHub Releases", 10), Ui.MutedText("A little lift for your everyday.  ↗", 10)));
-        _body.Content = content;
+        _body.Content = content; RenderSelectionBar();
     }
     private Control Hero()
     {
@@ -292,6 +293,9 @@ public sealed partial class MainWindow : Window
             Avalonia.Automation.AutomationProperties.SetName(hide, _hideInstalled ? "Show installed apps" : "Hide installed apps");
             controls.Children.Add(hide);
         }
+        _shown = apps;
+        if (_page == "Updates" && Updatable is { Count: > 0 } updates) controls.Children.Add(Ui.AsyncButton("Update all", () => ReviewApps(updates), "primary"));
+        if (!_selecting) controls.Children.Add(Ui.Button("Select", () => SetSelecting(true), enabled: apps.Any(Selectable)));
         controls.Children.Add(Ui.Button(_list ? "Grid" : "List", () => { _list = !_list; Render(); }));
         controls.Children.Add(Ui.AsyncButton(_checking ? "Checking…" : "↻ Check releases", () => CheckReleases(true), enabled: !_checking));
         content.Children.Add(Ui.Between(Ui.Text(($"{(_page == "Discover" ? "Find your next favorite" : _page == "Updates" ? "Updates for your apps" : "Installed apps")}   {apps.Count}"), 18, weight: FontWeight.SemiBold), controls));
@@ -329,10 +333,12 @@ public sealed partial class MainWindow : Window
         var installed = _manager.Installed(app); var release = _manager.Release(app)?.Release;
         var identity = Ui.AsyncButton("", () => Details(app), "identity"); identity.Content = Ui.Row(11, Ui.Icon(app, 44), Ui.Stack(4, Ui.Text(app.Name, 14, weight: FontWeight.SemiBold), Ui.MutedText(app.Category, 10)));
         Avalonia.Automation.AutomationProperties.SetName(identity, $"About {app.Name}");
-        var available = false; string? size = null;
-        try { var plan = _manager.Plan(app); available = true; size = Ui.Bytes(plan.Asset.Size); } catch (Exception e) when (e is InvalidOperationException or NotSupportedException) { }
+        var plan = TryPlan(app); var size = plan == null ? null : Ui.Bytes(plan.Asset.Size);
         var hasUpdate = _manager.HasUpdate(app);
-        var action = Ui.AsyncButton(hasUpdate ? "Update" : installed != null ? "Manage" : available ? "+ Get" : "Details", () => Details(app), hasUpdate ? "primary" : "", enabled: !_manager.IsBusy(app));
+        // Get and Update go straight to the confirmation. An app without a package opens its details, which say why.
+        var offered = hasUpdate || installed == null && plan != null;
+        Control action = _selecting ? SelectionBox(app) : Ui.AsyncButton(hasUpdate ? "Update" : installed != null ? "Manage" : plan != null ? "+ Get" : "Details",
+            () => offered && plan != null ? ReviewOperation(app, installed == null ? "install" : "update") : Details(app), offered ? "primary" : "", enabled: !_manager.IsBusy(app));
         var description = Ui.MutedText(app.Description, 11); description.MinHeight = list ? 0 : 48; description.LineHeight = 18;
         var version = hasUpdate ? $"Update available · {installed!.Version} → {release!.Version}" : installed != null ? $"Installed {installed.Version}" : release != null ? $"v{release.Version}" : "Release not checked";
         Control card;

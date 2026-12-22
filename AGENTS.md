@@ -138,10 +138,17 @@ These flows are adapted from clockt's `AGENTS.md`.
 
 ## Airlift self-updates and layout
 
-- Silent installation is an explicit, unchecked choice for Windows updates only.
-  Never silently install a missing app or downgrade. Recheck installed state
-  immediately before launch and pass the detected installation directory to
-  Forge; its silent default directory may differ from the user's custom folder.
+- Silent installation is an explicit choice in the review, for Windows installs
+  and updates: unticked for a single app, ticked when reviewing several (including
+  Update all), and `--silent` in the CLI. Never install silently without that
+  review or flag, never turn an update of a missing app into a fresh install, and
+  never downgrade. Airlift's own silent self-update stays unticked.
+- Recheck installed state immediately before launch. Updates pass the detected
+  installation directory to Forge, whose silent default may differ from the user's
+  custom folder; new apps use their installer's default folder.
+- In a batch, ask about running apps before any work starts, run one app at a time,
+  continue after a failure and end with a summary. An app without a published
+  checksum starts unticked; ticking it is the consent for that app alone.
   Keep the normal setup wizard available and preserve checksum verification.
 - Silent Airlift self-updates require Forge's `silent-update-handoff-v1` bundle
   capability: `--wait-pid`, `--update-only`, and `--launch-after-install` allow a

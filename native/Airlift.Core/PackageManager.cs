@@ -2,6 +2,14 @@ using System.Collections.Concurrent;
 
 namespace Airlift.Core;
 
+/// <summary>One app in a batch. AllowUnverified is this app's own consent to a missing published checksum.</summary>
+public sealed record BatchItem(CatalogApp App, string Action, bool AllowUnverified = false, bool Silent = false);
+/// <summary>How one app in a batch ended: an operation status, or "Skipped" when the user kept it running.</summary>
+public sealed record BatchResult(CatalogApp App, string Action, string Version, string Status, string Message)
+{
+    public bool Succeeded => Status == "Succeeded";
+}
+
 public sealed class PackageManager : IDisposable
 {
     public StateStore Store { get; }
@@ -101,11 +109,12 @@ public sealed class PackageManager : IDisposable
         return new InstallerCache(Store).ClearOld(CacheInstalledVersions(), preview.Select(i => i.Path).ToHashSet());
     }
     /// <param name="closeRunningApp">Asks the user to close a running app; returns false to stop. Without it, a running app fails the operation.</param>
-    public async Task ExecuteAsync(CatalogApp app, string action, bool allowUnverified = false, CancellationToken ct = default, bool silentUpdate = false,
+    /// <returns>The finished operation. Failures are reported in its status and message rather than thrown.</returns>
+    public async Task<Operation> ExecuteAsync(CatalogApp app, string action, bool allowUnverified = false, CancellationToken ct = default, bool silent = false,
         Func<RunningAppPrompt, CancellationToken, Task<bool>>? closeRunningApp = null)
     {
         if (action is not ("install" or "update" or "download" or "uninstall")) throw new ArgumentException("Unsupported action.");
-        if (silentUpdate && action != "update") throw new ArgumentException("Silent mode is only available for updates.");
+        if (silent && action is not ("install" or "update")) throw new ArgumentException("Silent mode is only available for installs and updates.");
         if (!_queuedApps.TryAdd(app.Id, 0)) throw new InvalidOperationException("This app already has an operation queued.");
         var op = new Operation(Guid.NewGuid().ToString("N"), app.Id, app.Name, action, "", "Queued", 0, "Waiting for the package queue", DateTimeOffset.UtcNow);
         using var cancel = CancellationTokenSource.CreateLinkedTokenSource(ct); _cancellation[op.Id] = cancel;
@@ -116,22 +125,19 @@ public sealed class PackageManager : IDisposable
         string? declined = null;
         async Task EnsureClosed(InstalledApp installed)
         {
-            // Check again after every answer: the app may have been reopened, or have a second process.
-            while (await Task.Run(() => _provider.FindRunning(installed)) is { Count: > 0 })
+            var closed = await AskUntilClosed(app, action, installed, prompt =>
             {
                 if (closeRunningApp == null) throw new InvalidOperationException($"{app.Name} is running. Save your work, quit it (check the tray too), then try again.");
                 Report("Waiting", op.Progress, $"Waiting for {app.Name} to close");
-                var proceed = await closeRunningApp(new(app, action, () => _provider.FindRunning(installed).Count > 0, () => _provider.ForceQuit(installed)), cancel.Token);
-                cancel.Token.ThrowIfCancellationRequested();
-                if (!proceed) { declined = $"Stopped because {app.Name} is still running. Nothing was changed."; throw new OperationCanceledException(); }
-            }
-            cancel.Token.ThrowIfCancellationRequested();
+                return closeRunningApp(prompt, cancel.Token);
+            }, cancel.Token);
+            if (!closed) { declined = StillRunning(app); throw new OperationCanceledException(); }
         }
         var entered = false;
         try
         {
             Report("Queued", 0, "Waiting for the package queue"); await _operations.WaitAsync(cancel.Token); entered = true;
-            using var lease = Store.AcquireOperationLock();
+            using var lease = await WaitForOperationLock(cancel.Token);
             cancel.Token.ThrowIfCancellationRequested();
             if (action == "uninstall")
             {
@@ -139,14 +145,14 @@ public sealed class PackageManager : IDisposable
                 await EnsureClosed(installed);
                 Report("Uninstalling", 0, "Removing the application; keeping personal settings and data");
                 await _provider.UninstallAsync(app, installed, CancellationToken.None);
-                Store.Remove("installed", app.Id); Report("Succeeded", 100, "Application removed; settings preserved"); return;
+                Store.Remove("installed", app.Id); Report("Succeeded", 100, "Application removed; settings preserved"); return op;
             }
             if (action == "update" && Preferences(app).Pinned) throw new InvalidOperationException("Unpin this version before updating.");
             if (action == "update" && _provider.FindInstalled(app) == null) throw new InvalidOperationException("This app is no longer installed. Use Install to open its setup wizard.");
             var cache = await _github.GetReleaseAsync(app, Preferences(app).IncludePrerelease, false, cancel.Token);
             if (cache.Release == null) throw new InvalidOperationException(cache.Unavailable ? NotPublic : cache.Error ?? "No published release.");
             var plan = PackageResolver.Resolve(app, cache.Release, HostPlatform.Os, HostPlatform.Arch); op = op with { Version = plan.Release.Version };
-            if (silentUpdate && (plan.Os != "windows" || plan.Format != "forge-exe")) throw new NotSupportedException("Silent updates require a Windows Forge installer.");
+            if (silent && (plan.Os != "windows" || plan.Format != "forge-exe")) throw new NotSupportedException("Silent installs and updates require a Windows Forge installer.");
             if (action != "download" && plan.Asset.Sha256 == null && !allowUnverified) throw new InvalidOperationException("GitHub did not publish a SHA-256 digest. Review and explicitly allow this unverified download before installation.");
             if (action != "download" && _provider.FindInstalled(app) is { } prior && !SemVersion.IsNewer(plan.Release.Version, prior.Version)) throw new InvalidOperationException("The same or a newer version is already installed.");
             // Ask before spending time on the download, and again below in case the app was reopened meanwhile.
@@ -156,11 +162,11 @@ public sealed class PackageManager : IDisposable
             Report("Verifying", 100, "Validating the package", file); cancel.Token.ThrowIfCancellationRequested();
             if (plan.Format == "forge-exe") await Task.Run(() => ForgeInspector.Verify(file, plan), cancel.Token);
             cancel.Token.ThrowIfCancellationRequested();
-            if (action == "download") { Report("Succeeded", 100, plan.Asset.Sha256 == null ? "Downloaded; no publisher digest available" : "Download complete · SHA-256 verified", file); return; }
+            if (action == "download") { Report("Succeeded", 100, plan.Asset.Sha256 == null ? "Downloaded; no publisher digest available" : "Download complete · SHA-256 verified", file); return op; }
             if (_provider.FindInstalled(app) is { } beforeInstall) await EnsureClosed(beforeInstall);
-            Report("Installing", 100, silentUpdate ? "Updating silently in the existing installation folder…" : plan.Format == "forge-exe" ? "Complete the Forge setup window. Airlift is waiting for its result." : "Installing the managed application", file);
-            var result = silentUpdate
-                ? await _provider.UpdateSilentlyAsync(plan, file, CancellationToken.None)
+            Report("Installing", 100, silent ? (action == "update" ? "Updating silently in the existing installation folder…" : "Installing silently with the default options…") : plan.Format == "forge-exe" ? "Complete the Forge setup window. Airlift is waiting for its result." : "Installing the managed application", file);
+            var result = silent && action == "update" ? await _provider.UpdateSilentlyAsync(plan, file, CancellationToken.None)
+                : silent ? await _provider.InstallSilentlyAsync(plan, file, CancellationToken.None)
                 : await _provider.InstallAsync(plan, file, CancellationToken.None);
             Report("Reconciling", 100, "Verifying the installed version"); Store.Put("installed", app.Id, result);
             Report("Succeeded", 100, $"{app.Name} {result.Version} installed");
@@ -173,6 +179,54 @@ public sealed class PackageManager : IDisposable
             // Windows registration before returning an error.
             if (entered) { try { RefreshInventory(); } catch (Exception) { /* Preserve the operation's actual result. The next inventory refresh can retry. */ } }
             _cancellation.TryRemove(op.Id, out _); _queuedApps.TryRemove(app.Id, out _); if (entered) _operations.Release(); Changed?.Invoke();
+        }
+        return op;
+    }
+    /// <summary>Installs or updates several apps one at a time. Running apps are asked about before anything starts,
+    /// so the batch never stalls halfway; an app that fails or is kept running does not stop the others.</summary>
+    public async Task<IReadOnlyList<BatchResult>> ExecuteBatchAsync(IReadOnlyList<BatchItem> items,
+        Func<RunningAppPrompt, CancellationToken, Task<bool>>? closeRunningApp = null, CancellationToken ct = default)
+    {
+        var pending = new List<Task<BatchResult>>(); var ready = new List<(BatchItem Item, bool Close)>();
+        foreach (var item in items)
+        {
+            var installed = await Task.Run(() => _provider.FindInstalled(item.App), ct);
+            var closed = installed == null || closeRunningApp == null || await AskUntilClosed(item.App, item.Action, installed, prompt => closeRunningApp(prompt, ct), ct);
+            ready.Add((item, closed));
+        }
+        // Queue everything at once: Downloads lists the whole batch, and the package queue runs it in this order.
+        foreach (var (item, closed) in ready)
+            pending.Add(closed ? Run(item) : Task.FromResult(new BatchResult(item.App, item.Action, "", "Skipped", StillRunning(item.App))));
+        return await Task.WhenAll(pending);
+        async Task<BatchResult> Run(BatchItem item)
+        {
+            try
+            {
+                var op = await ExecuteAsync(item.App, item.Action, item.AllowUnverified, ct, item.Silent);
+                return new(item.App, item.Action, op.Version, op.Status, op.Message);
+            }
+            catch (Exception error) { return new(item.App, item.Action, "", "Failed", error.Message); }
+        }
+    }
+    private static string StillRunning(CatalogApp app) => $"Stopped because {app.Name} is still running. Nothing was changed.";
+    private async Task<bool> AskUntilClosed(CatalogApp app, string action, InstalledApp installed, Func<RunningAppPrompt, Task<bool>> ask, CancellationToken ct)
+    {
+        // Check again after every answer: the app may have been reopened, or have a second process.
+        while (await Task.Run(() => _provider.FindRunning(installed), ct) is { Count: > 0 })
+        {
+            var proceed = await ask(new(app, action, () => _provider.FindRunning(installed).Count > 0, () => _provider.ForceQuit(installed)));
+            ct.ThrowIfCancellationRequested();
+            if (!proceed) return false;
+        }
+        ct.ThrowIfCancellationRequested(); return true;
+    }
+    // An inventory refresh holds the lock for a moment, for example when a closing dialog reactivates the window.
+    private async Task<FileStream> WaitForOperationLock(CancellationToken ct)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try { return Store.AcquireOperationLock(); }
+            catch (IOException) when (attempt < 20) { await Task.Delay(100, ct); }
         }
     }
     public void Dispose() { foreach (var cts in _cancellation.Values) cts.Cancel(); _http.Dispose(); }

@@ -1,4 +1,4 @@
-# Native Airlift 0.3.14
+# Native Airlift 0.3.15
 
 The desktop app and CLI use the same `Airlift.Core` library: catalog/version resolution, SQLite persistence, GitHub caching, downloads, package validation and OS providers. `Airlift.Desktop` contains Avalonia 12 views; `Airlift.Tests` covers core behavior and headless rendering. Available versions always come from published GitHub releases, not local Forge manifests.
 
@@ -24,7 +24,7 @@ Windows outputs:
 
 - `dist/win-x64/desktop/Airlift.exe`
 - `dist/win-x64/cli/airlift-cli.exe`
-- `dist/installer/Airlift-Setup-0.3.14.exe`
+- `dist/installer/Airlift-Setup-0.3.15.exe`
 
 The release version lives in `native/Directory.Build.props`; `Airlift.Core.AppVersion` reads the resulting assembly stamp, so the CLI banner, both `--version` outputs, the GitHub User-Agent and the desktop About card never hardcode it. `version.ps1` bumps that value and the three inputs that cannot read an assembly: `forge.toml` and the installer references in both READMEs. It exits non-zero if they disagree.
 
@@ -43,7 +43,7 @@ On PowerShell 7, use `./build.ps1 -Test -Publish -Runtime linux-x64` or `osx-arm
 .\dist\win-x64\cli\airlift-cli.exe export airlift-setup.json
 ```
 
-Use `--help` for all commands. `--data-dir <path>` isolates state. `--allow-unverified` explicitly accepts a missing release digest. `--yes` confirms the requested operation; it does not accept a software license. Windows installation keeps Forge's wizard by default. Updates alone can opt into `--silent`, which accepts the update license, uses the installer's default options and preserves the detected installation directory. Setup import applies pin/channel preferences only; it does not install software or restore historical versions.
+Use `--help` for all commands. `--data-dir <path>` isolates state. `--allow-unverified` explicitly accepts a missing release digest. `--yes` confirms the requested operation; it does not accept a software license. Windows installation keeps Forge's wizard by default. `install` and `update` can opt into `--silent`, which accepts the app's license and uses the installer's default options. A new app goes in its default folder; an update stays in the detected installation directory. Downgrades are refused. Setup import applies pin/channel preferences only; it does not install software or restore historical versions.
 
 ## Package behavior
 

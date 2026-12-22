@@ -8,7 +8,7 @@ Built with C# / .NET 10 / Avalonia 12 / SQLite, with GitHub release tracking, do
 
 ## Run the native app
 
-Open `dist/win-x64/desktop/Airlift.exe`, or install `dist/installer/Airlift-Setup-0.3.14.exe`. Both are built locally and include the .NET runtime. Builds use ordinary folders, not bundled executables: keep the DLLs and runtime files beside each EXE. The installer packages the complete desktop and CLI folders.
+Open `dist/win-x64/desktop/Airlift.exe`, or install `dist/installer/Airlift-Setup-0.3.15.exe`. Both are built locally and include the .NET runtime. Builds use ordinary folders, not bundled executables: keep the DLLs and runtime files beside each EXE. The installer packages the complete desktop and CLI folders.
 
 ```powershell
 .\build.ps1 -Test -Run             # Build, test, launch (requires .NET 10 SDK)
@@ -46,7 +46,13 @@ Open **Settings → Check for Airlift updates**, or use Airlift's card on the **
 
 On Windows x64, Airlift downloads the matching Forge Setup, verifies its published digest (or requests explicit consent when none is published), and checks its embedded app identity, version, and architecture. Airlift closes only after Setup opens successfully; Setup installs the new version and offers to launch it. Installed copies can also select **Install this update silently and reopen Airlift**: a compatible Forge installer waits for Airlift to exit, updates the existing folder, and restarts it after success. A portable copy uses the normal wizard. Other platforms link to the release downloads until a native update installer is available. No published release is reported as unavailable, never as “up to date.”
 
-Managed Windows apps offer an unchecked **Install this update silently** option during update review. Fresh installations always use the wizard. Silent updates preserve the current install folder and use the installer's default options; progress and the verified installed version appear in Downloads. The CLI equivalent is `airlift-cli update <app> --silent`.
+## Install and update apps
+
+**Get** and **Update** on an app card go straight to the confirmation; the app's name or icon opens its details. **Select** on Discover, My library and Updates chooses several apps at once, and **Update all** on the Updates page takes every available update. Apps that are up to date or pinned cannot be selected.
+
+One review lists the chosen apps with their versions and sizes. **Install silently** skips the setup wizards, accepts each app's license and uses its default options: new apps go in their default folder and updates stay where they are. It is ticked for several apps and unticked for one. Apps without a published checksum are marked and start unticked. Running apps are asked about before anything starts, then apps install one at a time; a failure does not stop the rest, and a summary shows how each one ended. Windows may still ask for permission for apps that install to Program Files.
+
+The CLI equivalents are `airlift-cli install <app> --silent` and `airlift-cli update <app> --silent`.
 
 Use **Settings → Installer cache → Clear old installers**, also available in Downloads, to review and remove cached Forge installers older than the installed versions of your apps, including Airlift. Current and newer installers, unfinished downloads, unknown files and active operations are kept. Cleanup affects only Airlift's download cache.
 

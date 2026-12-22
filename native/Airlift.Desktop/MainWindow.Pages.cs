@@ -272,6 +272,7 @@ public sealed partial class MainWindow
     }
     private async Task ReviewOperation(CatalogApp app, string action)
     {
+        if (_reviewing) return; _reviewing = true;
         try
         {
             // Review the release that will really be used, so the version shown here is the one that gets installed.
@@ -279,17 +280,18 @@ public sealed partial class MainWindow
             PackagePlan? plan = action == "uninstall" ? null : _manager.Plan(app);
             var message = action == "uninstall" ? $"Remove {app.Name} and its installed files from this computer. Personal settings and data will be kept. Save your work and close the app before continuing." :
                 $"{(action == "download" ? "Download" : "Download and install")} {app.Name} {plan!.Release.Version} from {app.Repository}.\n\nPackage: {plan.Asset.Name}\nSize: {Ui.Bytes(plan.Asset.Size)}\n\n{(plan.Asset.Sha256 != null ? "Airlift will verify the published SHA-256 digest." : "This release has no SHA-256 digest. Its download cannot be verified against a published hash.")}\n\n{(action != "download" && plan.Format == "forge-exe" ? "Forge will open its setup wizard. Review its license and installation options there. Windows may ask for administrator permission." : "")}";
-            var silent = action == "update" && plan?.Format == "forge-exe" && OperatingSystem.IsWindows() && _manager.Installed(app) != null
-                ? new CheckBox { Name = "SilentUpdate", Content = "Install this update silently", IsChecked = false } : null;
-            var option = silent == null ? null : Ui.Stack(8, silent, Ui.MutedText("Skip the wizard and accept this release’s license using its default options. Keep the current installation folder. Save your work and close the app first. Windows may still request permission.", 11));
+            var silent = action is "install" or "update" && plan?.Format == "forge-exe" && OperatingSystem.IsWindows()
+                ? new CheckBox { Name = "InstallSilently", Content = "Install silently", IsChecked = false } : null;
+            var option = silent == null ? null : Ui.Stack(8, silent, Ui.MutedText("Skip the wizard and accept this release’s license using its default options. " + (action == "update" ? "Keep the current installation folder. Save your work and close the app first." : "Install into its default folder.") + " Windows may still request permission.", 11));
             if (!await Confirm(action == "uninstall" ? $"Uninstall {app.Name}?" : $"{(action == "download" ? "Download" : action == "update" ? "Update" : "Install")} {app.Name}?", message, action == "uninstall" ? "Uninstall app" : action == "download" ? "Download" : "Continue to installation", action == "uninstall", option)) return;
             _ = RunOperation(app, action, plan?.Asset.Sha256 == null, silent?.IsChecked == true); Navigate("Downloads");
         }
         catch (Exception e) { Notice(e.Message); }
+        finally { _reviewing = false; }
     }
-    private async Task RunOperation(CatalogApp app, string action, bool allowUnverified, bool silentUpdate = false)
+    private async Task RunOperation(CatalogApp app, string action, bool allowUnverified, bool silent = false)
     {
-        try { await _manager.ExecuteAsync(app, action, allowUnverified, silentUpdate: silentUpdate, closeRunningApp: AskToClose); }
+        try { await _manager.ExecuteAsync(app, action, allowUnverified, silent: silent, closeRunningApp: AskToClose); }
         catch (Exception e) { Notice(e.Message); }
         await Dispatcher.UIThread.InvokeAsync(Render);
     }

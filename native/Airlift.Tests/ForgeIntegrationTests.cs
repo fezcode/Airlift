@@ -32,7 +32,7 @@ public sealed class ForgeIntegrationTests
                 var plan = new PackagePlan(app, release, asset, "windows", "x64", "forge-exe");
                 if (version == "1.0.0") await Assert.ThrowsAsync<InvalidOperationException>(() => provider.UpdateSilentlyAsync(plan, file, TestContext.Current.CancellationToken));
                 var installed = version == "1.0.0"
-                    ? await provider.InstallAsync(plan, file, TestContext.Current.CancellationToken)
+                    ? await provider.InstallSilentlyAsync(plan, file, TestContext.Current.CancellationToken)
                     : await provider.UpdateSilentlyAsync(plan, file, TestContext.Current.CancellationToken);
                 await Assert.ThrowsAsync<InvalidOperationException>(() => provider.UpdateSilentlyAsync(plan, file, TestContext.Current.CancellationToken));
                 Assert.Equal(version, installed.Version); Assert.True(File.Exists(Path.Combine(installed.Directory, "fixture.txt")));
@@ -64,10 +64,14 @@ public sealed class ForgeIntegrationTests
         public async Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, bool elevated, string workingDirectory)
         {
             if (elevated) throw new InvalidOperationException("The disposable fixture must never request elevation.");
-            if (Path.GetFileName(executable) == "Fixture-Setup-1.1.0.exe")
+            if (Path.GetFileName(executable).StartsWith("Fixture-Setup-", StringComparison.Ordinal))
             {
                 Assert.Contains("--silent", arguments);
                 Assert.Contains("--accept-license", arguments);
+            }
+            if (Path.GetFileName(executable) == "Fixture-Setup-1.0.0.exe") Assert.DoesNotContain("--dir", arguments);
+            if (Path.GetFileName(executable) == "Fixture-Setup-1.1.0.exe")
+            {
                 Assert.Contains(Path.Combine(Environment.GetEnvironmentVariable("AIRLIFT_FORGE_FIXTURE")!, "installed custom folder"), arguments);
             }
             var start = new ProcessStartInfo(executable) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = workingDirectory };
