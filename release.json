@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-28T20:56:38.754Z",
+  "generated": "2026-12-28T22:01:22.515Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1804,6 +1804,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.103.0",
+          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.103.0",
+          "body": "## New\n- **WebP and GIF images** show in the preview, and animated ones play. They play only while on screen and rest while the window is minimized.\n- **BMP images** show too.\n- Images are recognised by their content, so a WebP saved as `.png` still opens.\n\n## Fixed\n- \"image not found\" was shown for images that were there but in a format Descry could not read. It now means only that the file is missing; other cases say \"unsupported image format\" or \"image is damaged or too large\".\n\n## Downloads\n- Windows: `Descry-Setup-0.103.0.exe` (installer) or the portable zip\n- macOS 15+ (Apple silicon): `.dmg` or zip\n- Linux: `.AppImage`\n\nThe macOS, Linux and portable builds are attached by CI shortly after the release. Building from source now needs libwebp.\n",
+          "published_at": "2026-12-28T22:00:37Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 961119674,
+              "name": "Descry-Setup-0.103.0.exe",
+              "size": 24017221,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.103.0/Descry-Setup-0.103.0.exe",
+              "digest": "sha256:f8811739637b31f10144a671f9cefb1ea289511c36bf28f327412b65a78430c7"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.102.0",
           "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.102.0",
           "body": "## New\n- **Delete a word** with Ctrl+Backspace / Ctrl+Delete in the editor. Each press is its own undo step. Ctrl+Backspace also works in find / replace, vault search, the quick switcher, the command palette, the theme filter and the link / tag popup.\n- **Line commands:** delete line (Ctrl+Shift+K), select line (Ctrl+L, press again for more), join lines (Ctrl+J), new line below / above (Alt+Enter / Shift+Alt+Enter). Delete to line start / end can be given a key of your own.\n- **Classic clipboard keys** on Windows and Linux: Ctrl+Insert, Shift+Insert and Shift+Delete. Shift+Delete now cuts the selection instead of deleting one character.\n- **All of these are in Help & Keybindings (F1)** and can be rebound, along with the jumps by word, paragraph and to the start / end of the note, and their Shift versions.\n- The command palette now shows default shortcuts too.\n\n## Fixed\n- Moving up in the keybindings list no longer loses the selected row.\n\nOn macOS, Option+Backspace / Option+Delete delete a word and Cmd+Backspace deletes to the start of the line.\n\n## Downloads\n- Windows: `Descry-Setup-0.102.0.exe` (installer) or the portable zip\n- macOS 15+ (Apple silicon): `.dmg` or zip\n- Linux: `.AppImage`\n\nThe macOS, Linux and portable builds are attached by CI shortly after the release.\n",
@@ -2862,56 +2880,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.91.0/Descry-Setup-0.91.0.exe",
               "digest": "sha256:a98c935ba781e89dcd6b8fd3dd9ee703313f8c5d7769aa7e5da82924e98f6725"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.90.1",
-          "html_url": "https://github.com/fezcode/Descry/releases/tag/v0.90.1",
-          "body": "## Fixes\n- **Button labels are vertically centred.** PREVIEW/EDIT, tabs, dialog buttons and table rows no longer sit a pixel or two high or low depending on the font. This was most visible on macOS.\n- **macOS: double-click the title bar to zoom.** It follows your System Settings choice: zoom, minimize, or do nothing.\n\n## Downloads\n- **Windows:** `Descry-Setup-0.90.1.exe` (installer), or `Descry-0.90.1-windows-x64-portable.zip` (no install; unzip and run `descry.exe`).\n- **macOS (Apple Silicon, macOS 14+):** `Descry-0.90.1.dmg`, or `Descry-0.90.1-macos-arm64.zip`.\n- **Linux (x86_64):** `Descry-0.90.1-x86_64.AppImage`.\n\nThe macOS, Linux and portable Windows builds are produced by GitHub Actions and are attached a few minutes after the release is created.\n",
-          "published_at": "2026-09-23T13:15:06Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 583811611,
-              "name": "Descry-0.90.1-macos-arm64.zip",
-              "size": 2823080,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.1/Descry-0.90.1-macos-arm64.zip",
-              "digest": "sha256:2f35c1c6aeff32a48859b46476af8c833c94044d1a3e5de3225cd286fd16fe66"
-            },
-            {
-              "id": 583811609,
-              "name": "Descry-0.90.1-windows-x64-portable.zip",
-              "size": 6349314,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.1/Descry-0.90.1-windows-x64-portable.zip",
-              "digest": "sha256:1b16a094bde36f7dab7ab1e9d65605f5567df455d3930eee5a19a27764fb1da9"
-            },
-            {
-              "id": 583811608,
-              "name": "Descry-0.90.1-x86_64.AppImage",
-              "size": 5990904,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.1/Descry-0.90.1-x86_64.AppImage",
-              "digest": "sha256:ef56c1ebd9936045667a083493c2ee08b75959784d0caf7ade77cfa3e128de95"
-            },
-            {
-              "id": 583811612,
-              "name": "Descry-0.90.1.dmg",
-              "size": 3343961,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.1/Descry-0.90.1.dmg",
-              "digest": "sha256:5a5f2d2173635b44e51213462addc84835a91c5380fbaf2c996ce3f327e7e054"
-            },
-            {
-              "id": 583806545,
-              "name": "Descry-Setup-0.90.1.exe",
-              "size": 26047463,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.90.1/Descry-Setup-0.90.1.exe",
-              "digest": "sha256:00c87a2bc82c8cd50438d6f68da7e3209e3fdae74e7c9a9306709b7d3f96bb90"
             }
           ]
         }
