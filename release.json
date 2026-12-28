@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-22T02:10:46.862Z",
+  "generated": "2026-12-28T20:56:38.754Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -3380,6 +3380,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v1.0.33",
+          "html_url": "https://github.com/fezcode/Lounge/releases/tag/v1.0.33",
+          "body": "## Lounge v1.0.33\n\n### YouTube\n- The YouTube tile now identifies as a current TV instead of a 2021 model, to address the \"This device no longer fully supports YouTube\" message. Existing tiles are updated automatically; tiles with a custom identity are left alone.\n\n### Apple TV\n- New Apple TV tile, placed after HBO Max. It is added once to existing setups, and stays gone if you remove it.\n\n### Signing in on websites\n- The controller keyboard now opens for text fields inside embedded sign-in forms and dialogs, such as Apple's.\n- Verification codes split across several boxes can be typed in one go.\n- Passkey windows (\"Sign in with iPhone\") are no longer hidden behind a full-screen Lounge.\n- The pointer stays visible over dialogs and embedded forms.\n\n### Real keyboards\n- When you use a physical keyboard, typing goes straight into web pages. Y still opens the on-screen keyboard.\n- In the on-screen keyboard, a physical keyboard now types text, Enter finishes, the arrows move the cursor and Ctrl+V pastes.\n",
+          "published_at": "2026-12-28T20:56:03Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 960840128,
+              "name": "Lounge-Setup-1.0.33.exe",
+              "size": 150239012,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Lounge/releases/download/v1.0.33/Lounge-Setup-1.0.33.exe",
+              "digest": "sha256:bc9fb15f80882a8d07cb581224747b4b4b813ab27497892359159cc7e6797f74"
+            }
+          ]
+        },
+        {
           "tag_name": "v1.0.32",
           "html_url": "https://github.com/fezcode/Lounge/releases/tag/v1.0.32",
           "body": "## Lounge v1.0.32\n\n### Bitmap subtitles\n- Blu-ray (PGS) subtitles no longer stay stuck on screen after skipping ahead.\n- Rewinding no longer draws an old line over the current one.\n- Every new subtitle now replaces the one before it, and a seek drops lines whose end was never read, so reading that part again restores their real timing.\n",
@@ -3718,24 +3736,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Lounge/releases/download/v1.0.14/Lounge-Setup-1.0.14.exe",
               "digest": "sha256:d2966a9e26435bf104ad19780b816bb30dbb69f2b34b092b749a99662a47ece9"
-            }
-          ]
-        },
-        {
-          "tag_name": "v1.0.13",
-          "html_url": "https://github.com/fezcode/Lounge/releases/tag/v1.0.13",
-          "body": "## Fixes\n- **Prime Video plays inside Lounge.** WebView2 adds an app-bridge object (`window.chrome.webview`) to every page, and that told Prime the page was inside an app, so it disabled Play and Resume. Lounge no longer gives pages that bridge. (Prime was greyed out even with the 1.0.11 browser-identity setting.)\n- **The volume display shows over web pages.**\n- **Choice menus** (like Identify to sites as) tick only the selected option, not every row.\n\nDownload `Lounge-Setup-1.0.13.exe` below.",
-          "published_at": "2026-10-15T20:01:25Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 645011297,
-              "name": "Lounge-Setup-1.0.13.exe",
-              "size": 158521966,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/Lounge/releases/download/v1.0.13/Lounge-Setup-1.0.13.exe",
-              "digest": "sha256:061a8c316eee7448dbcfd36c4a4bd45f9c47af711fc988973f692a1d9c0a7168"
             }
           ]
         }
