@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-28T22:32:54.821Z",
+  "generated": "2026-12-29T01:12:42.595Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -1812,7 +1812,15 @@
           "draft": false,
           "assets": [
             {
-              "id": 961259023,
+              "id": 961287324,
+              "name": "Descry-0.103.0-macos-arm64.zip",
+              "size": 5768763,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.103.0/Descry-0.103.0-macos-arm64.zip",
+              "digest": "sha256:31f9061e91082ef38e5df2fad9a25fd1aad84a376e271f745251cffd9d2cd266"
+            },
+            {
+              "id": 961287354,
               "name": "Descry-0.103.0-windows-x64-portable.zip",
               "size": 8573079,
               "state": "uploaded",
@@ -1820,12 +1828,20 @@
               "digest": "sha256:493d38488fdceab6ea1ae21b5b8da482bbe2dd45622ed4676531100efa4f98d3"
             },
             {
-              "id": 961259019,
+              "id": 961287353,
               "name": "Descry-0.103.0-x86_64.AppImage",
               "size": 6957560,
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.103.0/Descry-0.103.0-x86_64.AppImage",
               "digest": "sha256:be67f67db9195d20e53cfd368a32de500ab2d053aa85e2c4f3b9a7f74b87288d"
+            },
+            {
+              "id": 961287323,
+              "name": "Descry-0.103.0.dmg",
+              "size": 6277421,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.103.0/Descry-0.103.0.dmg",
+              "digest": "sha256:36548998b2cbc1812ac983823087bee34b26a260bb443f484a12cc47011b3bd4"
             },
             {
               "id": 961119674,
@@ -1836,12 +1852,12 @@
               "digest": "sha256:f8811739637b31f10144a671f9cefb1ea289511c36bf28f327412b65a78430c7"
             },
             {
-              "id": 961259020,
+              "id": 961288789,
               "name": "SHA256SUMS.txt",
-              "size": 294,
+              "size": 476,
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/Descry/releases/download/v0.103.0/SHA256SUMS.txt",
-              "digest": "sha256:48efb55d5978d343f774f09b4330f597cb424e9130f2ade8f1d5342d1a30144d"
+              "digest": "sha256:c9f5a0221c68ee8c6c8544141fb974ac71a08c610cb0538461daa5483bc2530c"
             }
           ]
         },
@@ -6071,6 +6087,24 @@
     "fezcode/WarHeadDownloadManager": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v1.1.2",
+          "html_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/tag/v1.1.2",
+          "body": "## What's new\n\n### The Download button no longer disappears\nMoving the Add download window while WHDM was still checking the link could leave the window too short, with the Download button cut off and no way to reach it. The window now fits itself to its content again when you let go of it.\n\n### Buttons that stay in view\nCancel, Download later and Download stay fixed at the bottom of the Add download window. If the window cannot fit everything, for example with More options open on a small screen, the form above them scrolls.\n\n## Install\nDownload `WHDM-Setup-1.1.2.exe` and run it. It installs for your user, with no administrator rights needed, and brings its own runtimes. Updating keeps your settings and download list. Requires Windows 10 1809 or later, x64.\n",
+          "published_at": "2026-12-29T01:12:09Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 961939126,
+              "name": "WHDM-Setup-1.1.2.exe",
+              "size": 91090908,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/download/v1.1.2/WHDM-Setup-1.1.2.exe",
+              "digest": "sha256:de305c50341ebc9d71df89a7fd1dfc4251443ab3e59a2471390be6ecf611cf09"
+            }
+          ]
+        },
         {
           "tag_name": "v1.1.1",
           "html_url": "https://github.com/fezcode/WarHeadDownloadManager/releases/tag/v1.1.1",
