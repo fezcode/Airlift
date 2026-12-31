@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-29T01:12:42.595Z",
+  "generated": "2026-12-31T07:57:23.759Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -5383,6 +5383,24 @@
       "available": true,
       "releases": [
         {
+          "tag_name": "v0.6.4",
+          "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.6.4",
+          "body": "## tivi v0.6.4\n\n### Continue last file\n\n- **New option in Settings, off by default.** With it on, opening tivi without a file carries on with the last thing you watched, where you left it. If that file was over, it starts the next one in the queue.\n- Only that one path is kept, in `config.ini`. With the option off, nothing about it is written there.\n\n### Known issue\n\n- For a silent install (`/S`), run the installer from an elevated prompt. Started without admin rights it exits with code 1603. The normal installer is not affected.\n",
+          "published_at": "2026-12-31T07:56:53Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 976745280,
+              "name": "tivi-Setup-0.6.4.exe",
+              "size": 69656193,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.6.4/tivi-Setup-0.6.4.exe",
+              "digest": "sha256:92581f9001cb34fc6c5d9b1cd9b6683a3bf16642b0fc0b46749c41a838090ae6"
+            }
+          ]
+        },
+        {
           "tag_name": "v0.6.3",
           "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.6.3",
           "body": "## tivi v0.6.3\n\n### Fullscreen\n\n- **Fullscreen no longer spills onto a second monitor.** The window was slightly larger than the screen on every side, so a thin strip of the picture could show on the display next to it. It now stays on its own monitor, and goes back to the right size if something else resizes it.\n\n### Known issue\n\n- For a silent install (`/S`), run the installer from an elevated prompt. Started without admin rights it exits with code 1603. The normal installer is not affected.\n",
@@ -5721,24 +5739,6 @@
               "state": "uploaded",
               "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.1.1/tivi-Setup-0.1.1.exe",
               "digest": "sha256:11ecd52f5750c3a66b0a3e13edcdfaf598e3449f945bfce4a70da4b71741c815"
-            }
-          ]
-        },
-        {
-          "tag_name": "v0.1.0",
-          "html_url": "https://github.com/fezcode/tivi/releases/tag/v0.1.0",
-          "body": "First public release of **tivi** — a small, native, resizable video player written in C with raylib, powered by FFmpeg for decode and libass for subtitles.\n\n## Highlights\n\n- **Plays everything** — demux + decode through FFmpeg's `libav*`: H.264/HEVC/AV1/VP9/MPEG-2/4, ProRes, … with AAC/AC-3/E-AC-3/DTS/Opus/FLAC/TrueHD audio\n- **GPU-accelerated** — D3D11VA hardware decode with automatic software fallback, plus shader-side YUV→RGB color conversion (NV12 8-bit / P010 10-bit); smooth 1080p x265 10-bit playback\n- **Precise seeking** — arrow-key seeks land exactly on target (preroll decode), even on WEB-DLs with 10–20 s keyframe gaps\n- **Quality subtitles** — libass rendering rasterized at display resolution (VLC-crisp AA); SRT/VTT styling options (font, size, colors, outline, shadow) while authored ASS/SSA styling is respected\n- **Settings** — playback speed, video adjustments (brightness/contrast/saturation/hue/gamma), themes, performance toggles with live decode-path status\n- **Native feel** — borderless resizable window, aero snap, Win11 rounded corners, media keys, single-instance forwarding\n\n## Install\n\nDownload **`tivi-Setup-0.1.0.exe`** and run it — self-contained (FFmpeg/libass/raylib bundled), registers in Add/Remove Programs, includes uninstaller. Silent install: `/S`.\n\nSettings live in `%APPDATA%\\tivi` and survive uninstall.\n",
-          "published_at": "2026-08-08T10:42:27Z",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "id": 506287346,
-              "name": "tivi-Setup-0.1.0.exe",
-              "size": 79893488,
-              "state": "uploaded",
-              "browser_download_url": "https://github.com/fezcode/tivi/releases/download/v0.1.0/tivi-Setup-0.1.0.exe",
-              "digest": "sha256:22d863060b035606a608d399e81448f77a27bb0a034fbb231d179767767ef035"
             }
           ]
         }
