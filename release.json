@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-31T07:57:23.759Z",
+  "generated": "2026-12-31T11:05:56.291Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -974,6 +974,24 @@
     "fezcode/Beetle": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.5",
+          "html_url": "https://github.com/fezcode/Beetle/releases/tag/v0.1.5",
+          "body": "## Beetle v0.1.5\n\n### Philips WiZ strips\n- Beetle now controls **Philips WiZ** colour lights over your local network, with no cloud involved. Power, colour, brightness, ambient, rainbow and music all work.\n- One scan finds WiZ and ELK-BLEDOM strips, and Beetle reconnects to the last one when it opens.\n- If the strip refuses commands, open **Settings > Security > Allow Local** in the WiZ app and choose **Allow all controls**. This lets any device on your network control your WiZ lights.\n- The whole strip shows one colour at a time, on RGBIC strips too.\n\n### Scenes\n- Play the scenes built into a WiZ light, such as Fireplace, Party and Ocean. The light runs them by itself, even after you quit Beetle.\n\n### Fireworks\n- A new effect for every strip: a bright burst, a crackling fade, then the next colour.\n\n### Fixes\n- Turning the strip off now stops a running effect instead of letting it turn the strip back on.\n",
+          "published_at": "2026-12-31T11:05:19Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 977566007,
+              "name": "Beetle-Setup-0.1.5.exe",
+              "size": 35766718,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/Beetle/releases/download/v0.1.5/Beetle-Setup-0.1.5.exe",
+              "digest": "sha256:2e9db806c05f7d3abd691483ac74a6ee3a86c61ddd89b0851ace3110397ef28d"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.4",
           "html_url": "https://github.com/fezcode/Beetle/releases/tag/v0.1.4",
