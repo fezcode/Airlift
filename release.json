@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-31T11:05:56.291Z",
+  "generated": "2027-01-02T11:59:08.277Z",
   "apps": {
     "fezcode/Airlift": {
       "available": true,
@@ -2946,6 +2946,24 @@
     "fezcode/drops-for-desktop": {
       "available": true,
       "releases": [
+        {
+          "tag_name": "v0.1.3",
+          "html_url": "https://github.com/fezcode/drops-for-desktop/releases/tag/v0.1.3",
+          "body": "## What's new\n\n### Ready for the new sign-in cookie\nThe Drops website now keeps your session in a cookie that no other site can touch. This version of the app understands it, and still works with servers that have not been updated. You stay signed in.\n\nNothing else has changed. Version 0.1.2 and earlier keep working with the updated website too.\n\n## Install\nDownload `Drops-Setup-0.1.3.exe` below and run it. It upgrades earlier versions in place.\n\nmacOS (`.dmg`) and Linux (`.tar.gz`) builds are attached to this release automatically a few minutes after it is published.\n",
+          "published_at": "2027-01-02T11:58:34Z",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "id": 989425425,
+              "name": "Drops-Setup-0.1.3.exe",
+              "size": 58291661,
+              "state": "uploaded",
+              "browser_download_url": "https://github.com/fezcode/drops-for-desktop/releases/download/v0.1.3/Drops-Setup-0.1.3.exe",
+              "digest": "sha256:45f457c3c103f8fae3ba99c4047f29773aa7ad6654e81bc8fe6a7ce9e51e7245"
+            }
+          ]
+        },
         {
           "tag_name": "v0.1.2",
           "html_url": "https://github.com/fezcode/drops-for-desktop/releases/tag/v0.1.2",
